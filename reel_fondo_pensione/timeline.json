@@ -1,0 +1,138 @@
+{
+  "total": 55.49,
+  "engine": "take",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.22,
+      "dur": 3.22,
+      "s0": 0.14,
+      "s1": 3.055
+    },
+    {
+      "id": "b02",
+      "visual": "choice",
+      "say": "Anni fa, Andrea ha scelto di mandare il suo TFR a un fondo pensione.",
+      "text": "ANDREA HA SCELTO DI MANDARE IL SUO TFR A UN [g]FONDO PENSIONE[/g]",
+      "start": 3.22,
+      "end": 7.56,
+      "dur": 4.34,
+      "s0": 3.32,
+      "s1": 7.421
+    },
+    {
+      "id": "b03",
+      "visual": "statement",
+      "say": "Un giorno apre l'estratto conto del fondo. Da un anno e mezzo, non è arrivato niente.",
+      "text": "APRE L'ESTRATTO CONTO: [r]DA UN ANNO E MEZZO NON È ARRIVATO NIENTE[/r]",
+      "start": 7.56,
+      "end": 12.49,
+      "dur": 4.93,
+      "s0": 7.66,
+      "s1": 12.232
+    },
+    {
+      "id": "b04",
+      "visual": "boss",
+      "say": "«Tranquillo, tanto sono soldi per la pensione. Prima o poi li verso.»",
+      "text": "«TRANQUILLO, SONO SOLDI PER LA PENSIONE. [r]PRIMA O POI LI VERSO[/r]»",
+      "start": 12.49,
+      "end": 16.92,
+      "dur": 4.43,
+      "s0": 12.59,
+      "s1": 16.738
+    },
+    {
+      "id": "b05",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 16.92,
+      "end": 18.82,
+      "dur": 1.9,
+      "s0": 17.02,
+      "s1": 18.674
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Se hai scelto il fondo pensione, l'azienda deve versarci il TFR, e i contributi previsti, alle scadenze.",
+      "text": "L'AZIENDA DEVE VERSARE AL FONDO [g]TFR E CONTRIBUTI[/g], [g]ALLE SCADENZE[/g]",
+      "start": 18.82,
+      "end": 26.09,
+      "dur": 7.27,
+      "s0": 18.92,
+      "s1": 25.926
+    },
+    {
+      "id": "b07",
+      "visual": "law",
+      "say": "Se non lo fa, sono soldi tuoi che mancano. E si possono recuperare.",
+      "text": "SE NON LO FA, SONO [r]SOLDI TUOI CHE MANCANO[/r]. E [g]SI RECUPERANO[/g]",
+      "start": 26.09,
+      "end": 30.67,
+      "dur": 4.58,
+      "s0": 26.19,
+      "s1": 30.462
+    },
+    {
+      "id": "b08",
+      "visual": "fund",
+      "say": "E se l'azienda è insolvente, c'è anche un Fondo di garanzia dell'INPS, apposta per questi versamenti.",
+      "text": "SE L'AZIENDA È INSOLVENTE, C'È UN [g]FONDO DI GARANZIA INPS[/g] APPOSTA",
+      "start": 30.67,
+      "end": 37.44,
+      "dur": 6.77,
+      "s0": 30.77,
+      "s1": 37.244
+    },
+    {
+      "id": "b09",
+      "visual": "check",
+      "say": "Il consiglio: controlla l'estratto del fondo almeno una volta l'anno. È lì che vedi se mancano versamenti.",
+      "text": "CONTROLLA L'[g]ESTRATTO DEL FONDO[/g] ALMENO UNA VOLTA L'ANNO",
+      "start": 37.44,
+      "end": 43.83,
+      "dur": 6.39,
+      "s0": 37.54,
+      "s1": 43.624
+    },
+    {
+      "id": "b10",
+      "visual": "cede",
+      "say": "Il capo ci ripensa. «Va bene, verso tutto entro il mese.»",
+      "text": "IL CAPO CI RIPENSA. «VA BENE, [g]VERSO TUTTO[/g]»",
+      "start": 43.83,
+      "end": 48.33,
+      "dur": 4.5,
+      "s0": 43.93,
+      "s1": 47.966
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Il tuo fondo pensione è fermo da mesi?",
+      "text": "IL TUO FONDO PENSIONE È [r]FERMO DA MESI[/r]?",
+      "start": 48.33,
+      "end": 50.74,
+      "dur": 2.41,
+      "s0": 48.43,
+      "s1": 50.566
+    },
+    {
+      "id": "b12",
+      "visual": "cta",
+      "say": "Scrivici: verifichiamo il tuo caso, e non anticipi un euro.",
+      "text": "[i]SCRIVICI[/i]: VERIFICHIAMO IL TUO CASO E [g]NON ANTICIPI UN EURO[/g]",
+      "start": 50.74,
+      "end": 55.49,
+      "dur": 4.75,
+      "s0": 50.84,
+      "s1": 54.73
+    }
+  ]
+}
