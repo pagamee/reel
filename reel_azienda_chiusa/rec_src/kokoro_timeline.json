@@ -1,0 +1,138 @@
+{
+  "total": 41.96,
+  "engine": "kokoro-im_nicola-1.00",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.22,
+      "dur": 3.22,
+      "s0": 0.12,
+      "s1": 3.05
+    },
+    {
+      "id": "b02",
+      "visual": "closed",
+      "say": "La piccola azienda di Andrea chiude da un giorno all'altro. Niente TFR, e due stipendi arretrati.",
+      "text": "L'AZIENDA CHIUDE DA UN GIORNO ALL'ALTRO: [r]NIENTE TFR[/r] E [r]2 STIPENDI ARRETRATI[/r]",
+      "start": 3.22,
+      "end": 8.89,
+      "dur": 5.67,
+      "s0": 3.32,
+      "s1": 8.69
+    },
+    {
+      "id": "b03",
+      "visual": "boss",
+      "say": "«Siamo troppo piccoli per fallire. Non avrai niente.»",
+      "text": "«SIAMO TROPPO PICCOLI PER FALLIRE. [r]NON AVRAI NIENTE[/r]»",
+      "start": 8.89,
+      "end": 11.8,
+      "dur": 2.91,
+      "s0": 8.99,
+      "s1": 11.61
+    },
+    {
+      "id": "b04",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 11.8,
+      "end": 13.66,
+      "dur": 1.86,
+      "s0": 11.9,
+      "s1": 13.38
+    },
+    {
+      "id": "b05",
+      "visual": "law",
+      "say": "Anche se l'azienda è troppo piccola per fallire, una strada c'è.",
+      "text": "ANCHE SE È TROPPO PICCOLA PER FALLIRE, [g]UNA STRADA C'È[/g]",
+      "start": 13.66,
+      "end": 16.8,
+      "dur": 3.14,
+      "s0": 13.76,
+      "s1": 16.62
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Prima si ottiene un decreto ingiuntivo, poi si prova a pignorare.",
+      "text": "PRIMA UN [g]DECRETO INGIUNTIVO[/g], POI SI PROVA A [g]PIGNORARE[/g]",
+      "start": 16.8,
+      "end": 19.97,
+      "dur": 3.17,
+      "s0": 16.9,
+      "s1": 19.8
+    },
+    {
+      "id": "b07",
+      "visual": "fund",
+      "say": "Se non c'è niente da pignorare, il TFR lo paga il Fondo di garanzia dell'INPS.",
+      "text": "SE NON C'È NIENTE DA PIGNORARE, [g]IL TFR LO PAGA IL FONDO DI GARANZIA INPS[/g]",
+      "start": 19.97,
+      "end": 24.18,
+      "dur": 4.21,
+      "s0": 20.07,
+      "s1": 24.03
+    },
+    {
+      "id": "b08",
+      "visual": "fund",
+      "say": "E, entro certi limiti, anche le ultime tre mensilità.",
+      "text": "E, ENTRO CERTI LIMITI, [g]ANCHE LE ULTIME 3 MENSILITÀ[/g]",
+      "start": 24.18,
+      "end": 27.18,
+      "dur": 3.0,
+      "s0": 24.28,
+      "s1": 27.0
+    },
+    {
+      "id": "b09",
+      "visual": "steps",
+      "say": "Ci sono passaggi e tempi precisi. Per questo conviene muoversi subito.",
+      "text": "CI SONO [r]PASSAGGI E TEMPI PRECISI[/r]: CONVIENE [g]MUOVERSI SUBITO[/g]",
+      "start": 27.18,
+      "end": 31.57,
+      "dur": 4.39,
+      "s0": 27.28,
+      "s1": 31.28
+    },
+    {
+      "id": "b10",
+      "visual": "paid",
+      "say": "Così Andrea segue la strada giusta, e recupera TFR e stipendi.",
+      "text": "COSÌ ANDREA [g]RECUPERA TFR E STIPENDI[/g]",
+      "start": 31.57,
+      "end": 35.51,
+      "dur": 3.94,
+      "s0": 31.67,
+      "s1": 35.23
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "La tua azienda ha chiuso senza pagarti?",
+      "text": "LA TUA AZIENDA HA CHIUSO [r]SENZA PAGARTI[/r]?",
+      "start": 35.51,
+      "end": 37.69,
+      "dur": 2.18,
+      "s0": 35.61,
+      "s1": 37.435
+    },
+    {
+      "id": "b12",
+      "visual": "cta",
+      "say": "Scrivici: verifichiamo il tuo caso, e non anticipi un euro.",
+      "text": "[i]SCRIVICI[/i]: VERIFICHIAMO IL TUO CASO E [g]NON ANTICIPI UN EURO[/g]",
+      "start": 37.69,
+      "end": 41.96,
+      "dur": 4.27,
+      "s0": 37.79,
+      "s1": 41.2
+    }
+  ]
+}
