@@ -1,0 +1,138 @@
+{
+  "total": 47.99,
+  "engine": "take",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.2,
+      "dur": 3.2,
+      "s0": 0.14,
+      "s1": 3.084
+    },
+    {
+      "id": "b02",
+      "visual": "trip",
+      "say": "Andrea parte per due settimane di ferie. Il terzo giorno, si ammala.",
+      "text": "ANDREA PARTE PER [g]2 SETTIMANE DI FERIE[/g]. IL TERZO GIORNO [r]SI AMMALA[/r]",
+      "start": 3.2,
+      "end": 7.36,
+      "dur": 4.16,
+      "s0": 3.3,
+      "s1": 7.211
+    },
+    {
+      "id": "b03",
+      "visual": "sick",
+      "say": "Febbre alta, una settimana a letto, con il certificato del medico.",
+      "text": "[r]FEBBRE ALTA[/r]: UNA SETTIMANA A LETTO, CON IL [g]CERTIFICATO[/g]",
+      "start": 7.36,
+      "end": 11.43,
+      "dur": 4.07,
+      "s0": 7.46,
+      "s1": 11.203
+    },
+    {
+      "id": "b04",
+      "visual": "boss",
+      "say": "«Eri in ferie. Sfortuna tua: quei giorni sono andati.»",
+      "text": "«ERI IN FERIE. [r]SFORTUNA TUA[/r]: QUEI GIORNI SONO ANDATI»",
+      "start": 11.43,
+      "end": 14.88,
+      "dur": 3.45,
+      "s0": 11.53,
+      "s1": 14.724
+    },
+    {
+      "id": "b05",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 14.88,
+      "end": 16.76,
+      "dur": 1.88,
+      "s0": 14.98,
+      "s1": 16.566
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Le ferie servono a riposare. E se la malattia non te lo permette, di regola le ferie si sospendono.",
+      "text": "LE FERIE SERVONO A RIPOSARE: CON LA MALATTIA, DI REGOLA, [g]SI SOSPENDONO[/g]",
+      "start": 16.76,
+      "end": 22.59,
+      "dur": 5.83,
+      "s0": 16.86,
+      "s1": 22.452
+    },
+    {
+      "id": "b07",
+      "visual": "law",
+      "say": "Lo hanno detto la Corte costituzionale e la Corte di giustizia europea.",
+      "text": "LO HANNO DETTO LA [g]CORTE COSTITUZIONALE[/g] E LA [g]CORTE UE[/g]",
+      "start": 22.59,
+      "end": 26.775,
+      "dur": 4.185,
+      "s0": 22.69,
+      "s1": 26.668
+    },
+    {
+      "id": "b08",
+      "visual": "how",
+      "say": "Serve il certificato medico, e devi avvisare subito il datore di lavoro.",
+      "text": "SERVE IL [g]CERTIFICATO[/g], E DEVI [g]AVVISARE SUBITO[/g] IL DATORE",
+      "start": 26.775,
+      "end": 31.27,
+      "dur": 4.495,
+      "s0": 26.87,
+      "s1": 31.128
+    },
+    {
+      "id": "b09",
+      "visual": "days",
+      "say": "Quei giorni di ferie restano tuoi: li fai dopo. E se il rapporto finisce, te li devono pagare.",
+      "text": "QUEI GIORNI [g]RESTANO TUOI[/g]. A FINE RAPPORTO, [g]VANNO PAGATI[/g]",
+      "start": 31.27,
+      "end": 37.5,
+      "dur": 6.23,
+      "s0": 31.37,
+      "s1": 37.221
+    },
+    {
+      "id": "b10",
+      "visual": "cede",
+      "say": "Il capo ci ripensa. «Va bene, li recuperi.»",
+      "text": "IL CAPO CI RIPENSA. «VA BENE, [g]LI RECUPERI[/g]»",
+      "start": 37.5,
+      "end": 41.03,
+      "dur": 3.53,
+      "s0": 37.6,
+      "s1": 40.724
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Ti hanno tolto le ferie in cui eri malato?",
+      "text": "TI HANNO TOLTO LE FERIE [r]IN CUI ERI MALATO[/r]?",
+      "start": 41.03,
+      "end": 43.33,
+      "dur": 2.3,
+      "s0": 41.13,
+      "s1": 43.22
+    },
+    {
+      "id": "b12",
+      "visual": "cta",
+      "say": "Scrivici: verifichiamo il tuo caso, e non anticipi un euro.",
+      "text": "[i]SCRIVICI[/i]: VERIFICHIAMO IL TUO CASO E [g]NON ANTICIPI UN EURO[/g]",
+      "start": 43.33,
+      "end": 47.99,
+      "dur": 4.66,
+      "s0": 43.43,
+      "s1": 47.23
+    }
+  ]
+}
