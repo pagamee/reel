@@ -1,0 +1,138 @@
+{
+ "total": 44.47,
+ "engine": "kokoro-im_nicola-1.00",
+ "beats": [
+  {
+   "id": "b01",
+   "visual": "hook",
+   "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+   "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+   "start": 0.0,
+   "end": 3.13,
+   "dur": 3.13,
+   "s0": 0.12,
+   "s1": 2.98
+  },
+  {
+   "id": "b02",
+   "visual": "locker",
+   "say": "Ogni mattina, Andrea deve indossare la divisa, negli spogliatoi dell'azienda.",
+   "text": "OGNI MATTINA ANDREA DEVE METTERSI LA [r]DIVISA[/r] NEGLI SPOGLIATOI",
+   "start": 3.13,
+   "end": 7.44,
+   "dur": 4.31,
+   "s0": 3.23,
+   "s1": 7.14
+  },
+  {
+   "id": "b03",
+   "visual": "badge",
+   "say": "Ma il badge si timbra solo dopo: con la divisa già addosso.",
+   "text": "MA IL BADGE SI TIMBRA [r]SOLO DOPO[/r], CON LA DIVISA GIÀ ADDOSSO",
+   "start": 7.44,
+   "end": 10.62,
+   "dur": 3.18,
+   "s0": 7.54,
+   "s1": 10.44
+  },
+  {
+   "id": "b04",
+   "visual": "boss",
+   "say": "«Cambiarti è affar tuo. Il lavoro comincia quando timbri.»",
+   "text": "«CAMBIARTI È AFFAR TUO. [r]IL LAVORO COMINCIA QUANDO TIMBRI[/r]»",
+   "start": 10.62,
+   "end": 13.81,
+   "dur": 3.19,
+   "s0": 10.72,
+   "s1": 13.61
+  },
+  {
+   "id": "b05",
+   "visual": "wrong",
+   "say": "Peccato che non funzioni così.",
+   "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+   "start": 13.81,
+   "end": 15.5,
+   "dur": 1.69,
+   "s0": 13.91,
+   "s1": 15.38
+  },
+  {
+   "id": "b06",
+   "visual": "law",
+   "say": "Secondo la Cassazione, se è l'azienda a decidere quando e dove cambiarti, quel tempo è, di regola, orario di lavoro.",
+   "text": "SE L'AZIENDA DECIDE [g]QUANDO E DOVE[/g] CAMBIARTI, [g]È ORARIO DI LAVORO[/g]",
+   "start": 15.5,
+   "end": 21.26,
+   "dur": 5.76,
+   "s0": 15.6,
+   "s1": 21.1
+  },
+  {
+   "id": "b07",
+   "visual": "law",
+   "say": "E quindi va pagato. Anche il tempo per toglierla, a fine turno.",
+   "text": "E VA PAGATO. [g]ANCHE PER TOGLIERLA[/g], A FINE TURNO",
+   "start": 21.26,
+   "end": 24.91,
+   "dur": 3.65,
+   "s0": 21.36,
+   "s1": 24.64
+  },
+  {
+   "id": "b08",
+   "visual": "calc",
+   "say": "Dieci minuti prima e dieci dopo, ogni giorno: in un anno sono più di settanta ore.",
+   "text": "10 MINUTI PRIMA E 10 DOPO, OGNI GIORNO: [g]OLTRE 70 ORE L'ANNO[/g]",
+   "start": 24.91,
+   "end": 29.46,
+   "dur": 4.55,
+   "s0": 25.01,
+   "s1": 29.18
+  },
+  {
+   "id": "b09",
+   "visual": "proofs",
+   "say": "Il consiglio: annota gli orari reali di ingresso, e conserva le regole aziendali sulle divise.",
+   "text": "ANNOTA GLI [g]ORARI DI INGRESSO[/g] E CONSERVA LE [g]REGOLE SULLE DIVISE[/g]",
+   "start": 29.46,
+   "end": 34.22,
+   "dur": 4.76,
+   "s0": 29.56,
+   "s1": 34.06
+  },
+  {
+   "id": "b10",
+   "visual": "cede",
+   "say": "Il capo ci ripensa. «Va bene, da domani si timbra prima.»",
+   "text": "IL CAPO CI RIPENSA. «VA BENE, [g]SI TIMBRA PRIMA[/g]»",
+   "start": 34.22,
+   "end": 37.96,
+   "dur": 3.74,
+   "s0": 34.32,
+   "s1": 37.66
+  },
+  {
+   "id": "b11",
+   "visual": "cta",
+   "say": "Ti cambi al lavoro, ma prima di timbrare?",
+   "text": "TI CAMBI AL LAVORO, MA [r]PRIMA DI TIMBRARE[/r]?",
+   "start": 37.96,
+   "end": 40.31,
+   "dur": 2.35,
+   "s0": 38.06,
+   "s1": 40.045
+  },
+  {
+   "id": "b12",
+   "visual": "cta",
+   "say": "Scrivici: verifichiamo il tuo caso, e non anticipi un euro.",
+   "text": "[i]SCRIVICI[/i]: VERIFICHIAMO IL TUO CASO E [g]NON ANTICIPI UN EURO[/g]",
+   "start": 40.31,
+   "end": 44.47,
+   "dur": 4.16,
+   "s0": 40.41,
+   "s1": 43.71
+  }
+ ]
+}

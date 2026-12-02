@@ -1,0 +1,138 @@
+{
+  "total": 46.36,
+  "engine": "kokoro-im_nicola-1.00",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.27,
+      "dur": 3.27,
+      "s0": 0.12,
+      "s1": 2.98
+    },
+    {
+      "id": "b02",
+      "visual": "office",
+      "say": "Andrea fa l'impiegato. Entra alle nove, e ogni sera esce alle otto.",
+      "text": "ANDREA FA L'IMPIEGATO. ENTRA ALLE 9 E OGNI SERA [r]ESCE ALLE 20[/r]",
+      "start": 3.27,
+      "end": 7.38,
+      "dur": 4.11,
+      "s0": 3.37,
+      "s1": 7.12
+    },
+    {
+      "id": "b03",
+      "visual": "boss",
+      "say": "«Sei impiegato, mica operaio. Gli straordinari non ti spettano.»",
+      "text": "«SEI IMPIEGATO, MICA OPERAIO. GLI STRAORDINARI [r]NON TI SPETTANO[/r]»",
+      "start": 7.38,
+      "end": 11.27,
+      "dur": 3.89,
+      "s0": 7.48,
+      "s1": 10.97
+    },
+    {
+      "id": "b04",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 11.27,
+      "end": 13.16,
+      "dur": 1.89,
+      "s0": 11.37,
+      "s1": 12.87
+    },
+    {
+      "id": "b05",
+      "visual": "law",
+      "say": "Le regole sull'orario di lavoro valgono per gli operai e per gli impiegati.",
+      "text": "LE REGOLE SULL'ORARIO VALGONO [g]PER OPERAI E IMPIEGATI[/g]",
+      "start": 13.16,
+      "end": 17.15,
+      "dur": 3.99,
+      "s0": 13.26,
+      "s1": 16.95
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Oltre l'orario normale c'è lo straordinario. E va pagato con la maggiorazione del contratto collettivo.",
+      "text": "OLTRE L'ORARIO NORMALE È STRAORDINARIO: [g]CON LA MAGGIORAZIONE DEL CCNL[/g]",
+      "start": 17.15,
+      "end": 22.97,
+      "dur": 5.82,
+      "s0": 17.25,
+      "s1": 22.68
+    },
+    {
+      "id": "b07",
+      "visual": "except",
+      "say": "Le eccezioni sono poche: i dirigenti, e chi decide davvero da solo il proprio orario.",
+      "text": "ECCEZIONI: [r]DIRIGENTI[/r] E CHI [r]DECIDE DA SOLO[/r] IL PROPRIO ORARIO",
+      "start": 22.97,
+      "end": 27.74,
+      "dur": 4.77,
+      "s0": 23.07,
+      "s1": 27.45
+    },
+    {
+      "id": "b08",
+      "visual": "calc",
+      "say": "Due ore in più al giorno sono dieci a settimana. In un anno, più di quattrocento ore.",
+      "text": "2 ORE IN PIÙ AL GIORNO: IN UN ANNO [g]OLTRE 400 ORE[/g]",
+      "start": 27.74,
+      "end": 32.43,
+      "dur": 4.69,
+      "s0": 27.84,
+      "s1": 32.25
+    },
+    {
+      "id": "b09",
+      "visual": "proofs",
+      "say": "Il consiglio: tieni traccia degli orari. Badge, mail inviate, accessi al computer.",
+      "text": "TIENI TRACCIA: [g]BADGE[/g], [g]MAIL[/g], [g]ACCESSI AL PC[/g]",
+      "start": 32.43,
+      "end": 37.46,
+      "dur": 5.03,
+      "s0": 32.53,
+      "s1": 37.14
+    },
+    {
+      "id": "b10",
+      "visual": "cede",
+      "say": "Il capo ci ripensa. «Va bene, te le pago.»",
+      "text": "IL CAPO CI RIPENSA. «VA BENE, [g]TE LE PAGO[/g]»",
+      "start": 37.46,
+      "end": 40.105,
+      "dur": 2.645,
+      "s0": 37.56,
+      "s1": 40.03
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Sei impiegato e resti ogni sera gratis?",
+      "text": "SEI IMPIEGATO E RESTI [r]OGNI SERA GRATIS[/r]?",
+      "start": 40.105,
+      "end": 42.27,
+      "dur": 2.165,
+      "s0": 40.115,
+      "s1": 42.03
+    },
+    {
+      "id": "b12",
+      "visual": "cta",
+      "say": "Scrivici: verifichiamo il tuo caso, e non anticipi un euro.",
+      "text": "[i]SCRIVICI[/i]: VERIFICHIAMO IL TUO CASO E [g]NON ANTICIPI UN EURO[/g]",
+      "start": 42.27,
+      "end": 46.36,
+      "dur": 4.09,
+      "s0": 42.37,
+      "s1": 45.6
+    }
+  ]
+}

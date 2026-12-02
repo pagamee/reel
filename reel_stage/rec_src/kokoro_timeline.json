@@ -1,0 +1,138 @@
+{
+  "total": 47.83,
+  "engine": "kokoro-im_nicola-1.00",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.17,
+      "dur": 3.17,
+      "s0": 0.12,
+      "s1": 2.9
+    },
+    {
+      "id": "b02",
+      "visual": "intern",
+      "say": "Andrea fa uno stage in un'agenzia. Seicento euro al mese di rimborso.",
+      "text": "ANDREA FA UNO [g]STAGE[/g]: [r]600 € AL MESE[/r] DI RIMBORSO",
+      "start": 3.17,
+      "end": 7.135,
+      "dur": 3.965,
+      "s0": 3.27,
+      "s1": 7.115
+    },
+    {
+      "id": "b03",
+      "visual": "work",
+      "say": "Ma nessuno gli insegna niente. Segue i clienti da solo, ha gli orari di tutti, e resta fino a tardi.",
+      "text": "NESSUNO GLI INSEGNA NIENTE: [r]CLIENTI DA SOLO[/r], [r]ORARI[/r] E [r]SERE TARDI[/r]",
+      "start": 7.135,
+      "end": 12.135,
+      "dur": 5.0,
+      "s0": 7.16,
+      "s1": 12.06
+    },
+    {
+      "id": "b04",
+      "visual": "boss",
+      "say": "«Sei uno stagista. Ringrazia che impari il mestiere.»",
+      "text": "«SEI UNO STAGISTA. [r]RINGRAZIA[/r] CHE IMPARI IL MESTIERE»",
+      "start": 12.135,
+      "end": 15.09,
+      "dur": 2.955,
+      "s0": 12.145,
+      "s1": 14.91
+    },
+    {
+      "id": "b05",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 15.09,
+      "end": 16.99,
+      "dur": 1.9,
+      "s0": 15.19,
+      "s1": 16.69
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Lo stage, o tirocinio, non è un rapporto di lavoro: serve a formarti, con un progetto formativo e un tutor.",
+      "text": "IL TIROCINIO NON È LAVORO: SERVE A [g]FORMARTI[/g], CON PROGETTO E TUTOR",
+      "start": 16.99,
+      "end": 22.75,
+      "dur": 5.76,
+      "s0": 17.09,
+      "s1": 22.47
+    },
+    {
+      "id": "b07",
+      "visual": "law",
+      "say": "Se invece lavori come un dipendente, il giudice può riconoscerlo come lavoro subordinato.",
+      "text": "SE LAVORI COME UN DIPENDENTE, [g]PUÒ ESSERE RICONOSCIUTO COME LAVORO SUBORDINATO[/g]",
+      "start": 22.75,
+      "end": 27.57,
+      "dur": 4.82,
+      "s0": 22.85,
+      "s1": 27.27
+    },
+    {
+      "id": "b08",
+      "visual": "diff",
+      "say": "E allora ti spettano la paga del contratto collettivo, i contributi e il TFR.",
+      "text": "E ALLORA SPETTANO [g]PAGA DEL CCNL[/g], [g]CONTRIBUTI[/g] E [g]TFR[/g]",
+      "start": 27.57,
+      "end": 32.32,
+      "dur": 4.75,
+      "s0": 27.67,
+      "s1": 32.02
+    },
+    {
+      "id": "b09",
+      "visual": "proofs",
+      "say": "Il consiglio: conserva mail, turni e messaggi che mostrano il lavoro che facevi davvero.",
+      "text": "CONSERVA [g]MAIL[/g], [g]TURNI[/g] E [g]MESSAGGI[/g]: SONO LE TUE PROVE",
+      "start": 32.32,
+      "end": 37.13,
+      "dur": 4.81,
+      "s0": 32.42,
+      "s1": 36.81
+    },
+    {
+      "id": "b10",
+      "visual": "cede",
+      "say": "Il capo ci ripensa. «Va bene, ti assumiamo. E sistemiamo il passato.»",
+      "text": "IL CAPO CI RIPENSA. «VA BENE, [g]TI ASSUMIAMO[/g]»",
+      "start": 37.13,
+      "end": 41.17,
+      "dur": 4.04,
+      "s0": 37.23,
+      "s1": 41.01
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Sei stagista, ma lavori come un dipendente?",
+      "text": "SEI STAGISTA, MA [r]LAVORI COME UN DIPENDENTE[/r]?",
+      "start": 41.17,
+      "end": 43.69,
+      "dur": 2.52,
+      "s0": 41.27,
+      "s1": 43.455
+    },
+    {
+      "id": "b12",
+      "visual": "cta",
+      "say": "Scrivici: verifichiamo il tuo caso, e non anticipi un euro.",
+      "text": "[i]SCRIVICI[/i]: VERIFICHIAMO IL TUO CASO E [g]NON ANTICIPI UN EURO[/g]",
+      "start": 43.69,
+      "end": 47.83,
+      "dur": 4.14,
+      "s0": 43.79,
+      "s1": 47.07
+    }
+  ]
+}
