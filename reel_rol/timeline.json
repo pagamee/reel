@@ -1,0 +1,138 @@
+{
+  "total": 53.44,
+  "engine": "take",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.48,
+      "dur": 3.48,
+      "s0": 0.14,
+      "s1": 3.223
+    },
+    {
+      "id": "b02",
+      "visual": "slip",
+      "say": "Nella busta paga di Andrea ci sono due voci strane: ROL ed ex festività.",
+      "text": "IN BUSTA PAGA CI SONO DUE VOCI STRANE: [g]ROL[/g] ED [g]EX FESTIVITÀ[/g]",
+      "start": 3.48,
+      "end": 9.12,
+      "dur": 5.64,
+      "s0": 3.58,
+      "s1": 8.988
+    },
+    {
+      "id": "b03",
+      "visual": "hours",
+      "say": "Sono ore di permesso. E Andrea, in due anni, non ne ha mai usata una.",
+      "text": "SONO [g]ORE DI PERMESSO[/g]. IN 2 ANNI, [r]MAI USATE[/r]",
+      "start": 9.12,
+      "end": 13.46,
+      "dur": 4.34,
+      "s0": 9.22,
+      "s1": 13.16
+    },
+    {
+      "id": "b04",
+      "visual": "boss",
+      "say": "«Non le hai usate? Pazienza: sono scadute.»",
+      "text": "«NON LE HAI USATE? PAZIENZA: [r]SONO SCADUTE[/r]»",
+      "start": 13.46,
+      "end": 16.57,
+      "dur": 3.11,
+      "s0": 13.56,
+      "s1": 16.437
+    },
+    {
+      "id": "b05",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 16.57,
+      "end": 18.41,
+      "dur": 1.84,
+      "s0": 16.67,
+      "s1": 18.242
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Questi permessi li prevedono i contratti collettivi. E in molti contratti, quelli non goduti vanno pagati.",
+      "text": "LI PREVEDONO I CCNL. E IN MOLTI, [g]SE NON LI USI, VANNO PAGATI[/g]",
+      "start": 18.41,
+      "end": 24.75,
+      "dur": 6.34,
+      "s0": 18.51,
+      "s1": 24.532
+    },
+    {
+      "id": "b07",
+      "visual": "law",
+      "say": "Di solito alla scadenza fissata dal contratto, o al più tardi a fine rapporto.",
+      "text": "DI SOLITO [g]ALLA SCADENZA DEL CCNL[/g], O AL PIÙ TARDI [g]A FINE RAPPORTO[/g]",
+      "start": 24.75,
+      "end": 29.37,
+      "dur": 4.62,
+      "s0": 24.85,
+      "s1": 29.222
+    },
+    {
+      "id": "b08",
+      "visual": "calc",
+      "say": "In alcuni contratti, tra ROL ed ex festività, si superano le cento ore l'anno.",
+      "text": "IN ALCUNI CCNL SI SUPERANO [g]LE 100 ORE L'ANNO[/g]",
+      "start": 29.37,
+      "end": 35.52,
+      "dur": 6.15,
+      "s0": 29.47,
+      "s1": 35.404
+    },
+    {
+      "id": "b09",
+      "visual": "check",
+      "say": "Il consiglio: guarda il saldo dei permessi in busta paga. E controlla che quelli scaduti ti siano stati pagati.",
+      "text": "GUARDA IL [g]SALDO PERMESSI[/g] IN BUSTA: QUELLI SCADUTI [g]TE LI HANNO PAGATI?[/g]",
+      "start": 35.52,
+      "end": 42.21,
+      "dur": 6.69,
+      "s0": 35.62,
+      "s1": 41.994
+    },
+    {
+      "id": "b10",
+      "visual": "cede",
+      "say": "Il capo ci ripensa. «Va bene, te li pago in busta.»",
+      "text": "IL CAPO CI RIPENSA. «VA BENE, [g]TE LI PAGO IN BUSTA[/g]»",
+      "start": 42.21,
+      "end": 45.74,
+      "dur": 3.53,
+      "s0": 42.31,
+      "s1": 45.596
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Hai ore di permesso mai usate, e mai pagate?",
+      "text": "HAI ORE DI PERMESSO [r]MAI USATE E MAI PAGATE[/r]?",
+      "start": 45.74,
+      "end": 48.835,
+      "dur": 3.095,
+      "s0": 45.84,
+      "s1": 48.726
+    },
+    {
+      "id": "b12",
+      "visual": "cta",
+      "say": "Scrivici: verifichiamo il tuo caso, e non anticipi un euro.",
+      "text": "[i]SCRIVICI[/i]: VERIFICHIAMO IL TUO CASO E [g]NON ANTICIPI UN EURO[/g]",
+      "start": 48.835,
+      "end": 53.44,
+      "dur": 4.605,
+      "s0": 48.93,
+      "s1": 52.68
+    }
+  ]
+}
