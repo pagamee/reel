@@ -1,5 +1,5 @@
 import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from _h import H,W,CTA2
-SLUG="reel_cessione"; TITLE="L'azienda cambia padrone"
+SLUG="reel_cessione"; TITLE="L'azienda è stata venduta"
 BEATS=[H,
  {"id":"b02","visual":"sold","say":"L'azienda di Andrea viene venduta a un nuovo proprietario.","text":"L'AZIENDA DI ANDREA [r]VIENE VENDUTA[/r] A UN NUOVO PROPRIETARIO"},
  {"id":"b03","visual":"sold","say":"E Andrea aspetta ancora due stipendi.","text":"E ANDREA ASPETTA ANCORA [r]2 STIPENDI[/r]"},
@@ -9,7 +9,7 @@ BEATS=[H,
  {"id":"b07","visual":"law","say":"E per i crediti che avevi, vecchio e nuovo proprietario rispondono insieme.","text":"PER I TUOI CREDITI, [g]VECCHIO E NUOVO RISPONDONO INSIEME[/g]"},
  {"id":"b08","visual":"both","say":"Quindi Andrea può chiedere gli arretrati a tutti e due.","text":"ANDREA PUÒ CHIEDERE GLI ARRETRATI [g]A TUTTI E DUE[/g]"},
  {"id":"b09","visual":"cede","say":"Il nuovo capo ci ripensa. «Va bene, li paghiamo noi.»","text":"IL NUOVO CAPO CI RIPENSA. «VA BENE, [g]LI PAGHIAMO NOI[/g]»"},
-]+CTA2("b10","b11","L'azienda ha cambiato padrone, e ti devono ancora soldi?","L'AZIENDA HA CAMBIATO PADRONE E [r]TI DEVONO ANCORA SOLDI[/r]?")
+]+CTA2("b10","b11","L'azienda è stata venduta, e ti devono ancora soldi?","L'AZIENDA È STATA VENDUTA E [r]TI DEVONO ANCORA SOLDI[/r]?")
 ART=r'''
 const firm=(x,y,label,col=INK)=>G(bankBuilding(0,0,260,"")+fitTxt(0,110,label,300,44,col),`translate(${x},${y})`);
 ART.hook=sceneHook(G(house(0,0,170),"translate(170,-430)"));
@@ -30,5 +30,5 @@ ART.both=b=>
 ART.cede=sceneCede("PAGHIAMO");
 ART.cta=sceneCTA2;
 '''
-COVER_TITLE=["L'AZIENDA", "[r]CAMBIA PADRONE[/r]?", "[g]GLI ARRETRATI TI SPETTANO[/g]."]
+COVER_TITLE=["L'AZIENDA", "[r]È STATA VENDUTA[/r]?", "[g]GLI ARRETRATI TI SPETTANO[/g]."]
 COVER_ART='    coverPair(G(house(0,0,170),"translate(200,-430)"))'

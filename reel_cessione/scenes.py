@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Copione del reel "L'azienda cambia padrone" (piano editoriale n31).
+"""Copione del reel "L'azienda è stata venduta" (piano editoriale n31).
 Campi: id, visual, say (letto), text (a schermo, [g] [r] [i])."""
 
 BEATS = [
@@ -60,8 +60,8 @@ BEATS = [
  {
   "id": "b10",
   "visual": "cta",
-  "say": "L'azienda ha cambiato padrone, e ti devono ancora soldi?",
-  "text": "L'AZIENDA HA CAMBIATO PADRONE E [r]TI DEVONO ANCORA SOLDI[/r]?"
+  "say": "L'azienda è stata venduta, e ti devono ancora soldi?",
+  "text": "L'AZIENDA È STATA VENDUTA E [r]TI DEVONO ANCORA SOLDI[/r]?"
  },
  {
   "id": "b11",

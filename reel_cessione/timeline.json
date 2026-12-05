@@ -1,5 +1,5 @@
 {
-  "total": 41.56,
+  "total": 41.48,
   "engine": "take",
   "beats": [
     {
@@ -104,24 +104,24 @@
     {
       "id": "b10",
       "visual": "cta",
-      "say": "L'azienda ha cambiato padrone, e ti devono ancora soldi?",
-      "text": "L'AZIENDA HA CAMBIATO PADRONE E [r]TI DEVONO ANCORA SOLDI[/r]?",
+      "say": "L'azienda è stata venduta, e ti devono ancora soldi?",
+      "text": "L'AZIENDA È STATA VENDUTA E [r]TI DEVONO ANCORA SOLDI[/r]?",
       "start": 32.47,
-      "end": 35.88,
-      "dur": 3.41,
+      "end": 35.8,
+      "dur": 3.33,
       "s0": 32.57,
-      "s1": 35.596
+      "s1": 35.516
     },
     {
       "id": "b11",
       "visual": "cta",
       "say": "Noi di Pagamì recuperiamo i tuoi crediti, senza spese anticipate. Scrivici.",
       "text": "NOI DI [i]PAGAMEE[/i] RECUPERIAMO I TUOI CREDITI, [g]SENZA SPESE ANTICIPATE[/g]. [i]SCRIVICI[/i]",
-      "start": 35.88,
-      "end": 41.56,
+      "start": 35.8,
+      "end": 41.48,
       "dur": 5.68,
-      "s0": 35.98,
-      "s1": 40.8
+      "s0": 35.9,
+      "s1": 40.72
     }
   ]
 }

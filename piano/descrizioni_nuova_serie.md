@@ -1,6 +1,6 @@
-# Descrizioni Instagram – nuova serie (reel n. 29–38)
+# Descrizioni Instagram – nuova serie
 
-Ordine di pubblicazione proposto, ogni sera alle 20:30.
+Ordine di pubblicazione, ogni sera alle 20:30. Regole del piano in piano/REGOLE.md.
 
 ## 05/12 – n. 29 – Lo stipendio a rate? Il resto ti spetta.
 Ti pagano lo stipendio a rate: 300, 500, quando va bene 800? 💸
@@ -47,14 +47,14 @@ Commenta GIORNI e facciamo i conti degli interessi. 👇
 
 _Da verificare: D.lgs. 231/2002, art. 4, commi 3-4 (termini oltre 60 giorni) e art. 7 (clausole gravemente inique)._
 
-## 10/12 – n. 34 – Colf o badante e niente TFR? Ti spetta anche a te.
-Hai fatto la colf o il badante e ti dicono che il TFR «non c'è, non siamo un'azienda»? 🏠
-Il TFR spetta anche a colf e badanti: lo prevede il loro contratto collettivo. E per chi vive in casa si calcola anche sul valore di vitto e alloggio.
+## 10/12 – n. 39 – Licenziato per giusta causa e niente TFR? Ti spetta lo stesso.
+Ti hanno licenziato per giusta causa e ti dicono che «il TFR te lo scordi»? ✉️
+Il TFR spetta in ogni caso di fine rapporto, anche con un licenziamento per giusta causa: non è un premio, è stipendio che hai già guadagnato. E anche se contesti il licenziamento, il TFR va pagato comunque.
 Noi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate.
-Commenta BADANTE e ti aiutiamo a recuperarlo. 👇
-#badanti #colf #tfr #lavorodomestico #pagamee
+Commenta LICENZIATO e ti aiutiamo a recuperarlo. 👇
+#tfr #licenziamento #giustacausa #recuperocrediti #pagamee
 
-_Da verificare: CCNL lavoro domestico (TFR comprensivo dell'indennità di vitto e alloggio)._
+_Da verificare: Art. 2120 c.c. ("in ogni caso di cessazione"); impugnazione del licenziamento entro 60 giorni, indipendente dal TFR._
 
 ## 11/12 – n. 30 – In prova, gratis? Ogni giorno si paga.
 «Non sei adatto. E la prova non si paga»? 🙅
@@ -83,8 +83,8 @@ Commenta ULTIMA e ti seguiamo passo passo. 👇
 
 _Da verificare: Competenze di fine rapporto nei termini del CCNL; art. 429 c.p.c.; decreto ingiuntivo._
 
-## 14/12 – n. 31 – L'azienda cambia padrone? Gli arretrati ti spettano.
-L'azienda ha cambiato padrone e il nuovo ti dice «gli arretrati chiedili al vecchio»? 🏢
+## 14/12 – n. 31 – L'azienda è stata venduta? Gli arretrati ti spettano.
+L'azienda è stata venduta e il nuovo proprietario ti dice «gli arretrati chiedili al vecchio»? 🏢
 Quando un'azienda passa di mano il rapporto continua, e per i crediti che avevi vecchio e nuovo proprietario rispondono insieme. Puoi chiederli a tutti e due.
 Noi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate.
 Commenta CESSIONE e ti seguiamo passo passo. 👇

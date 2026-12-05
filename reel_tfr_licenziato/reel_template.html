@@ -897,21 +897,31 @@ const mop=(x,y,s=1)=>G(ln(0,-260,0,40,12,"#a16207")+`<path d="M -60 40 L 60 40 L
 
 /* ---------- le scene ---------- */
 
-ART.hook=sceneHook(G(house(0,0,170,"#fde68a"),"translate(170,-430)"));
-ART.home=b=>
-  house(330,1300,420,"#fde68a")+
-  A(G(paper(0,0,300,240,txt(127,80,"4 ANNI",64,GREEN)+txt(127,170,"giorno e notte",34,"#52525b")),"translate(620,700) rotate(4 150 120)"),{from:b[0]+":4",inn:"pop"})+
-  A(stamp(330,800,"FINE RAPPORTO",-8),{from:b[1]+":FINISCE",inn:"stamp"})+
-  guy({x:800,y:1800,s:0.55,look:-0.3,face:'smile',brows:'up',l:[-30,200],r:[30,200]});
-ART.boss=sceneBoss({face:'smirk',brows:'sly',eyes:'sly',lh:'open',stamp:"NON SIAMO UN'AZIENDA",at:b=>b[0]+":AZIENDA"});
+ART.hook=sceneHook(G(letter(0,0,150,"LICENZIATO",-8),"translate(80,-640)"));
+ART.years=b=>
+  A(G(paper(0,0,300,300,txt(127,110,"IN AZIENDA DA",30,"#52525b")+txt(127,215,"8 ANNI",78,GREEN)),"translate(120,700) rotate(-5 150 150)"),{from:b[0]+":8",inn:"pop"})+
+  A(G(speech(0,0,300,120,"!!",RED),"translate(640,760)"),{from:b[0]+":LITE",inn:"pop"})+
+  guy({x:380,y:1800,s:0.55,look:0.3,face:'flat',brows:'worried',l:[-30,200],r:[30,200]})+
+  boss({x:820,y:1800,s:0.55,look:-0.4,face:'smirk',brows:'angry',l:[-30,200],r:[30,200]});
+ART.letter=b=>
+  letter(330,680,420,"LICENZIAMENTO",-3)+
+  A(stamp(540,1300,"GIUSTA CAUSA",-8),{from:b[0]+":GIUSTA",inn:"stamp"})+
+  guy({x:880,y:1800,s:0.45,look:-0.3,face:'o',brows:'worried',sweat:true,l:[-30,200],r:[30,200]});
+ART.boss=sceneBoss({face:'smirk',brows:'angry',eyes:'sly',lh:'point',stamp:"TE LO SCORDI",at:b=>b[0]+":SCORDI"});
 ART.wrong=sceneWrong;
-ART.law=sceneLaw({title:"CCNL",art:"LAVORO DOMESTICO",line:"TFR|colf e badanti",p1:"TFR ANCHE A COLF E BADANTI",c1:b=>b[0]+":COLF",p2:"+ VITTO E ALLOGGIO",c2:b=>b[1]+":VITTO"});
-ART.calc=b=>
-  jar(330,1150,620,[{m:"",from:b[0]+"+0.2"},{m:"",from:b[0]+"+0.5"},{m:"",from:b[0]+"+0.8"},{m:"",from:b[0]+":MIGLIAIA"}])+
-  A(txt(770,980,"4 ANNI",70,INK),{from:b[0]+":4",inn:"pop"})+
-  A(txt(770,1100,"MIGLIAIA DI €",64,GREEN),{from:b[0]+":MIGLIAIA",inn:"stamp"})+
-  guy({x:800,y:1800,s:0.45,look:-0.3,face:'smirk',brows:'sly',l:[-30,200],r:[30,200]});
-ART.cede=sceneCede("CONTI");
+ART.law=sceneLaw({title:"CODICE CIVILE",art:"ART. 2120",line:"in ogni caso|di cessazione",p1:"IN OGNI CASO, ANCHE GIUSTA CAUSA",c1:b=>b[0]+":OGNI",p2:"STIPENDIO GIÀ GUADAGNATO",c2:b=>b[1]+":STIPENDIO"});
+ART.jar=b=>
+  jar(330,1150,620,[{m:"",from:b[0]+"+0.1"},{m:"",from:b[0]+"+0.25"},{m:"",from:b[0]+"+0.4"},{m:"",from:b[0]+"+0.55"},{m:"",from:b[0]+"+0.7"},{m:"",from:b[0]+":QUASI"}])+
+  A(txt(780,980,"8 ANNI",76,INK),{from:b[0]+":8",inn:"pop"})+
+  A(txt(780,1100,"≈ 8 MESI",76,GREEN),{from:b[0]+":MENSILITÀ",inn:"stamp"})+
+  guy({x:800,y:1800,s:0.45,look:-0.3,face:'smile',brows:'up',l:[-30,200],r:[30,200]});
+ART.both=b=>
+  letter(110,700,300,"LICENZIAMENTO",-5)+
+  A(stamp(260,1180,"SI CONTESTA",-8,INDIGO),{from:b[0]+":CONTESTARE",inn:"stamp"})+
+  jar(780,1000,420,[{m:"",from:b[0]+":TFR"},{m:"",from:b[0]+":TFR+0.2"}])+
+  A(stamp(780,1300,"SI PAGA",-8,GREEN),{from:b[0]+":PAGATO",inn:"stamp"})+
+  guy({x:540,y:1800,s:0.42,look:0,face:'smirk',brows:'sly',l:[-30,200],r:[30,200]});
+ART.cede=sceneCede("PAGO");
 ART.cta=sceneCTA2;
 
 /* ================= costruzione ================= */
@@ -1083,9 +1093,9 @@ function applyAnim(a,t){
 const SERIES_PART="";
 const COVER={
   tag:SERIES_PART,
-  title:["COLF O BADANTE", "[r]E NIENTE TFR[/r]?", "[g]TI SPETTA ANCHE A TE[/g]."],
+  title:["LICENZIATO", "E [r]NIENTE TFR[/r]?", "[g]TI SPETTA LO STESSO[/g]."],
   art:()=>
-    coverPair(G(house(0,0,170,"#fde68a"),"translate(200,-430)")),
+    coverPair(G(letter(0,0,150,"LICENZIATO",-8),"translate(120,-640)")),
 };
 window.renderCover=function(){
   ready();

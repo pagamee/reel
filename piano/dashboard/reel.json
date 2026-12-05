@@ -650,7 +650,7 @@
 "ordine": 39,
 "sigla": "n. 31",
 "serie": "Piano editoriale",
-"titolo": "L'azienda cambia padrone? Gli arretrati ti spettano.",
+"titolo": "L'azienda è stata venduta? Gli arretrati ti spettano.",
 "sezione": "Nuova serie",
 "tema": "Stipendi non pagati",
 "keyword": "CESSIONE",
@@ -658,8 +658,8 @@
 "data": "2026-12-14",
 "durata_s": 41,
 "cartella": "reel_cessione",
-"cover": "/_blob/bff84fa7a2d0b02bb6e63d464fe88880",
-"descrizione": "L'azienda ha cambiato padrone e il nuovo ti dice «gli arretrati chiedili al vecchio»? 🏢\nQuando un'azienda passa di mano il rapporto continua, e per i crediti che avevi vecchio e nuovo proprietario rispondono insieme. Puoi chiederli a tutti e due.\nNoi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate.\nCommenta CESSIONE e ti seguiamo passo passo. 👇\n#cessionedazienda #stipendinonpagati #lavoro #recuperocrediti #pagamee",
+"cover": "/_blob/45654c88fb21147d6c4970c6418726a7",
+"descrizione": "L'azienda è stata venduta e il nuovo proprietario ti dice «gli arretrati chiedili al vecchio»? 🏢\nQuando un'azienda passa di mano il rapporto continua, e per i crediti che avevi vecchio e nuovo proprietario rispondono insieme. Puoi chiederli a tutti e due.\nNoi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate.\nCommenta CESSIONE e ti seguiamo passo passo. 👇\n#cessionedazienda #stipendinonpagati #lavoro #recuperocrediti #pagamee",
 "note_legali": "Art. 2112 c.c., comma 2 (responsabilità solidale di cedente e cessionario)."
 },
 {
@@ -697,21 +697,21 @@
 "note_legali": "Art. 2120 c.c.; prescrizione quinquennale (art. 2948 c.c.) per ogni stagione."
 },
 {
-"id": "n34",
+"id": "n39",
 "ordine": 42,
-"sigla": "n. 34",
+"sigla": "n. 39",
 "serie": "Piano editoriale",
-"titolo": "Colf o badante e niente TFR? Ti spetta anche a te.",
+"titolo": "Licenziato per giusta causa e niente TFR? Ti spetta lo stesso.",
 "sezione": "Nuova serie",
 "tema": "TFR non pagato",
-"keyword": "BADANTE",
+"keyword": "LICENZIATO",
 "stato": "In calendario",
 "data": "2026-12-10",
-"durata_s": 45,
-"cartella": "reel_badante",
-"cover": "/_blob/f8115638c1731f0a9d4b4f7c963d9122",
-"descrizione": "Hai fatto la colf o il badante e ti dicono che il TFR «non c'è, non siamo un'azienda»? 🏠\nIl TFR spetta anche a colf e badanti: lo prevede il loro contratto collettivo. E per chi vive in casa si calcola anche sul valore di vitto e alloggio.\nNoi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate.\nCommenta BADANTE e ti aiutiamo a recuperarlo. 👇\n#badanti #colf #tfr #lavorodomestico #pagamee",
-"note_legali": "CCNL lavoro domestico (TFR comprensivo dell'indennità di vitto e alloggio)."
+"durata_s": 48,
+"cartella": "reel_tfr_licenziato",
+"cover": "/_blob/a3cf2d467fc866f274714854d0de13e5",
+"descrizione": "Ti hanno licenziato per giusta causa e ti dicono che «il TFR te lo scordi»? ✉️\nIl TFR spetta in ogni caso di fine rapporto, anche con un licenziamento per giusta causa: non è un premio, è stipendio che hai già guadagnato. E anche se contesti il licenziamento, il TFR va pagato comunque.\nNoi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate.\nCommenta LICENZIATO e ti aiutiamo a recuperarlo. 👇\n#tfr #licenziamento #giustacausa #recuperocrediti #pagamee",
+"note_legali": "Art. 2120 c.c. (\"in ogni caso di cessazione\"); impugnazione del licenziamento entro 60 giorni, indipendente dal TFR."
 },
 {
 "id": "n35",
