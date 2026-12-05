@@ -1,0 +1,431 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* VOICE work: a planning desk for daily Instagram reels
+   IDEA the editorial wall calendar of a newsroom, covers pinned on each evening slot
+   PICTURE the month grid with each reel's cover on its 20:30 day
+   COLOUR dashboard tokens; scheduled = series 1, published = series 2, warn/bad for review
+   TYPE dashboard serif for title and big numbers, sans for the rest
+   LAYOUT title + figures; calendar (2fr) beside next reel and theme balance (1fr); then every reel as a card */
+.pe{display:grid;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.pe-head{display:grid;gap:var(--cds-gap-lg);grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+.pe-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.pe-lede{margin:0;font-size:var(--cds-font-size-body);color:var(--color-fg-muted);max-width:62ch}
+.pe-lede b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.pe-kpis{display:grid;gap:var(--cds-gap-sm);grid-template-columns:repeat(4,minmax(0,1fr))}
+.pe-kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);min-width:0}
+.pe-kpi span{display:block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pe-kpi b{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--pe-s,var(--color-fg))}
+.pe-main{display:grid;gap:var(--cds-gap-lg);grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
+.pe-panel{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.pe-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.pe-sub{margin:0 0 var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pe-side{display:grid;gap:var(--cds-gap-lg);min-width:0}
+.pe-month+.pe-month{margin-top:var(--cds-gap-lg)}
+.pe-month h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 8px;text-transform:capitalize}
+.pe-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.pe-wd{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-align:center;padding-bottom:2px}
+.pe-day{position:relative;aspect-ratio:3/4;border-radius:8px;border:1px solid var(--color-border-line);background:var(--color-bg);overflow:hidden;min-width:0}
+.pe-day.pe-past{opacity:.55}
+.pe-day.pe-today{outline:2px solid var(--pe-c1);outline-offset:1px}
+.pe-day .pe-n{position:absolute;top:3px;left:5px;font-size:12px;font-variant-numeric:tabular-nums;z-index:2;color:var(--color-fg-muted)}
+.pe-day button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.pe-day img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.pe-day .pe-n.pe-on{background:var(--color-bg);border-radius:4px;padding:0 4px;color:var(--color-fg)}
+.pe-day .pe-k{position:absolute;left:0;right:0;bottom:0;font-size:11px;font-weight:600;padding:2px 4px;background:var(--pe-s);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.pe-day.pe-clash{outline:2px solid var(--color-bad)}
+.pe-day button:focus-visible{outline:3px solid var(--pe-c1);outline-offset:-3px}
+.pe-next{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--cds-gap-md);align-items:start}
+.pe-next img{width:88px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--color-border-line)}
+.pe-next h4{margin:2px 0 6px;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);line-height:1.3}
+.pe-when{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pe-bars{display:grid;gap:7px}
+.pe-bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:var(--cds-font-size-caption)}
+.pe-bar .pe-bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pe-track{display:flex;height:12px;border-radius:3px;background:color-mix(in srgb,var(--color-border-line) 55%,transparent);overflow:hidden}
+.pe-track i{display:block;height:100%}
+.pe-bar .pe-bv{text-align:right;font-variant-numeric:tabular-nums;color:var(--color-fg-muted)}
+.pe-bar.pe-zero .pe-bl{color:var(--color-bad)}
+.pe-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:10px}
+.pe-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--pe-s)}
+.pe-toolbar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;margin-bottom:var(--cds-gap-md)}
+.pe-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.pe-tab{font:inherit;font-size:var(--cds-font-size-caption);padding:6px 12px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer;min-height:32px}
+.pe-tab[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.pe-list{display:grid;gap:var(--cds-gap-md);grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.pe-card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:var(--cds-gap-md);background:var(--color-panel);border:1px solid var(--color-border-line);border-left:4px solid var(--pe-s);border-radius:var(--cds-radius);padding:var(--cds-pad-md);min-width:0;scroll-margin-top:24px}
+.pe-card.pe-flash{box-shadow:0 0 0 3px color-mix(in srgb,var(--pe-s) 45%,transparent)}
+.pe-card>img{width:84px;aspect-ratio:9/16;object-fit:cover;border-radius:6px;border:1px solid var(--color-border-line)}
+.pe-meta{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pe-ct{margin:2px 0 6px;font-size:15px;font-weight:var(--cds-font-weight-medium);line-height:1.3}
+.pe-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:var(--cds-font-size-caption)}
+.pe-kw{font-weight:600;letter-spacing:.02em}
+.pe-badge{padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--pe-s) 16%,transparent);color:var(--color-fg);border:1px solid color-mix(in srgb,var(--pe-s) 55%,transparent);white-space:nowrap}
+.pe-warn{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+.pe-edit{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:end}
+.pe-edit label{display:grid;gap:2px;font-size:12px;color:var(--color-fg-muted)}
+.pe-edit select,.pe-edit input{font:inherit;font-size:14px;padding:5px 6px;border:1px solid var(--color-border-line);border-radius:6px;background:var(--color-bg);color:var(--color-fg);min-height:34px}
+.pe-btn{font:inherit;font-size:var(--cds-font-size-caption);padding:6px 10px;min-height:34px;border-radius:6px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.pe-btn:hover{border-color:var(--color-fg-muted)}
+.pe-btn.pe-primary{background:var(--pe-c1);border-color:var(--pe-c1);color:#fff}
+.pe-link{all:unset;cursor:pointer;font-size:12px;color:var(--color-fg-muted);text-decoration:underline}
+.pe-card details{margin-top:8px;font-size:var(--cds-font-size-caption)}
+.pe-card summary{cursor:pointer;color:var(--color-fg-muted)}
+.pe-cap{white-space:pre-line;margin:8px 0;padding:10px;border-radius:6px;background:var(--color-bg);border:1px solid var(--color-border-line);font-size:13px;line-height:1.5}
+.pe-small{margin:6px 0 0;color:var(--color-fg-muted);font-size:12px;overflow-wrap:anywhere}
+.pe-msg{margin:0;color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+.pe-empty{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);padding:var(--cds-pad-lg) 0}
+.pe-foot{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+@media (max-width:900px){.pe-head,.pe-main{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.pe-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pe-day .pe-k{font-size:9px;padding:1px 2px}.pe-cal{gap:3px}.pe-bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.4em}}
+</style>
+
+<div class="pe">
+  <header class="pe-head" id="intro">
+    <div>
+      <h1 class="pe-title">Piano editoriale reel</h1>
+      <p class="pe-lede">Pubblicati <b data-draw="n-pub" data-source="conteggi" data-field="pubblicati" data-row="0">—</b> reel su <b data-draw="n-tot" data-source="conteggi" data-field="totale" data-row="0">—</b>. Prossimo alle 20:30: <b data-draw="next-title">—</b>, <span data-draw="next-date">—</span>. Calendario coperto fino a <b data-draw="last-date">—</b>.</p>
+    </div>
+    <div class="pe-kpis" id="numeri">
+      <div class="pe-kpi" data-s="In calendario"><span>In calendario</span><b data-draw="k-cal" data-source="conteggi" data-field="in_calendario" data-row="0">—</b></div>
+      <div class="pe-kpi" data-s="Pubblicato"><span>Pubblicati</span><b data-draw="k-pub" data-source="conteggi" data-field="pubblicati" data-row="0">—</b></div>
+      <div class="pe-kpi" data-s="Da valutare"><span>Da valutare</span><b data-draw="k-val" data-source="conteggi" data-field="da_valutare" data-row="0">—</b></div>
+      <div class="pe-kpi" data-s="Sconsigliato"><span>Sconsigliati</span><b data-draw="k-sco" data-source="conteggi" data-field="sconsigliati" data-row="0">—</b></div>
+    </div>
+  </header>
+
+  <div class="pe-main">
+    <section class="pe-panel" id="calendario">
+      <h2 class="pe-h2">Calendario di pubblicazione</h2>
+      <p class="pe-sub">Un reel al giorno alle 20:30. Tocca una copertina per aprire la scheda del reel.</p>
+      <div data-draw="calendario" data-source="piano"></div>
+    </section>
+    <div class="pe-side">
+      <section class="pe-panel" id="prossimo">
+        <h2 class="pe-h2">Prossimo reel</h2>
+        <p class="pe-sub">Il primo in calendario da oggi in poi.</p>
+        <div data-draw="prossimo" data-source="piano"></div>
+      </section>
+      <section class="pe-panel" id="temi">
+        <h2 class="pe-h2">Copertura dei 13 temi</h2>
+        <p class="pe-sub">Reel per tema, pubblicati e in calendario.</p>
+        <div data-draw="temi" data-source="temi"></div>
+      </section>
+    </div>
+  </div>
+
+  <section id="reel">
+    <h2 class="pe-h2">Tutti i reel</h2>
+    <p class="pe-sub">Cambia stato o data: la modifica si salva per tutti quelli che aprono la dashboard. Le descrizioni sono pronte da copiare su Instagram.</p>
+    <div class="pe-toolbar">
+      <div class="pe-tabs" role="group" aria-label="Filtra per stato">
+        <button type="button" class="pe-tab" data-f="" aria-pressed="true">Tutti</button>
+        <button type="button" class="pe-tab" data-f="In calendario" aria-pressed="false">In calendario</button>
+        <button type="button" class="pe-tab" data-f="Pubblicato" aria-pressed="false">Pubblicati</button>
+        <button type="button" class="pe-tab" data-f="Da valutare" aria-pressed="false">Da valutare</button>
+        <button type="button" class="pe-tab" data-f="Sconsigliato" aria-pressed="false">Sconsigliati</button>
+      </div>
+      <select class="dash-select" id="pe-tema" aria-label="Filtra per tema" data-draw="filtro-tema"></select>
+    </div>
+    <p class="pe-msg" id="pe-unsaved" hidden>La modifica non è stata salvata: per cambiare stato e date serve essere editor della dashboard.</p>
+    <div class="pe-list" data-draw="lista" data-source="piano"></div>
+  </section>
+
+  <p class="pe-foot">Le date proposte alternano i temi; il reel sui festivi è messo prima di Natale. I file video sono nel repository, nella cartella indicata in ogni scheda (out/reel_musica.mp4).</p>
+</div>
+
+<script>
+{
+  const TEMI = ['Straordinari non pagati','Tredicesima e quattordicesima','Ferie non godute','Buste paga in ritardo','Livello sbagliato nel CCNL','Part-time finti','Dimissioni per giusta causa','NASpI','Malattia trattenuta','Reperibilità non pagata','Trasferte','TFR e fallimento','Prescrizione dei crediti'];
+  window.PE_TEMI = TEMI;
+
+  dash.calc('piano', {
+    title: 'Piano con le modifiche',
+    description: 'Il catalogo dei reel con stato e data aggiornati dalle modifiche salvate sulla dashboard.',
+    inputs: ['reel', 'stato'],
+    fn: (reel, stato) => {
+      const mod = new Map((stato || []).map((s) => [s.id, s]));
+      return reel.map((r) => {
+        const s = mod.get(r.id);
+        return {...r, stato: s && s.stato ? s.stato : r.stato, data: s && typeof s.data === 'string' ? s.data : r.data, modificato: s ? 'sì' : 'no'};
+      }).sort((a, b) => Number(a.ordine) - Number(b.ordine));
+    },
+  });
+
+  dash.calc('conteggi', {
+    title: 'Conteggi per stato',
+    description: 'Quanti reel ci sono in ogni stato.',
+    inputs: ['piano'],
+    fn: (piano) => {
+      const n = (s) => piano.filter((r) => r.stato === s).length;
+      return [{pubblicati: n('Pubblicato'), in_calendario: n('In calendario'), da_valutare: n('Da valutare'), sconsigliati: n('Sconsigliato'), totale: piano.length}];
+    },
+  });
+
+  dash.calc('temi', {
+    title: 'Reel per tema',
+    description: 'Per ognuno dei 13 temi, quanti reel sono pubblicati e quanti in calendario.',
+    inputs: ['piano'],
+    fn: (piano) => ['Straordinari non pagati','Tredicesima e quattordicesima','Ferie non godute','Buste paga in ritardo','Livello sbagliato nel CCNL','Part-time finti','Dimissioni per giusta causa','NASpI','Malattia trattenuta','Reperibilità non pagata','Trasferte','TFR e fallimento','Prescrizione dei crediti','Fuori tema'].map((tema) => {
+      const rs = piano.filter((r) => r.tema === tema);
+      return {tema, pubblicati: rs.filter((r) => r.stato === 'Pubblicato').length, in_calendario: rs.filter((r) => r.stato === 'In calendario').length, totale: rs.length};
+    }),
+  });
+}
+</script>
+
+<script>
+{
+  const STATI = ['In calendario', 'Pubblicato', 'Da valutare', 'Sconsigliato'];
+  const col = (s) => ({'In calendario': dash.colors[0], 'Pubblicato': dash.colors[1], 'Da valutare': 'var(--color-warn)', 'Sconsigliato': 'var(--color-bad)'})[s] || 'var(--color-fg-muted)';
+  const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  const parse = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const today = () => iso(new Date());
+  const fmt = (s) => { const d = parse(s); return d ? d.toLocaleDateString('it-IT', {weekday: 'short', day: 'numeric', month: 'short'}) : ''; };
+  const okCover = (u) => typeof u === 'string' && u.startsWith('/_blob/');
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const filt = window.PE_FILT = window.PE_FILT || {stato: '', tema: ''};
+
+  const piano = () => dash.data('piano');
+  const scheduled = (rows) => rows.filter((r) => r.stato === 'In calendario' && parse(r.data)).sort((a, b) => a.data.localeCompare(b.data));
+  const nextReel = (rows) => scheduled(rows).find((r) => r.data >= today());
+
+  async function save(id, stato, data) {
+    let ok = true;
+    try { const db = await claude.use('db'); await db.doc('data/piano/stato/' + id).set({stato, data}); }
+    catch (e) { ok = false; }
+    document.querySelectorAll('#pe-unsaved').forEach((p) => { p.hidden = ok; });
+  }
+  async function reset(id) {
+    let ok = true;
+    try { const db = await claude.use('db'); await db.doc('data/piano/stato/' + id).delete(); }
+    catch (e) { ok = false; }
+    document.querySelectorAll('#pe-unsaved').forEach((p) => { p.hidden = ok; });
+  }
+  async function copy(text, btn, capEl) {
+    const label = btn.textContent;
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copiata ✓'; }
+    catch (e) {
+      btn.textContent = 'Selezionata: copia con Ctrl+C';
+      if (capEl) { const d = capEl.closest('details'); if (d) d.open = true; const r = document.createRange(); r.selectNodeContents(capEl); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+    }
+    setTimeout(() => { btn.textContent = label; }, 2200);
+  }
+  function openCard(id) {
+    filt.stato = ''; filt.tema = '';
+    document.querySelectorAll('.pe-tab').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === '' ? 'true' : 'false'));
+    document.querySelectorAll('#pe-tema').forEach((s) => { s.value = ''; });
+    dash.draw('lista');
+    requestAnimationFrame(() => {
+      const card = document.getElementById('reel-' + id);
+      if (!card) return;
+      card.scrollIntoView({behavior: 'smooth', block: 'center'});
+      card.classList.add('pe-flash');
+      setTimeout(() => card.classList.remove('pe-flash'), 1600);
+    });
+  }
+
+  document.querySelectorAll('.pe').forEach((e) => e.style.setProperty('--pe-c1', dash.colors[0]));
+  document.querySelectorAll('.pe-kpi[data-s]').forEach((e) => e.style.setProperty('--pe-s', col(e.dataset.s)));
+
+  const num = (name, field) => dash.draw(name, (b) => {
+    const c = dash.data('conteggi');
+    b.textContent = c.status === 'ok' && c.data && c.data[0] ? String(c.data[0][field]) : '—';
+  });
+  num('n-pub', 'pubblicati'); num('n-tot', 'totale'); num('k-pub', 'pubblicati'); num('k-cal', 'in_calendario'); num('k-val', 'da_valutare'); num('k-sco', 'sconsigliati');
+
+  dash.draw('next-title', (b) => {
+    const p = piano(); const r = p.status === 'ok' ? nextReel(p.data) : null;
+    b.textContent = r ? r.titolo : (p.status === 'ok' ? 'nessuno in calendario' : '—');
+    if (r) { b.dataset.source = 'piano'; b.dataset.field = 'titolo'; b.dataset.where = 'id=' + enc(r.id); }
+  });
+  dash.draw('next-date', (s) => {
+    const p = piano(); const r = p.status === 'ok' ? nextReel(p.data) : null;
+    s.textContent = r ? (r.data === today() ? 'stasera' : fmt(r.data)) : '—';
+  });
+  dash.draw('last-date', (b) => {
+    const p = piano(); const s = p.status === 'ok' ? scheduled(p.data) : [];
+    b.textContent = s.length ? fmt(s[s.length - 1].data) : '—';
+  });
+
+  dash.draw('calendario', (box) => {
+    const p = piano();
+    box.replaceChildren();
+    if (p.status !== 'ok') { box.append(el('p', 'pe-empty', p.status === 'error' ? 'Il calendario non si è caricato.' : '—')); return; }
+    const s = scheduled(p.data);
+    const t = today();
+    const byDay = new Map();
+    s.forEach((r) => { if (!byDay.has(r.data)) byDay.set(r.data, []); byDay.get(r.data).push(r); });
+    const first = parse([t, ...s.map((r) => r.data)].sort()[0]);
+    const last = parse([t, ...s.map((r) => r.data)].sort().slice(-1)[0]);
+    for (let m = new Date(first.getFullYear(), first.getMonth(), 1); m <= last; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
+      const wrap = el('div', 'pe-month');
+      wrap.append(el('h3', '', m.toLocaleDateString('it-IT', {month: 'long', year: 'numeric'})));
+      const grid = el('div', 'pe-cal');
+      ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'].forEach((w) => grid.append(el('div', 'pe-wd', w)));
+      const lead = (m.getDay() + 6) % 7;
+      for (let i = 0; i < lead; i++) grid.append(el('div'));
+      const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+      for (let d = 1; d <= days; d++) {
+        const key = iso(new Date(m.getFullYear(), m.getMonth(), d));
+        const cell = el('div', 'pe-day');
+        if (key < t) cell.classList.add('pe-past');
+        if (key === t) cell.classList.add('pe-today');
+        const n = el('span', 'pe-n', String(d));
+        const rs = byDay.get(key) || [];
+        if (rs.length) {
+          const r = rs[0];
+          cell.style.setProperty('--pe-s', col(r.stato));
+          if (rs.length > 1) cell.classList.add('pe-clash');
+          n.classList.add('pe-on');
+          const b = el('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', d + ': ' + r.titolo + (rs.length > 1 ? ' (più reel nello stesso giorno)' : ''));
+          if (okCover(r.cover)) { const img = el('img'); img.src = r.cover; img.alt = ''; img.loading = 'lazy'; b.append(img); }
+          const k = el('span', 'pe-k', (rs.length > 1 ? rs.length + '× ' : '') + r.keyword);
+          k.dataset.source = 'piano'; k.dataset.field = 'keyword'; k.dataset.where = 'id=' + enc(r.id);
+          b.append(k);
+          b.addEventListener('click', () => openCard(r.id));
+          cell.append(b);
+        }
+        cell.append(n);
+        grid.append(cell);
+      }
+      wrap.append(grid);
+      box.append(wrap);
+    }
+  });
+
+  dash.draw('prossimo', (box) => {
+    const p = piano();
+    box.replaceChildren();
+    if (p.status !== 'ok') { box.append(el('p', 'pe-empty', p.status === 'error' ? 'Non caricato.' : '—')); return; }
+    const r = nextReel(p.data);
+    if (!r) { box.append(el('p', 'pe-empty', 'Nessun reel in calendario da oggi in poi. Metti un reel “In calendario” e scegli la data.')); return; }
+    const wrap = el('div', 'pe-next');
+    if (okCover(r.cover)) { const img = el('img'); img.src = r.cover; img.alt = 'Copertina'; wrap.append(img); } else wrap.append(el('div'));
+    const body = el('div');
+    body.append(el('div', 'pe-when', (r.data === today() ? 'Stasera' : fmt(r.data)) + ' · 20:30 · ' + r.sigla));
+    const h = el('h4', '', r.titolo); h.dataset.source = 'piano'; h.dataset.field = 'titolo'; h.dataset.where = 'id=' + enc(r.id);
+    body.append(h);
+    body.append(el('div', 'pe-when', 'Commenta ' + r.keyword + ' · ' + r.tema));
+    const acts = el('div', 'pe-edit');
+    const c = el('button', 'pe-btn pe-primary', 'Copia descrizione'); c.type = 'button';
+    c.addEventListener('click', () => copy(r.descrizione, c, null));
+    const o = el('button', 'pe-btn', 'Apri scheda'); o.type = 'button';
+    o.addEventListener('click', () => openCard(r.id));
+    acts.append(c, o);
+    body.append(acts);
+    wrap.append(body);
+    box.append(wrap);
+  });
+
+  dash.draw('temi', (box) => {
+    const tm = dash.data('temi');
+    box.replaceChildren();
+    if (tm.status !== 'ok' || !Array.isArray(tm.data)) { box.append(el('p', 'pe-empty', tm.status === 'error' ? 'Non caricato.' : '—')); return; }
+    const lg = el('div', 'pe-legend');
+    const l1 = el('span', '', 'Pubblicati'); l1.style.setProperty('--pe-s', col('Pubblicato'));
+    const l2 = el('span', '', 'In calendario'); l2.style.setProperty('--pe-s', col('In calendario'));
+    lg.append(l1, l2); box.append(lg);
+    const rows = tm.data.filter((r) => r.tema !== 'Fuori tema' || r.totale > 0);
+    const max = Math.max(1, ...rows.map((r) => r.pubblicati + r.in_calendario));
+    const list = el('div', 'pe-bars');
+    rows.forEach((r) => {
+      const row = el('div', 'pe-bar');
+      if (r.pubblicati + r.in_calendario === 0 && r.tema !== 'Fuori tema') row.classList.add('pe-zero');
+      const lab = el('span', 'pe-bl', r.tema); lab.title = r.tema;
+      const tr = el('div', 'pe-track');
+      const a = el('i'); a.style.width = (r.pubblicati / max * 100) + '%'; a.style.background = col('Pubblicato');
+      const b = el('i'); b.style.width = (r.in_calendario / max * 100) + '%'; b.style.background = col('In calendario');
+      tr.append(a, b);
+      const v = el('span', 'pe-bv', r.pubblicati + '+' + r.in_calendario);
+      v.title = r.pubblicati + ' pubblicati, ' + r.in_calendario + ' in calendario';
+      row.append(lab, tr, v);
+      list.append(row);
+    });
+    box.append(list);
+  });
+
+  dash.draw('filtro-tema', (sel) => {
+    const p = piano();
+    const present = p.status === 'ok' ? new Set(p.data.map((r) => r.tema)) : new Set();
+    const opts = [...window.PE_TEMI, 'Fuori tema'].filter((t) => present.has(t));
+    sel.replaceChildren(new Option('Tutti i temi', ''), ...opts.map((t) => new Option(t, t)));
+    sel.value = filt.tema;
+    sel.onchange = () => { filt.tema = sel.value; dash.draw('lista'); };
+  });
+
+  dash.draw('lista', (box) => {
+    const p = piano();
+    box.replaceChildren();
+    if (p.status !== 'ok') { box.append(el('p', 'pe-empty', p.status === 'error' ? 'L’elenco dei reel non si è caricato.' : '—')); return; }
+    const rank = {'In calendario': 0, 'Da valutare': 1, 'Sconsigliato': 2, 'Pubblicato': 3};
+    const dayCount = new Map();
+    scheduled(p.data).forEach((r) => dayCount.set(r.data, (dayCount.get(r.data) || []).concat(r.sigla)));
+    const rows = p.data
+      .filter((r) => !filt.stato || r.stato === filt.stato)
+      .filter((r) => !filt.tema || r.tema === filt.tema)
+      .sort((a, b) => (rank[a.stato] ?? 9) - (rank[b.stato] ?? 9) || (a.stato === 'In calendario' ? (a.data || '9').localeCompare(b.data || '9') : 0) || Number(a.ordine) - Number(b.ordine));
+    if (!rows.length) { box.append(el('p', 'pe-empty', 'Nessun reel con questi filtri.')); return; }
+    rows.forEach((r) => {
+      const card = el('article', 'pe-card'); card.id = 'reel-' + r.id;
+      card.style.setProperty('--pe-s', col(r.stato));
+      if (okCover(r.cover)) { const img = el('img'); img.src = r.cover; img.alt = 'Copertina'; img.loading = 'lazy'; card.append(img); } else card.append(el('div'));
+      const body = el('div');
+      body.append(el('div', 'pe-meta', r.sigla + ' · ' + r.tema + ' · ' + r.durata_s + ' s'));
+      const h = el('h3', 'pe-ct', r.titolo); h.dataset.source = 'piano'; h.dataset.field = 'titolo'; h.dataset.where = 'id=' + enc(r.id);
+      body.append(h);
+      const chips = el('div', 'pe-chips');
+      chips.append(el('span', 'pe-kw', 'Commenta ' + r.keyword));
+      const badge = el('span', 'pe-badge', r.stato); badge.dataset.source = 'piano'; badge.dataset.field = 'stato'; badge.dataset.where = 'id=' + enc(r.id);
+      chips.append(badge);
+      if (r.stato === 'In calendario') chips.append(el('span', 'pe-when', r.data ? fmt(r.data) + ' · 20:30' : 'data da scegliere'));
+      body.append(chips);
+      const clash = r.stato === 'In calendario' && r.data ? (dayCount.get(r.data) || []).filter((x) => x !== r.sigla) : [];
+      if (clash.length) body.append(el('div', 'pe-warn', 'Stesso giorno di ' + clash.join(', ')));
+
+      const ed = el('div', 'pe-edit');
+      const ls = el('label', '', 'Stato');
+      const sel = el('select'); sel.id = 'stato-' + r.id;
+      STATI.forEach((s) => sel.append(new Option(s, s)));
+      sel.value = r.stato;
+      sel.addEventListener('change', () => save(r.id, sel.value, r.data || ''));
+      ls.append(sel);
+      const ld = el('label', '', 'Data');
+      const inp = el('input'); inp.type = 'date'; inp.id = 'data-' + r.id; inp.min = '2026-01-01'; inp.max = '2027-12-31'; inp.value = r.data || '';
+      inp.addEventListener('change', () => { if (inp.value && inp.validity.valid) save(r.id, sel.value === 'Pubblicato' ? 'Pubblicato' : 'In calendario', inp.value); });
+      inp.addEventListener('blur', () => { inp.value = r.data || ''; });
+      ld.append(inp);
+      ed.append(ls, ld);
+      const cp = el('button', 'pe-btn', 'Copia descrizione'); cp.type = 'button';
+      ed.append(cp);
+      if (r.modificato === 'sì') {
+        const rs = el('button', 'pe-link', 'Ripristina proposta'); rs.type = 'button';
+        rs.addEventListener('click', () => reset(r.id));
+        ed.append(rs);
+      }
+      body.append(ed);
+
+      const det = el('details');
+      det.append(el('summary', '', 'Descrizione e note legali'));
+      const cap = el('div', 'pe-cap', r.descrizione);
+      det.append(cap);
+      const leg = el('p', 'pe-small', 'Da verificare: ' + r.note_legali);
+      det.append(leg);
+      det.append(el('p', 'pe-small', 'Video: ' + r.cartella + '/out/reel_musica.mp4'));
+      body.append(det);
+      cp.addEventListener('click', () => copy(r.descrizione, cp, cap));
+      card.append(body);
+      box.append(card);
+    });
+  });
+
+  document.querySelectorAll('.pe-tab').forEach((b) => b.addEventListener('click', () => {
+    filt.stato = b.dataset.f || '';
+    document.querySelectorAll('.pe-tab').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    dash.draw('lista');
+  }));
+}
+</script>
