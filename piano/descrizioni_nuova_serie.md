@@ -1,6 +1,6 @@
 # Descrizioni Instagram – nuova serie
 
-Ordine di pubblicazione, ogni sera alle 20:30. Regole del piano in piano/REGOLE.md.
+Ordine di pubblicazione, ogni giorno alle 18:00. Regole del piano in piano/REGOLE.md.
 
 ## 05/12 – n. 29 – Lo stipendio a rate? Il resto ti spetta.
 Ti pagano lo stipendio a rate: 300, 500, quando va bene 800? 💸

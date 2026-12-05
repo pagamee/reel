@@ -3,7 +3,7 @@
 <style>
 /* VOICE work: a planning desk for daily Instagram reels
    IDEA the editorial wall calendar of a newsroom, covers pinned on each evening slot
-   PICTURE the month grid with each reel's cover on its 20:30 day
+   PICTURE the month grid with each reel's cover on its 18:00 day
    COLOUR dashboard tokens; scheduled = series 1, published = series 2, warn/bad for review
    TYPE dashboard serif for title and big numbers, sans for the rest
    LAYOUT title + figures; calendar (2fr) beside next reel and theme balance (1fr); then every reel as a card */
@@ -87,7 +87,7 @@
   <header class="pe-head" id="intro">
     <div>
       <h1 class="pe-title">Piano editoriale reel</h1>
-      <p class="pe-lede">Pubblicati <b data-draw="n-pub" data-source="conteggi" data-field="pubblicati" data-row="0">—</b> reel su <b data-draw="n-tot" data-source="conteggi" data-field="totale" data-row="0">—</b>. Prossimo alle 20:30: <b data-draw="next-title">—</b>, <span data-draw="next-date">—</span>. Calendario coperto fino a <b data-draw="last-date">—</b>.</p>
+      <p class="pe-lede">Pubblicati <b data-draw="n-pub" data-source="conteggi" data-field="pubblicati" data-row="0">—</b> reel su <b data-draw="n-tot" data-source="conteggi" data-field="totale" data-row="0">—</b>. Prossimo alle 18:00: <b data-draw="next-title">—</b>, <span data-draw="next-date">—</span>. Calendario coperto fino a <b data-draw="last-date">—</b>.</p>
     </div>
     <div class="pe-kpis" id="numeri">
       <div class="pe-kpi" data-s="In calendario"><span>In calendario</span><b data-draw="k-cal" data-source="conteggi" data-field="in_calendario" data-row="0">—</b></div>
@@ -100,7 +100,7 @@
   <div class="pe-main">
     <section class="pe-panel" id="calendario">
       <h2 class="pe-h2">Calendario di pubblicazione</h2>
-      <p class="pe-sub">Un reel al giorno alle 20:30. Tocca una copertina per aprire la scheda del reel.</p>
+      <p class="pe-sub">Un reel al giorno alle 18:00. Tocca una copertina per aprire la scheda del reel.</p>
       <div data-draw="calendario" data-source="piano"></div>
     </section>
     <div class="pe-side">
@@ -315,7 +315,7 @@
     const wrap = el('div', 'pe-next');
     if (okCover(r.cover)) { const img = el('img'); img.src = r.cover; img.alt = 'Copertina'; wrap.append(img); } else wrap.append(el('div'));
     const body = el('div');
-    body.append(el('div', 'pe-when', (r.data === today() ? 'Stasera' : fmt(r.data)) + ' · 20:30 · ' + r.sigla));
+    body.append(el('div', 'pe-when', (r.data === today() ? 'Stasera' : fmt(r.data)) + ' · 18:00 · ' + r.sigla));
     const h = el('h4', '', r.titolo); h.dataset.source = 'piano'; h.dataset.field = 'titolo'; h.dataset.where = 'id=' + enc(r.id);
     body.append(h);
     body.append(el('div', 'pe-when', 'Commenta ' + r.keyword + ' · ' + r.tema));
@@ -391,7 +391,7 @@
       chips.append(el('span', 'pe-kw', 'Commenta ' + r.keyword));
       const badge = el('span', 'pe-badge', r.stato); badge.dataset.source = 'piano'; badge.dataset.field = 'stato'; badge.dataset.where = 'id=' + enc(r.id);
       chips.append(badge);
-      if (r.stato === 'In calendario') chips.append(el('span', 'pe-when', r.data ? fmt(r.data) + ' · 20:30' : 'data da scegliere'));
+      if (r.stato === 'In calendario') chips.append(el('span', 'pe-when', r.data ? fmt(r.data) + ' · 18:00' : 'data da scegliere'));
       body.append(chips);
       const clash = r.stato === 'In calendario' && r.data ? (dayCount.get(r.data) || []).filter((x) => x !== r.sigla) : [];
       if (clash.length) body.append(el('div', 'pe-warn', 'Stesso giorno di ' + clash.join(', ')));
