@@ -60,3 +60,7 @@ const bulb=(x,y,s=1)=>G(`<path d="M -70 -10 A 90 90 0 1 1 70 -10 Q 40 30 40 70 L
 /* scopa a frange (pulizie) */
 const mop=(x,y,s=1)=>G(ln(0,-260,0,40,12,"#a16207")+`<path d="M -60 40 L 60 40 L 80 120 L -80 120 Z" fill="#e0e7ff" stroke="${INK}" stroke-width="7"/>`+
   ln(-50,60,-60,118,4,"#94a3b8")+ln(-20,60,-22,118,4,"#94a3b8")+ln(20,60,22,118,4,"#94a3b8")+ln(50,60,60,118,4,"#94a3b8"),`translate(${x},${y}) scale(${s})`);
+/* bicchiere (cameriere) */
+const glass=(x,y,s=1,rot=0)=>G(`<path d="M -40 -90 L 40 -90 Q 44 -20 0 0 Q -44 -20 -40 -90 Z" fill="rgba(191,219,254,0.5)" stroke="${INK}" stroke-width="6"/>`+ln(0,0,0,60,6)+ln(-28,60,28,60,7),`translate(${x},${y}) rotate(${rot}) scale(${s})`);
+/* macchina fotografica */
+const camera=(x,y,s=1)=>G(rct(-110,-60,220,140,18,"#e4e4e7",7)+rct(-60,-86,70,30,8,"#d4d4d8",6)+cir(0,10,46,"#3f3f46",7)+cir(0,10,24,"#93c5fd",5)+cir(72,-30,8,RED,0),`translate(${x},${y}) scale(${s})`);

@@ -1,0 +1,127 @@
+{
+  "total": 41.88,
+  "engine": "kokoro-im_nicola-1.00",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.22,
+      "dur": 3.22,
+      "s0": 0.12,
+      "s1": 3.03
+    },
+    {
+      "id": "b02",
+      "visual": "years",
+      "say": "Dopo dieci anni, Andrea lascia l'azienda. Gli arriva il TFR.",
+      "text": "DOPO [g]10 ANNI[/g] ANDREA LASCIA L'AZIENDA. ARRIVA IL TFR",
+      "start": 3.22,
+      "end": 6.9,
+      "dur": 3.68,
+      "s0": 3.32,
+      "s1": 6.68
+    },
+    {
+      "id": "b03",
+      "visual": "years",
+      "say": "Ma la cifra è più bassa di quella che si aspettava.",
+      "text": "MA LA CIFRA È [r]PIÙ BASSA DEL PREVISTO[/r]",
+      "start": 6.9,
+      "end": 9.34,
+      "dur": 2.44,
+      "s0": 7.0,
+      "s1": 9.175
+    },
+    {
+      "id": "b04",
+      "visual": "boss",
+      "say": "«Ho sommato quello che ho messo da parte ogni anno. Fine.»",
+      "text": "«HO SOMMATO QUELLO MESSO DA PARTE OGNI ANNO. [r]FINE[/r]»",
+      "start": 9.34,
+      "end": 11.99,
+      "dur": 2.65,
+      "s0": 9.44,
+      "s1": 11.83
+    },
+    {
+      "id": "b05",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 11.99,
+      "end": 13.89,
+      "dur": 1.9,
+      "s0": 12.09,
+      "s1": 13.59
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Il TFR messo da parte va rivalutato ogni anno: uno e mezzo per cento, più tre quarti dell'inflazione.",
+      "text": "OGNI ANNO VA [g]RIVALUTATO[/g]: [g]1,5% + 75% DELL'INFLAZIONE[/g]",
+      "start": 13.89,
+      "end": 19.45,
+      "dur": 5.56,
+      "s0": 13.99,
+      "s1": 19.18
+    },
+    {
+      "id": "b07",
+      "visual": "rate",
+      "say": "Nel duemilaventidue, con l'inflazione alta, la rivalutazione è stata quasi del dieci per cento.",
+      "text": "NEL 2022 LA RIVALUTAZIONE È STATA [g]QUASI DEL 10%[/g]",
+      "start": 19.45,
+      "end": 24.55,
+      "dur": 5.1,
+      "s0": 19.55,
+      "s1": 24.25
+    },
+    {
+      "id": "b08",
+      "visual": "check",
+      "say": "Il consiglio: chiedi il prospetto di calcolo, anno per anno. Se manca la rivalutazione, la differenza si recupera.",
+      "text": "CHIEDI IL [g]PROSPETTO DI CALCOLO[/g]: SE MANCA LA RIVALUTAZIONE, [g]SI RECUPERA[/g]",
+      "start": 24.55,
+      "end": 30.8,
+      "dur": 6.25,
+      "s0": 24.65,
+      "s1": 30.665
+    },
+    {
+      "id": "b09",
+      "visual": "cede",
+      "say": "Il capo ci ripensa. «Va bene, rifacciamo il conto.»",
+      "text": "IL CAPO CI RIPENSA. «VA BENE, [g]RIFACCIAMO IL CONTO[/g]»",
+      "start": 30.8,
+      "end": 34.28,
+      "dur": 3.48,
+      "s0": 30.9,
+      "s1": 33.99
+    },
+    {
+      "id": "b10",
+      "visual": "cta",
+      "say": "Il tuo TFR ti sembra troppo basso?",
+      "text": "IL TUO TFR TI SEMBRA [r]TROPPO BASSO[/r]?",
+      "start": 34.28,
+      "end": 36.67,
+      "dur": 2.39,
+      "s0": 34.38,
+      "s1": 36.49
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Noi di Pagamì recuperiamo i tuoi crediti, senza spese anticipate. Scrivici.",
+      "text": "NOI DI [i]PAGAMEE[/i] RECUPERIAMO I TUOI CREDITI, [g]SENZA SPESE ANTICIPATE[/g]. [i]SCRIVICI[/i]",
+      "start": 36.67,
+      "end": 41.88,
+      "dur": 5.21,
+      "s0": 36.77,
+      "s1": 41.12
+    }
+  ]
+}

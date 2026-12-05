@@ -1,0 +1,127 @@
+{
+  "total": 40.45,
+  "engine": "kokoro-im_nicola-1.00",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.24,
+      "dur": 3.24,
+      "s0": 0.12,
+      "s1": 2.95
+    },
+    {
+      "id": "b02",
+      "visual": "tray",
+      "say": "Andrea fa il cameriere. Una sera, gli cade un vassoio di bicchieri.",
+      "text": "ANDREA FA IL CAMERIERE. UNA SERA, [r]GLI CADE UN VASSOIO[/r]",
+      "start": 3.24,
+      "end": 6.73,
+      "dur": 3.49,
+      "s0": 3.34,
+      "s1": 6.53
+    },
+    {
+      "id": "b03",
+      "visual": "slip",
+      "say": "A fine mese, in busta paga: meno duecento euro. «Bicchieri rotti.»",
+      "text": "A FINE MESE, IN BUSTA: [r]−200 €[/r]. «BICCHIERI ROTTI»",
+      "start": 6.73,
+      "end": 10.52,
+      "dur": 3.79,
+      "s0": 6.83,
+      "s1": 10.33
+    },
+    {
+      "id": "b04",
+      "visual": "boss",
+      "say": "«Rompi, paghi. E la prossima volta te ne scalo il doppio.»",
+      "text": "«ROMPI, PAGHI. [r]LA PROSSIMA VOLTA IL DOPPIO[/r]»",
+      "start": 10.52,
+      "end": 13.81,
+      "dur": 3.29,
+      "s0": 10.62,
+      "s1": 13.51
+    },
+    {
+      "id": "b05",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 13.81,
+      "end": 15.345,
+      "dur": 1.535,
+      "s0": 13.91,
+      "s1": 15.325
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Le multe disciplinari esistono. Ma solo dopo una contestazione scritta, e al massimo quattro ore di paga.",
+      "text": "LE MULTE CI SONO, MA [g]DOPO UNA CONTESTAZIONE SCRITTA[/g] E [g]MAX 4 ORE DI PAGA[/g]",
+      "start": 15.345,
+      "end": 21.25,
+      "dur": 5.905,
+      "s0": 15.36,
+      "s1": 20.95
+    },
+    {
+      "id": "b07",
+      "visual": "law",
+      "say": "E i danni non si scalano a piacere: il datore deve dimostrare la tua colpa.",
+      "text": "I DANNI NON SI SCALANO A PIACERE: [g]IL DATORE DEVE DIMOSTRARE LA COLPA[/g]",
+      "start": 21.25,
+      "end": 25.23,
+      "dur": 3.98,
+      "s0": 21.35,
+      "s1": 24.93
+    },
+    {
+      "id": "b08",
+      "visual": "calc",
+      "say": "E se succede ogni mese? In un anno, sono duemilaquattrocento euro da recuperare.",
+      "text": "E SE SUCCEDE OGNI MESE? IN UN ANNO, [g]2.400 € DA RECUPERARE[/g]",
+      "start": 25.23,
+      "end": 29.53,
+      "dur": 4.3,
+      "s0": 25.33,
+      "s1": 29.21
+    },
+    {
+      "id": "b09",
+      "visual": "cede",
+      "say": "Il capo ci ripensa. «Va bene, te li ridò.»",
+      "text": "IL CAPO CI RIPENSA. «VA BENE, [g]TE LI RIDÒ[/g]»",
+      "start": 29.53,
+      "end": 32.26,
+      "dur": 2.73,
+      "s0": 29.63,
+      "s1": 32.0
+    },
+    {
+      "id": "b10",
+      "visual": "cta",
+      "say": "Ti scalano soldi dallo stipendio, senza spiegazioni?",
+      "text": "TI SCALANO SOLDI DALLO STIPENDIO [r]SENZA SPIEGAZIONI[/r]?",
+      "start": 32.26,
+      "end": 35.19,
+      "dur": 2.93,
+      "s0": 32.36,
+      "s1": 35.01
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Noi di Pagamì recuperiamo i tuoi crediti, senza spese anticipate. Scrivici.",
+      "text": "NOI DI [i]PAGAMEE[/i] RECUPERIAMO I TUOI CREDITI, [g]SENZA SPESE ANTICIPATE[/g]. [i]SCRIVICI[/i]",
+      "start": 35.19,
+      "end": 40.45,
+      "dur": 5.26,
+      "s0": 35.29,
+      "s1": 39.69
+    }
+  ]
+}

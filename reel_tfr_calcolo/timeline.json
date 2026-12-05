@@ -1,0 +1,127 @@
+{
+  "total": 48.66,
+  "engine": "take",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.32,
+      "dur": 3.32,
+      "s0": 0.14,
+      "s1": 3.163
+    },
+    {
+      "id": "b02",
+      "visual": "slip",
+      "say": "Andrea prende milleottocento euro: milleseicento di paga base, più duecento di superminimo.",
+      "text": "ANDREA PRENDE [g]1.800 €[/g]: 1.600 DI PAGA BASE + [g]200 DI SUPERMINIMO[/g]",
+      "start": 3.32,
+      "end": 9.03,
+      "dur": 5.71,
+      "s0": 3.42,
+      "s1": 8.874
+    },
+    {
+      "id": "b03",
+      "visual": "slip",
+      "say": "Quando se ne va, scopre che il TFR è calcolato solo sulla paga base.",
+      "text": "QUANDO SE NE VA: TFR CALCOLATO [r]SOLO SULLA PAGA BASE[/r]",
+      "start": 9.03,
+      "end": 13.42,
+      "dur": 4.39,
+      "s0": 9.13,
+      "s1": 13.064
+    },
+    {
+      "id": "b04",
+      "visual": "boss",
+      "say": "«Il superminimo è un regalo mio. Nel TFR non entra.»",
+      "text": "«IL SUPERMINIMO È UN REGALO MIO. [r]NEL TFR NON ENTRA[/r]»",
+      "start": 13.42,
+      "end": 17.36,
+      "dur": 3.94,
+      "s0": 13.52,
+      "s1": 17.171
+    },
+    {
+      "id": "b05",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 17.36,
+      "end": 19.09,
+      "dur": 1.73,
+      "s0": 17.46,
+      "s1": 19.005
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Di regola, il TFR si calcola su tutto quello che ricevi in modo non occasionale.",
+      "text": "DI REGOLA, IL TFR SI CALCOLA [g]SU TUTTO QUELLO CHE RICEVI[/g] IN MODO NON OCCASIONALE",
+      "start": 19.09,
+      "end": 24.27,
+      "dur": 5.18,
+      "s0": 19.17,
+      "s1": 24.096
+    },
+    {
+      "id": "b07",
+      "visual": "law",
+      "say": "Quindi anche superminimo e indennità fisse. Salvo quello che dice il tuo contratto collettivo.",
+      "text": "QUINDI ANCHE [g]SUPERMINIMO[/g] E [g]INDENNITÀ FISSE[/g], SALVO IL TUO CCNL",
+      "start": 24.27,
+      "end": 30.03,
+      "dur": 5.76,
+      "s0": 24.37,
+      "s1": 29.684
+    },
+    {
+      "id": "b08",
+      "visual": "calc",
+      "say": "In dieci anni, duecento euro esclusi ogni mese fanno quasi duemila euro di TFR in meno.",
+      "text": "IN 10 ANNI, 200 € ESCLUSI AL MESE FANNO [r]QUASI 2.000 € DI TFR IN MENO[/r]",
+      "start": 30.03,
+      "end": 36.05,
+      "dur": 6.02,
+      "s0": 30.13,
+      "s1": 35.882
+    },
+    {
+      "id": "b09",
+      "visual": "cede",
+      "say": "Il capo ci ripensa. «Va bene, ricalcolo tutto.»",
+      "text": "IL CAPO CI RIPENSA. «VA BENE, [g]RICALCOLO TUTTO[/g]»",
+      "start": 36.05,
+      "end": 39.73,
+      "dur": 3.68,
+      "s0": 36.15,
+      "s1": 39.412
+    },
+    {
+      "id": "b10",
+      "visual": "cta",
+      "say": "Ti hanno calcolato il TFR solo sulla paga base?",
+      "text": "TI HANNO CALCOLATO IL TFR [r]SOLO SULLA PAGA BASE[/r]?",
+      "start": 39.73,
+      "end": 43.08,
+      "dur": 3.35,
+      "s0": 39.83,
+      "s1": 42.804
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Noi di Pagamì recuperiamo i tuoi crediti, senza spese anticipate. Scrivici.",
+      "text": "NOI DI [i]PAGAMEE[/i] RECUPERIAMO I TUOI CREDITI, [g]SENZA SPESE ANTICIPATE[/g]. [i]SCRIVICI[/i]",
+      "start": 43.08,
+      "end": 48.66,
+      "dur": 5.58,
+      "s0": 43.18,
+      "s1": 47.9
+    }
+  ]
+}
