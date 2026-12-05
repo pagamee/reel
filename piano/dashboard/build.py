@@ -117,6 +117,42 @@ R=[
 TIT={"P1":"Il contratto dice 24 ore. Ma ne lavori 40?","P2":"Ti sei dimesso? Il TFR ti spetta. E senza rate.","P3":"Fai il lavoro del responsabile? Va pagato.","P4":"Ti pagavano in parte fuori busta? Il TFR è su tutto.","P5":"Trasferito da lunedì? Servono ragioni vere.","P6":"«Firma, o non ti pago»? Non funziona così.","P7":"Ore 23: «Domani entri alle 6»? C'è un limite.","P8":"Figlio piccolo e turni di notte? La legge ti tutela.",
 "n01":"Fai 50 ore, te ne pagano 40? Le altre ti spettano.","n02":"La tredicesima non è un regalo di Natale.","n03":"Lasci il lavoro con 20 giorni di ferie? Vanno pagati.","n04":"Lo stipendio arriva sempre in ritardo? Non è un tuo problema.","n05":"Assunto al 5°, fai un lavoro da 3°? Ti spetta di più.",
 "n06":"«Da lunedì passi a part-time»? Serve il tuo sì.","n07":"Non ti pagano e vuoi andartene? Giusta causa.","n08":"Licenziato per colpa tua? La NASpI ti spetta.","n09":"In malattia e ti tolgono soldi? Non funziona così.","n10":"Reperibile nel weekend? Va pagata.","n11":"In trasferta paghi tu le spese? Vanno rimborsate.","n12":"Azienda fallita? Il TFR e gli stipendi non sono persi.","n13":"Ti devono soldi da anni? Forse sei ancora in tempo.","n14":"«Il forfait copre tutto»? Non sempre.","n15":"La quattordicesima «da noi non esiste»? Dipende dal tuo CCNL.","n16":"Hai la busta paga ma non i soldi? È una prova.","n17":"Apprendista, ma nessuno ti forma? Ti spetta di più.","n18":"Part-time da 20 ore, ne fai 30? Le ore in più si pagano.","n19":"«Sei impiegato, niente straordinari»? Falso.","n20":"Lavori a Natale e ti pagano uguale? Ti spetta di più.","n21":"Ti cambi prima di timbrare? Quel tempo si paga.","n22":"Ore di permesso mai usate? Te le devono pagare.","n23":"Pagato in contanti e meno della busta? La differenza si recupera.","n24":"Il tuo CCNL ti paga troppo poco? La paga si può alzare.","n25":"Stagista sulla carta, dipendente nei fatti? Ti spetta la paga vera.","n26":"Il tuo fondo pensione è fermo? Quei soldi si recuperano.","n27":"Ti ammali in ferie? Quei giorni non sono persi.","n28":"L'azienda chiude e non ti paga? Il TFR si può recuperare."}
+
+# --- Nuova serie (dicembre 2026): stipendi, fatture e TFR non pagati ---
+F="Noi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate."
+NEW=[
+("n29","n. 29","acconti","Stipendi non pagati","ACCONTI","2026-12-05",
+ "Ti pagano lo stipendio a rate: 300, 500, quando va bene 800? 💸\nLo stipendio va pagato tutto, alla scadenza. Gli acconti non cancellano il resto, e su quello che manca maturano interessi e rivalutazione.\n"+F+"\nCommenta ACCONTI e ti diciamo come recuperarlo. 👇\n#stipendio #stipendinonpagati #bustapaga #recuperocrediti #pagamee",
+ "Art. 2099 c.c.; art. 429 c.p.c. (interessi e rivalutazione); decreto ingiuntivo con le buste paga."),
+("n30","n. 30","prova","Stipendi non pagati","PROVA","2026-12-11",
+ "«Non sei adatto. E la prova non si paga»? 🙅\nDurante il periodo di prova sei un dipendente a tutti gli effetti: ogni giorno lavorato va pagato, con ferie, tredicesima e TFR maturati. E il patto di prova va firmato prima di iniziare.\n"+F+"\nCommenta PROVA e ti aiutiamo a farti pagare. 👇\n#periododiprova #stipendio #lavoro #recuperocrediti #pagamee",
+ "Art. 2096 c.c.: patto di prova scritto; retribuzione dovuta per il periodo lavorato."),
+("n31","n. 31","cessione","Stipendi non pagati","CESSIONE","2026-12-14",
+ "L'azienda ha cambiato padrone e il nuovo ti dice «gli arretrati chiedili al vecchio»? 🏢\nQuando un'azienda passa di mano il rapporto continua, e per i crediti che avevi vecchio e nuovo proprietario rispondono insieme. Puoi chiederli a tutti e due.\n"+F+"\nCommenta CESSIONE e ti seguiamo passo passo. 👇\n#cessionedazienda #stipendinonpagati #lavoro #recuperocrediti #pagamee",
+ "Art. 2112 c.c., comma 2 (responsabilità solidale di cedente e cessionario)."),
+("n32","n. 32","appalto","Stipendi non pagati","APPALTO","2026-12-08",
+ "Lavori in appalto, la cooperativa non ti paga e il committente dice «non sei un nostro dipendente»? 🧹\nNegli appalti il committente risponde insieme all'appaltatore per stipendi, TFR e contributi, fino a 2 anni dalla fine dell'appalto.\n"+F+"\nCommenta APPALTO e verifichiamo il tuo caso. 👇\n#appalto #cooperative #stipendinonpagati #recuperocrediti #pagamee",
+ "Art. 29, comma 2, d.lgs. 276/2003; verificare eventuali deroghe del CCNL e il termine di 2 anni."),
+("n33","n. 33","stagionale","TFR non pagato","STAGIONALE","2026-12-07",
+ "Fai la stagione e ti dicono che «per sei mesi il TFR non spetta»? ☀️\nIl TFR spetta per ogni rapporto di lavoro dipendente, di qualsiasi durata: anche a termine, anche stagionale. E se non te l'hanno mai pagato, puoi recuperare anche le stagioni passate, in genere entro 5 anni.\n"+F+"\nCommenta STAGIONALE e facciamo i conti. 👇\n#tfr #stagionali #lavorostagionale #recuperocrediti #pagamee",
+ "Art. 2120 c.c.; prescrizione quinquennale (art. 2948 c.c.) per ogni stagione."),
+("n34","n. 34","badante","TFR non pagato","BADANTE","2026-12-10",
+ "Hai fatto la colf o il badante e ti dicono che il TFR «non c'è, non siamo un'azienda»? 🏠\nIl TFR spetta anche a colf e badanti: lo prevede il loro contratto collettivo. E per chi vive in casa si calcola anche sul valore di vitto e alloggio.\n"+F+"\nCommenta BADANTE e ti aiutiamo a recuperarlo. 👇\n#badanti #colf #tfr #lavorodomestico #pagamee",
+ "CCNL lavoro domestico (TFR comprensivo dell'indennità di vitto e alloggio)."),
+("n35","n. 35","fine_rapporto","TFR non pagato","ULTIMA","2026-12-13",
+ "Te ne sei andato e l'ultima busta paga, con il TFR, non arriva mai? 📦\nA fine rapporto spettano ultimo stipendio, ferie non godute, ratei di tredicesima e TFR, nei tempi del CCNL. Dopo maturano interessi e rivalutazione, e con l'ultima busta si può chiedere un decreto ingiuntivo.\n"+F+"\nCommenta ULTIMA e ti seguiamo passo passo. 👇\n#tfr #dimissioni #bustapaga #recuperocrediti #pagamee",
+ "Competenze di fine rapporto nei termini del CCNL; art. 429 c.p.c.; decreto ingiuntivo."),
+("n36","n. 36","fattura_interessi","Fatture non pagate","FATTURA","2026-12-06",
+ "Hai mandato la fattura mesi fa e il cliente non risponde più? 🧾\nTra imprese e professionisti una fattura si paga di regola entro 30 giorni. Dopo scattano in automatico gli interessi di mora (tasso BCE + 8 punti) e 40 € in più per ogni fattura.\n"+F+"\nCommenta FATTURA e ti aiutiamo a farti pagare. 👇\n#fatturenonpagate #freelance #partitaiva #recuperocrediti #pagamee",
+ "D.lgs. 231/2002, artt. 4, 5 e 6; esteso ai lavoratori autonomi dalla L. 81/2017, art. 2."),
+("n37","n. 37","fattura_120","Fatture non pagate","GIORNI","2026-12-09",
+ "Il tuo cliente ti paga sempre a 120 giorni, «perché da noi funziona così»? 🚚\nTra imprese, oltre 60 giorni serve un accordo espresso, e se il termine è gravemente iniquo non vale. Per ogni giorno di ritardo maturano gli interessi di mora.\n"+F+"\nCommenta GIORNI e facciamo i conti degli interessi. 👇\n#fatturenonpagate #pmi #ritardipagamento #recuperocrediti #pagamee",
+ "D.lgs. 231/2002, art. 4, commi 3-4 (termini oltre 60 giorni) e art. 7 (clausole gravemente inique)."),
+("n38","n. 38","fattura_decreto","Fatture non pagate","DECRETO","2026-12-12",
+ "Il cliente non paga la fattura e ti dice «fammi causa, ci vorranno anni»? ⚖️\nNon serve per forza una causa lunga: per un'impresa bastano la fattura e l'estratto delle scritture contabili per chiedere un decreto ingiuntivo. Se il cliente non si oppone entro 40 giorni, si può pignorare.\n"+F+"\nCommenta DECRETO e ti spieghiamo come funziona. 👇\n#decretoingiuntivo #fatturenonpagate #artigiani #recuperocrediti #pagamee",
+ "Artt. 633, 634 e 641 c.p.c. (prova scritta per imprenditori, opposizione entro 40 giorni)."),
+]
+TIT.update({"n29":"Lo stipendio a rate? Il resto ti spetta.","n30":"In prova, gratis? Ogni giorno si paga.","n31":"L'azienda cambia padrone? Gli arretrati ti spettano.","n32":"Lavori in appalto e non ti pagano? Paga anche il committente.","n33":"Stagionale e niente TFR? Ti spetta lo stesso.","n34":"Colf o badante e niente TFR? Ti spetta anche a te.","n35":"Te ne sei andato e l'ultima busta non arriva? Ti spetta tutto.","n36":"Il cliente non paga la fattura? Ci sono gli interessi.","n37":"Fatture pagate a 120 giorni? Non sempre è legale.","n38":"«Fammi causa, ci vorranno anni»? C'è il decreto ingiuntivo."})
 def titolo(c):
     t=open(f"{ROOT}/reel_{c}/reel_template.html").read()
     m=re.search(r"  title:(\[.*\]),",t); arr=json.loads(m.group(1))
@@ -128,9 +164,10 @@ def dur(c):
         if os.path.exists(p):
             return round(float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]).decode()))
 rows=[]
-for i,(id_,sig,c,tema,kw,st,data,cap,leg) in enumerate(R):
+R=[(a,b,c,d,e,(f if f=="Pubblicato" else "Archiviato"),"",h,i,"Archivio") for (a,b,c,d,e,f,g,h,i) in R]+[(a,b,c,d,e,"In calendario",g,h,i,"Nuova serie") for (a,b,c,d,e,g,h,i) in NEW]
+for i,(id_,sig,c,tema,kw,st,data,cap,leg,sez) in enumerate(R):
     rows.append({"id":id_,"ordine":i+1,"sigla":sig,"serie":"Serie video" if id_.startswith("P") else "Piano editoriale",
-      "titolo":TIT[id_],"tema":tema,"keyword":kw,"stato":st,"data":data,"durata_s":dur(c),
+      "titolo":TIT[id_],"sezione":sez,"tema":tema,"keyword":kw,"stato":st,"data":data,"durata_s":dur(c),
       "cartella":"reel_"+c,"cover":"/_blob/"+B[c],"descrizione":cap,"note_legali":leg})
 json.dump(rows,open(OUT,"w"),ensure_ascii=False,indent=0)
 print(len(rows), os.path.getsize(OUT))

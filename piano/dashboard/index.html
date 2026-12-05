@@ -75,6 +75,9 @@
 .pe-small{margin:6px 0 0;color:var(--color-fg-muted);font-size:12px;overflow-wrap:anywhere}
 .pe-msg{margin:0;color:var(--color-bad);font-size:var(--cds-font-size-caption)}
 .pe-empty{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);padding:var(--cds-pad-lg) 0}
+.pe-arch>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:var(--cds-pad-md) 0}
+.pe-arch>summary::before{content:'▸';color:var(--color-fg-muted)}
+.pe-arch[open]>summary::before{content:'▾'}
 .pe-foot{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
 @media (max-width:900px){.pe-head,.pe-main{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.pe-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pe-day .pe-k{font-size:9px;padding:1px 2px}.pe-cal{gap:3px}.pe-bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.4em}}
@@ -89,8 +92,8 @@
     <div class="pe-kpis" id="numeri">
       <div class="pe-kpi" data-s="In calendario"><span>In calendario</span><b data-draw="k-cal" data-source="conteggi" data-field="in_calendario" data-row="0">—</b></div>
       <div class="pe-kpi" data-s="Pubblicato"><span>Pubblicati</span><b data-draw="k-pub" data-source="conteggi" data-field="pubblicati" data-row="0">—</b></div>
-      <div class="pe-kpi" data-s="Da valutare"><span>Da valutare</span><b data-draw="k-val" data-source="conteggi" data-field="da_valutare" data-row="0">—</b></div>
-      <div class="pe-kpi" data-s="Sconsigliato"><span>Sconsigliati</span><b data-draw="k-sco" data-source="conteggi" data-field="sconsigliati" data-row="0">—</b></div>
+      <div class="pe-kpi" data-s="In calendario"><span>Nuova serie</span><b data-draw="k-new" data-source="conteggi" data-field="nuovi" data-row="0">—</b></div>
+      <div class="pe-kpi" data-s="Archiviato"><span>In archivio</span><b data-draw="k-arc" data-source="conteggi" data-field="archiviati" data-row="0">—</b></div>
     </div>
   </header>
 
@@ -107,23 +110,21 @@
         <div data-draw="prossimo" data-source="piano"></div>
       </section>
       <section class="pe-panel" id="temi">
-        <h2 class="pe-h2">Copertura dei 13 temi</h2>
-        <p class="pe-sub">Reel per tema, pubblicati e in calendario.</p>
+        <h2 class="pe-h2">Nuova serie per tema</h2>
+        <p class="pe-sub">Stipendi, fatture e TFR non pagati: reel pubblicati e in calendario.</p>
         <div data-draw="temi" data-source="temi"></div>
       </section>
     </div>
   </div>
 
   <section id="reel">
-    <h2 class="pe-h2">Tutti i reel</h2>
+    <h2 class="pe-h2">Nuova serie: stipendi, fatture e TFR non pagati</h2>
     <p class="pe-sub">Cambia stato o data: la modifica si salva per tutti quelli che aprono la dashboard. Le descrizioni sono pronte da copiare su Instagram.</p>
     <div class="pe-toolbar">
       <div class="pe-tabs" role="group" aria-label="Filtra per stato">
         <button type="button" class="pe-tab" data-f="" aria-pressed="true">Tutti</button>
         <button type="button" class="pe-tab" data-f="In calendario" aria-pressed="false">In calendario</button>
         <button type="button" class="pe-tab" data-f="Pubblicato" aria-pressed="false">Pubblicati</button>
-        <button type="button" class="pe-tab" data-f="Da valutare" aria-pressed="false">Da valutare</button>
-        <button type="button" class="pe-tab" data-f="Sconsigliato" aria-pressed="false">Sconsigliati</button>
       </div>
       <select class="dash-select" id="pe-tema" aria-label="Filtra per tema" data-draw="filtro-tema"></select>
     </div>
@@ -131,12 +132,20 @@
     <div class="pe-list" data-draw="lista" data-source="piano"></div>
   </section>
 
-  <p class="pe-foot">Le date proposte alternano i temi; il reel sui festivi è messo prima di Natale. I file video sono nel repository, nella cartella indicata in ogni scheda (out/reel_musica.mp4).</p>
+  <section id="archivio">
+    <details class="pe-arch">
+      <summary><span class="pe-h2">Archivio</span> <span class="pe-when">· reel prodotti prima della nuova serie</span></summary>
+      <p class="pe-sub">Quelli già pubblicati restano segnati come pubblicati; gli altri sono archiviati e fuori dal calendario. Per riusarne uno, mettilo “In calendario” e scegli la data.</p>
+      <div class="pe-list" data-draw="archivio" data-source="piano"></div>
+    </details>
+  </section>
+
+  <p class="pe-foot">Le date della nuova serie alternano stipendi, fatture e TFR. I file video sono nel repository, nella cartella indicata in ogni scheda (out/reel_musica.mp4).</p>
 </div>
 
 <script>
 {
-  const TEMI = ['Straordinari non pagati','Tredicesima e quattordicesima','Ferie non godute','Buste paga in ritardo','Livello sbagliato nel CCNL','Part-time finti','Dimissioni per giusta causa','NASpI','Malattia trattenuta','Reperibilità non pagata','Trasferte','TFR e fallimento','Prescrizione dei crediti'];
+  const TEMI = ['Stipendi non pagati', 'Fatture non pagate', 'TFR non pagato'];
   window.PE_TEMI = TEMI;
 
   dash.calc('piano', {
@@ -158,16 +167,16 @@
     inputs: ['piano'],
     fn: (piano) => {
       const n = (s) => piano.filter((r) => r.stato === s).length;
-      return [{pubblicati: n('Pubblicato'), in_calendario: n('In calendario'), da_valutare: n('Da valutare'), sconsigliati: n('Sconsigliato'), totale: piano.length}];
+      return [{pubblicati: n('Pubblicato'), in_calendario: n('In calendario'), archiviati: n('Archiviato'), nuovi: piano.filter((r) => r.sezione === 'Nuova serie').length, totale: piano.length}];
     },
   });
 
   dash.calc('temi', {
-    title: 'Reel per tema',
-    description: 'Per ognuno dei 13 temi, quanti reel sono pubblicati e quanti in calendario.',
+    title: 'Nuova serie per tema',
+    description: 'Per i tre temi della nuova serie, quanti reel sono pubblicati e quanti in calendario.',
     inputs: ['piano'],
-    fn: (piano) => ['Straordinari non pagati','Tredicesima e quattordicesima','Ferie non godute','Buste paga in ritardo','Livello sbagliato nel CCNL','Part-time finti','Dimissioni per giusta causa','NASpI','Malattia trattenuta','Reperibilità non pagata','Trasferte','TFR e fallimento','Prescrizione dei crediti','Fuori tema'].map((tema) => {
-      const rs = piano.filter((r) => r.tema === tema);
+    fn: (piano) => ['Stipendi non pagati', 'Fatture non pagate', 'TFR non pagato'].map((tema) => {
+      const rs = piano.filter((r) => r.sezione === 'Nuova serie' && r.tema === tema);
       return {tema, pubblicati: rs.filter((r) => r.stato === 'Pubblicato').length, in_calendario: rs.filter((r) => r.stato === 'In calendario').length, totale: rs.length};
     }),
   });
@@ -176,8 +185,8 @@
 
 <script>
 {
-  const STATI = ['In calendario', 'Pubblicato', 'Da valutare', 'Sconsigliato'];
-  const col = (s) => ({'In calendario': dash.colors[0], 'Pubblicato': dash.colors[1], 'Da valutare': 'var(--color-warn)', 'Sconsigliato': 'var(--color-bad)'})[s] || 'var(--color-fg-muted)';
+  const STATI = ['In calendario', 'Pubblicato', 'Archiviato', 'Da valutare', 'Sconsigliato'];
+  const col = (s) => ({'In calendario': dash.colors[0], 'Pubblicato': dash.colors[1], 'Archiviato': 'var(--color-fg-muted)', 'Da valutare': 'var(--color-warn)', 'Sconsigliato': 'var(--color-bad)'})[s] || 'var(--color-fg-muted)';
   const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
   const parse = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
   const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -233,7 +242,7 @@
     const c = dash.data('conteggi');
     b.textContent = c.status === 'ok' && c.data && c.data[0] ? String(c.data[0][field]) : '—';
   });
-  num('n-pub', 'pubblicati'); num('n-tot', 'totale'); num('k-pub', 'pubblicati'); num('k-cal', 'in_calendario'); num('k-val', 'da_valutare'); num('k-sco', 'sconsigliati');
+  num('n-pub', 'pubblicati'); num('n-tot', 'totale'); num('k-pub', 'pubblicati'); num('k-cal', 'in_calendario'); num('k-new', 'nuovi'); num('k-arc', 'archiviati');
 
   dash.draw('next-title', (b) => {
     const p = piano(); const r = p.status === 'ok' ? nextReel(p.data) : null;
@@ -329,7 +338,7 @@
     const l1 = el('span', '', 'Pubblicati'); l1.style.setProperty('--pe-s', col('Pubblicato'));
     const l2 = el('span', '', 'In calendario'); l2.style.setProperty('--pe-s', col('In calendario'));
     lg.append(l1, l2); box.append(lg);
-    const rows = tm.data.filter((r) => r.tema !== 'Fuori tema' || r.totale > 0);
+    const rows = tm.data;
     const max = Math.max(1, ...rows.map((r) => r.pubblicati + r.in_calendario));
     const list = el('div', 'pe-bars');
     rows.forEach((r) => {
@@ -350,23 +359,24 @@
 
   dash.draw('filtro-tema', (sel) => {
     const p = piano();
-    const present = p.status === 'ok' ? new Set(p.data.map((r) => r.tema)) : new Set();
-    const opts = [...window.PE_TEMI, 'Fuori tema'].filter((t) => present.has(t));
+    const present = p.status === 'ok' ? new Set(p.data.filter((r) => r.sezione === 'Nuova serie').map((r) => r.tema)) : new Set();
+    const opts = window.PE_TEMI.filter((t) => present.has(t));
     sel.replaceChildren(new Option('Tutti i temi', ''), ...opts.map((t) => new Option(t, t)));
     sel.value = filt.tema;
     sel.onchange = () => { filt.tema = sel.value; dash.draw('lista'); };
   });
 
-  dash.draw('lista', (box) => {
+  const renderList = (box, sezione, useFilters) => {
     const p = piano();
     box.replaceChildren();
     if (p.status !== 'ok') { box.append(el('p', 'pe-empty', p.status === 'error' ? 'L’elenco dei reel non si è caricato.' : '—')); return; }
-    const rank = {'In calendario': 0, 'Da valutare': 1, 'Sconsigliato': 2, 'Pubblicato': 3};
+    const rank = {'In calendario': 0, 'Da valutare': 1, 'Sconsigliato': 2, 'Archiviato': 3, 'Pubblicato': 4};
     const dayCount = new Map();
     scheduled(p.data).forEach((r) => dayCount.set(r.data, (dayCount.get(r.data) || []).concat(r.sigla)));
     const rows = p.data
-      .filter((r) => !filt.stato || r.stato === filt.stato)
-      .filter((r) => !filt.tema || r.tema === filt.tema)
+      .filter((r) => r.sezione === sezione)
+      .filter((r) => !useFilters || !filt.stato || r.stato === filt.stato)
+      .filter((r) => !useFilters || !filt.tema || r.tema === filt.tema)
       .sort((a, b) => (rank[a.stato] ?? 9) - (rank[b.stato] ?? 9) || (a.stato === 'In calendario' ? (a.data || '9').localeCompare(b.data || '9') : 0) || Number(a.ordine) - Number(b.ordine));
     if (!rows.length) { box.append(el('p', 'pe-empty', 'Nessun reel con questi filtri.')); return; }
     rows.forEach((r) => {
@@ -420,7 +430,9 @@
       card.append(body);
       box.append(card);
     });
-  });
+  };
+  dash.draw('lista', (box) => renderList(box, 'Nuova serie', true));
+  dash.draw('archivio', (box) => renderList(box, 'Archivio', false));
 
   document.querySelectorAll('.pe-tab').forEach((b) => b.addEventListener('click', () => {
     filt.stato = b.dataset.f || '';
