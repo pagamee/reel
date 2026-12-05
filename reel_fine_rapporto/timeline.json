@@ -1,0 +1,127 @@
+{
+  "total": 48.98,
+  "engine": "take",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.53,
+      "dur": 3.53,
+      "s0": 0.14,
+      "s1": 3.196
+    },
+    {
+      "id": "b02",
+      "visual": "leave",
+      "say": "Andrea si dimette, con il preavviso. Ultimo giorno di lavoro.",
+      "text": "ANDREA SI DIMETTE, CON IL PREAVVISO. [g]ULTIMO GIORNO[/g]",
+      "start": 3.53,
+      "end": 7.43,
+      "dur": 3.9,
+      "s0": 3.63,
+      "s1": 7.283
+    },
+    {
+      "id": "b03",
+      "visual": "wait",
+      "say": "Passano tre mesi. Niente ultimo stipendio, niente TFR.",
+      "text": "PASSANO 3 MESI: [r]NIENTE ULTIMO STIPENDIO, NIENTE TFR[/r]",
+      "start": 7.43,
+      "end": 11.94,
+      "dur": 4.51,
+      "s0": 7.53,
+      "s1": 11.588
+    },
+    {
+      "id": "b04",
+      "visual": "boss",
+      "say": "«Le competenze finali? Con calma, ho altro da fare.»",
+      "text": "«LE COMPETENZE FINALI? [r]CON CALMA[/r], HO ALTRO DA FARE»",
+      "start": 11.94,
+      "end": 15.35,
+      "dur": 3.41,
+      "s0": 12.04,
+      "s1": 15.13
+    },
+    {
+      "id": "b05",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 15.35,
+      "end": 17.07,
+      "dur": 1.72,
+      "s0": 15.45,
+      "s1": 16.946
+    },
+    {
+      "id": "b06",
+      "visual": "list",
+      "say": "A fine rapporto spettano l'ultimo stipendio, le ferie non godute, i ratei di tredicesima e il TFR.",
+      "text": "SPETTANO [g]ULTIMO STIPENDIO[/g], [g]FERIE[/g], [g]RATEI[/g] E [g]TFR[/g]",
+      "start": 17.07,
+      "end": 24.29,
+      "dur": 7.22,
+      "s0": 17.17,
+      "s1": 24.154
+    },
+    {
+      "id": "b07",
+      "visual": "law",
+      "say": "Vanno pagati nei tempi del contratto collettivo. Dopo, maturano interessi e rivalutazione.",
+      "text": "NEI TEMPI DEL CCNL. DOPO, [g]INTERESSI E RIVALUTAZIONE[/g]",
+      "start": 24.29,
+      "end": 30.15,
+      "dur": 5.86,
+      "s0": 24.39,
+      "s1": 29.984
+    },
+    {
+      "id": "b08",
+      "visual": "decree",
+      "say": "E con l'ultima busta paga si può chiedere un decreto ingiuntivo.",
+      "text": "CON L'ULTIMA BUSTA PAGA, [g]DECRETO INGIUNTIVO[/g]",
+      "start": 30.15,
+      "end": 34.6,
+      "dur": 4.45,
+      "s0": 30.25,
+      "s1": 34.28
+    },
+    {
+      "id": "b09",
+      "visual": "cede",
+      "say": "Il vecchio capo ci ripensa. «Va bene, bonifico entro venerdì.»",
+      "text": "IL VECCHIO CAPO CI RIPENSA. «VA BENE, [g]BONIFICO ENTRO VENERDÌ[/g]»",
+      "start": 34.6,
+      "end": 39.37,
+      "dur": 4.77,
+      "s0": 34.7,
+      "s1": 39.014
+    },
+    {
+      "id": "b10",
+      "visual": "cta",
+      "say": "Te ne sei andato, e ti devono ancora l'ultima busta?",
+      "text": "TE NE SEI ANDATO E [r]TI DEVONO L'ULTIMA BUSTA[/r]?",
+      "start": 39.37,
+      "end": 42.88,
+      "dur": 3.51,
+      "s0": 39.47,
+      "s1": 42.537
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Noi di Pagamì recuperiamo i tuoi crediti, senza spese anticipate. Scrivici.",
+      "text": "NOI DI [i]PAGAMEE[/i] RECUPERIAMO I TUOI CREDITI, [g]SENZA SPESE ANTICIPATE[/g]. [i]SCRIVICI[/i]",
+      "start": 42.88,
+      "end": 48.98,
+      "dur": 6.1,
+      "s0": 42.98,
+      "s1": 48.22
+    }
+  ]
+}

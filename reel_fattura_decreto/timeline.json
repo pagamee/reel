@@ -1,0 +1,127 @@
+{
+  "total": 42.93,
+  "engine": "take",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose che chi non ti paga spera che tu non scopra mai.",
+      "text": "COSE CHE CHI NON TI PAGA SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.11,
+      "dur": 3.11,
+      "s0": 0.14,
+      "s1": 2.866
+    },
+    {
+      "id": "b02",
+      "visual": "job",
+      "say": "Andrea è un elettricista. Ha rifatto l'impianto di un ristorante.",
+      "text": "ANDREA È UN [g]ELETTRICISTA[/g]: HA RIFATTO L'IMPIANTO DI UN RISTORANTE",
+      "start": 3.11,
+      "end": 6.835,
+      "dur": 3.725,
+      "s0": 3.21,
+      "s1": 6.735
+    },
+    {
+      "id": "b03",
+      "visual": "unpaid",
+      "say": "Fattura da tremila euro. Mai pagata.",
+      "text": "FATTURA DA [g]3.000 €[/g]. [r]MAI PAGATA[/r]",
+      "start": 6.835,
+      "end": 9.58,
+      "dur": 2.745,
+      "s0": 6.92,
+      "s1": 9.362
+    },
+    {
+      "id": "b04",
+      "visual": "boss",
+      "say": "«Fammi causa. Ci vorranno anni.»",
+      "text": "«FAMMI CAUSA. [r]CI VORRANNO ANNI[/r]»",
+      "start": 9.58,
+      "end": 11.86,
+      "dur": 2.28,
+      "s0": 9.68,
+      "s1": 11.496
+    },
+    {
+      "id": "b05",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 11.86,
+      "end": 13.69,
+      "dur": 1.83,
+      "s0": 11.96,
+      "s1": 13.445
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Non serve per forza una causa lunga: c'è il decreto ingiuntivo.",
+      "text": "NON SERVE PER FORZA UNA CAUSA LUNGA: C'È IL [g]DECRETO INGIUNTIVO[/g]",
+      "start": 13.69,
+      "end": 17.94,
+      "dur": 4.25,
+      "s0": 13.79,
+      "s1": 17.633
+    },
+    {
+      "id": "b07",
+      "visual": "law",
+      "say": "Per un'impresa, bastano la fattura e l'estratto delle scritture contabili.",
+      "text": "BASTANO [g]LA FATTURA[/g] E [g]L'ESTRATTO DELLE SCRITTURE CONTABILI[/g]",
+      "start": 17.94,
+      "end": 22.14,
+      "dur": 4.2,
+      "s0": 18.04,
+      "s1": 21.944
+    },
+    {
+      "id": "b08",
+      "visual": "decree",
+      "say": "Il giudice ordina di pagare. E se il cliente non si oppone entro quaranta giorni, si può pignorare.",
+      "text": "SE NON SI OPPONE [g]ENTRO 40 GIORNI[/g], SI PUÒ [g]PIGNORARE[/g]",
+      "start": 22.14,
+      "end": 28.52,
+      "dur": 6.38,
+      "s0": 22.24,
+      "s1": 28.324
+    },
+    {
+      "id": "b09",
+      "visual": "cede",
+      "say": "Il cliente ci ripensa. «Va bene, ti faccio il bonifico.»",
+      "text": "IL CLIENTE CI RIPENSA. «VA BENE, [g]TI FACCIO IL BONIFICO[/g]»",
+      "start": 28.52,
+      "end": 32.56,
+      "dur": 4.04,
+      "s0": 28.62,
+      "s1": 32.197
+    },
+    {
+      "id": "b10",
+      "visual": "cta",
+      "say": "Un cliente non ti paga, e ti dice «fammi causa»?",
+      "text": "UN CLIENTE NON TI PAGA E TI DICE [r]«FAMMI CAUSA»[/r]?",
+      "start": 32.56,
+      "end": 36.55,
+      "dur": 3.99,
+      "s0": 32.66,
+      "s1": 36.188
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Noi di Pagamì recuperiamo i tuoi crediti, senza spese anticipate. Scrivici.",
+      "text": "NOI DI [i]PAGAMEE[/i] RECUPERIAMO I TUOI CREDITI, [g]SENZA SPESE ANTICIPATE[/g]. [i]SCRIVICI[/i]",
+      "start": 36.55,
+      "end": 42.93,
+      "dur": 6.38,
+      "s0": 36.65,
+      "s1": 42.17
+    }
+  ]
+}

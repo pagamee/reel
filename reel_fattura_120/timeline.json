@@ -1,0 +1,127 @@
+{
+  "total": 44.49,
+  "engine": "take",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose che chi non ti paga spera che tu non scopra mai.",
+      "text": "COSE CHE CHI NON TI PAGA SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.36,
+      "dur": 3.36,
+      "s0": 0.14,
+      "s1": 3.001
+    },
+    {
+      "id": "b02",
+      "visual": "van",
+      "say": "Andrea ha una piccola ditta di trasporti, e lavora per un grande cliente.",
+      "text": "ANDREA HA UNA [g]PICCOLA DITTA DI TRASPORTI[/g] E LAVORA PER UN GRANDE CLIENTE",
+      "start": 3.36,
+      "end": 7.66,
+      "dur": 4.3,
+      "s0": 3.46,
+      "s1": 7.464
+    },
+    {
+      "id": "b03",
+      "visual": "days",
+      "say": "Ogni fattura viene pagata dopo centoventi giorni. Quando va bene.",
+      "text": "OGNI FATTURA PAGATA [r]DOPO 120 GIORNI[/r]. QUANDO VA BENE",
+      "start": 7.66,
+      "end": 11.79,
+      "dur": 4.13,
+      "s0": 7.76,
+      "s1": 11.529
+    },
+    {
+      "id": "b04",
+      "visual": "boss",
+      "say": "«Da noi si paga così. Se non ti sta bene, ne trovo un altro.»",
+      "text": "«DA NOI SI PAGA COSÌ. [r]SE NON TI STA BENE, NE TROVO UN ALTRO[/r]»",
+      "start": 11.79,
+      "end": 15.39,
+      "dur": 3.6,
+      "s0": 11.89,
+      "s1": 15.086
+    },
+    {
+      "id": "b05",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 15.39,
+      "end": 17.5,
+      "dur": 2.11,
+      "s0": 15.49,
+      "s1": 17.226
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Tra imprese, per andare oltre sessanta giorni serve un accordo espresso. E se è gravemente iniquo, non vale.",
+      "text": "OLTRE 60 GIORNI SERVE [g]UN ACCORDO ESPRESSO[/g]. SE È GRAVEMENTE INIQUO, [g]NON VALE[/g]",
+      "start": 17.5,
+      "end": 24.5,
+      "dur": 7.0,
+      "s0": 17.6,
+      "s1": 24.334
+    },
+    {
+      "id": "b07",
+      "visual": "law",
+      "say": "E per ogni giorno di ritardo maturano gli interessi di mora.",
+      "text": "E PER OGNI GIORNO DI RITARDO, [g]INTERESSI DI MORA[/g]",
+      "start": 24.5,
+      "end": 27.88,
+      "dur": 3.38,
+      "s0": 24.6,
+      "s1": 27.634
+    },
+    {
+      "id": "b08",
+      "visual": "calc",
+      "say": "Su anni di fatture, sono migliaia di euro di interessi mai chiesti.",
+      "text": "SU ANNI DI FATTURE, [g]MIGLIAIA DI EURO[/g] DI INTERESSI MAI CHIESTI",
+      "start": 27.88,
+      "end": 32.02,
+      "dur": 4.14,
+      "s0": 27.98,
+      "s1": 31.733
+    },
+    {
+      "id": "b09",
+      "visual": "cede",
+      "say": "Il cliente ci ripensa. «Va bene, sessanta giorni.»",
+      "text": "IL CLIENTE CI RIPENSA. «VA BENE, [g]60 GIORNI[/g]»",
+      "start": 32.02,
+      "end": 35.95,
+      "dur": 3.93,
+      "s0": 32.12,
+      "s1": 35.589
+    },
+    {
+      "id": "b10",
+      "visual": "cta",
+      "say": "Le tue fatture te le pagano sempre in ritardo?",
+      "text": "LE TUE FATTURE [r]TE LE PAGANO SEMPRE IN RITARDO[/r]?",
+      "start": 35.95,
+      "end": 38.83,
+      "dur": 2.88,
+      "s0": 36.05,
+      "s1": 38.606
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Noi di Pagamì recuperiamo i tuoi crediti, senza spese anticipate. Scrivici.",
+      "text": "NOI DI [i]PAGAMEE[/i] RECUPERIAMO I TUOI CREDITI, [g]SENZA SPESE ANTICIPATE[/g]. [i]SCRIVICI[/i]",
+      "start": 38.83,
+      "end": 44.49,
+      "dur": 5.66,
+      "s0": 38.93,
+      "s1": 43.73
+    }
+  ]
+}
