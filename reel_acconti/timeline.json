@@ -1,0 +1,138 @@
+{
+  "total": 46.51,
+  "engine": "take",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.38,
+      "dur": 3.38,
+      "s0": 0.14,
+      "s1": 3.197
+    },
+    {
+      "id": "b02",
+      "visual": "slip",
+      "say": "Andrea dovrebbe prendere millequattrocento euro al mese.",
+      "text": "ANDREA DOVREBBE PRENDERE [g]1.400 €[/g] AL MESE",
+      "start": 3.38,
+      "end": 6.55,
+      "dur": 3.17,
+      "s0": 3.48,
+      "s1": 6.443
+    },
+    {
+      "id": "b03",
+      "visual": "acconti",
+      "say": "Ma da sei mesi gli arrivano solo acconti: trecento, cinquecento, quando va bene ottocento.",
+      "text": "MA DA 6 MESI ARRIVANO SOLO [r]ACCONTI[/r]: 300, 500, QUANDO VA BENE 800",
+      "start": 6.55,
+      "end": 12.19,
+      "dur": 5.64,
+      "s0": 6.65,
+      "s1": 11.842
+    },
+    {
+      "id": "b04",
+      "visual": "boss",
+      "say": "«Intanto prendi questi. Il resto, prima o poi.»",
+      "text": "«INTANTO PRENDI QUESTI. [r]IL RESTO, PRIMA O POI[/r]»",
+      "start": 12.19,
+      "end": 15.25,
+      "dur": 3.06,
+      "s0": 12.29,
+      "s1": 15.015
+    },
+    {
+      "id": "b05",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 15.25,
+      "end": 17.2,
+      "dur": 1.95,
+      "s0": 15.35,
+      "s1": 17.033
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Lo stipendio va pagato tutto, alla scadenza. Gli acconti non cancellano il resto.",
+      "text": "LO STIPENDIO VA PAGATO [g]TUTTO, ALLA SCADENZA[/g]. GLI ACCONTI NON CANCELLANO IL RESTO",
+      "start": 17.2,
+      "end": 22.74,
+      "dur": 5.54,
+      "s0": 17.3,
+      "s1": 22.583
+    },
+    {
+      "id": "b07",
+      "visual": "law",
+      "say": "E su quello che manca maturano interessi e rivalutazione.",
+      "text": "SU QUELLO CHE MANCA MATURANO [g]INTERESSI E RIVALUTAZIONE[/g]",
+      "start": 22.74,
+      "end": 26.34,
+      "dur": 3.6,
+      "s0": 22.84,
+      "s1": 26.146
+    },
+    {
+      "id": "b08",
+      "visual": "calc",
+      "say": "In sei mesi mancano più di cinquemila euro.",
+      "text": "IN 6 MESI MANCANO [r]OLTRE 5.000 €[/r]",
+      "start": 26.34,
+      "end": 29.32,
+      "dur": 2.98,
+      "s0": 26.44,
+      "s1": 29.113
+    },
+    {
+      "id": "b09",
+      "visual": "decree",
+      "say": "E con le buste paga si può chiedere al giudice un decreto ingiuntivo.",
+      "text": "CON LE BUSTE PAGA SI CHIEDE UN [g]DECRETO INGIUNTIVO[/g]",
+      "start": 29.32,
+      "end": 34.09,
+      "dur": 4.77,
+      "s0": 29.42,
+      "s1": 33.73
+    },
+    {
+      "id": "b10",
+      "visual": "cede",
+      "say": "Il capo ci ripensa. «Va bene, saldo tutto.»",
+      "text": "IL CAPO CI RIPENSA. «VA BENE, [g]SALDO TUTTO[/g]»",
+      "start": 34.09,
+      "end": 38.05,
+      "dur": 3.96,
+      "s0": 34.19,
+      "s1": 37.686
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Ti pagano a rate, quando gli va?",
+      "text": "TI PAGANO [r]A RATE, QUANDO GLI VA[/r]?",
+      "start": 38.05,
+      "end": 40.13,
+      "dur": 2.08,
+      "s0": 38.15,
+      "s1": 39.922
+    },
+    {
+      "id": "b12",
+      "visual": "cta",
+      "say": "Noi di Pagamì recuperiamo i tuoi crediti, senza spese anticipate. Scrivici.",
+      "text": "NOI DI [i]PAGAMEE[/i] RECUPERIAMO I TUOI CREDITI, [g]SENZA SPESE ANTICIPATE[/g]. [i]SCRIVICI[/i]",
+      "start": 40.13,
+      "end": 46.51,
+      "dur": 6.38,
+      "s0": 40.23,
+      "s1": 45.75
+    }
+  ]
+}

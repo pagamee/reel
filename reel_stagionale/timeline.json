@@ -1,0 +1,127 @@
+{
+  "total": 48.54,
+  "engine": "take",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.77,
+      "dur": 3.77,
+      "s0": 0.14,
+      "s1": 3.414
+    },
+    {
+      "id": "b02",
+      "visual": "season",
+      "say": "Andrea fa la stagione estiva in un hotel: sei mesi, da maggio a ottobre.",
+      "text": "ANDREA FA LA STAGIONE IN HOTEL: [g]6 MESI[/g], DA MAGGIO A OTTOBRE",
+      "start": 3.77,
+      "end": 8.215,
+      "dur": 4.445,
+      "s0": 3.87,
+      "s1": 8.109
+    },
+    {
+      "id": "b03",
+      "visual": "boss",
+      "say": "Ultimo giorno. Il direttore: «Il TFR? Per sei mesi non ti spetta niente.»",
+      "text": "«IL TFR? PER 6 MESI [r]NON TI SPETTA NIENTE[/r]»",
+      "start": 8.215,
+      "end": 13.69,
+      "dur": 5.475,
+      "s0": 8.31,
+      "s1": 13.492
+    },
+    {
+      "id": "b04",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 13.69,
+      "end": 15.61,
+      "dur": 1.92,
+      "s0": 13.79,
+      "s1": 15.329
+    },
+    {
+      "id": "b05",
+      "visual": "law",
+      "say": "Il TFR spetta per ogni rapporto di lavoro dipendente, di qualsiasi durata.",
+      "text": "IL TFR SPETTA PER OGNI RAPPORTO DI LAVORO, [g]DI QUALSIASI DURATA[/g]",
+      "start": 15.61,
+      "end": 20.495,
+      "dur": 4.885,
+      "s0": 15.71,
+      "s1": 20.397
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Anche a tempo determinato. Anche stagionale.",
+      "text": "[g]ANCHE A TERMINE, ANCHE STAGIONALE[/g]",
+      "start": 20.495,
+      "end": 23.55,
+      "dur": 3.055,
+      "s0": 20.59,
+      "s1": 23.189
+    },
+    {
+      "id": "b07",
+      "visual": "jar",
+      "say": "Ogni anno ne matura circa una mensilità. Per sei mesi, quasi mezzo stipendio.",
+      "text": "OGNI ANNO MATURA CIRCA [g]UNA MENSILITÀ[/g]: PER 6 MESI, [g]QUASI MEZZO STIPENDIO[/g]",
+      "start": 23.55,
+      "end": 28.57,
+      "dur": 5.02,
+      "s0": 23.65,
+      "s1": 28.406
+    },
+    {
+      "id": "b08",
+      "visual": "past",
+      "say": "E se non te l'hanno mai pagato, puoi recuperare anche le stagioni passate. In genere, entro cinque anni.",
+      "text": "MAI PAGATO? [g]RECUPERI ANCHE LE STAGIONI PASSATE[/g], IN GENERE ENTRO 5 ANNI",
+      "start": 28.57,
+      "end": 35.28,
+      "dur": 6.71,
+      "s0": 28.67,
+      "s1": 35.04
+    },
+    {
+      "id": "b09",
+      "visual": "cede",
+      "say": "Il direttore ci ripensa. «Va bene, te lo metto in busta.»",
+      "text": "IL DIRETTORE CI RIPENSA. «VA BENE, [g]TE LO METTO IN BUSTA[/g]»",
+      "start": 35.28,
+      "end": 39.15,
+      "dur": 3.87,
+      "s0": 35.38,
+      "s1": 38.972
+    },
+    {
+      "id": "b10",
+      "visual": "cta",
+      "say": "Lavori a stagione, e il TFR non l'hai mai visto?",
+      "text": "LAVORI A STAGIONE E IL TFR [r]NON L'HAI MAI VISTO[/r]?",
+      "start": 39.15,
+      "end": 42.73,
+      "dur": 3.58,
+      "s0": 39.25,
+      "s1": 42.37
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Noi di Pagamì recuperiamo i tuoi crediti, senza spese anticipate. Scrivici.",
+      "text": "NOI DI [i]PAGAMEE[/i] RECUPERIAMO I TUOI CREDITI, [g]SENZA SPESE ANTICIPATE[/g]. [i]SCRIVICI[/i]",
+      "start": 42.73,
+      "end": 48.54,
+      "dur": 5.81,
+      "s0": 42.83,
+      "s1": 47.78
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "total": 37.04,
+  "engine": "kokoro-im_nicola-1.00",
+  "beats": [
+    {
+      "id": "b01",
+      "visual": "hook",
+      "say": "Cose sul lavoro che il tuo capo spera che tu non scopra mai.",
+      "text": "COSE SUL LAVORO CHE IL TUO CAPO SPERA CHE TU [r]NON SCOPRA MAI[/r]",
+      "start": 0.0,
+      "end": 3.21,
+      "dur": 3.21,
+      "s0": 0.12,
+      "s1": 3.08
+    },
+    {
+      "id": "b02",
+      "visual": "sold",
+      "say": "L'azienda di Andrea viene venduta a un nuovo proprietario.",
+      "text": "L'AZIENDA DI ANDREA [r]VIENE VENDUTA[/r] A UN NUOVO PROPRIETARIO",
+      "start": 3.21,
+      "end": 6.38,
+      "dur": 3.17,
+      "s0": 3.31,
+      "s1": 6.08
+    },
+    {
+      "id": "b03",
+      "visual": "sold",
+      "say": "E Andrea aspetta ancora due stipendi.",
+      "text": "E ANDREA ASPETTA ANCORA [r]2 STIPENDI[/r]",
+      "start": 6.38,
+      "end": 8.81,
+      "dur": 2.43,
+      "s0": 6.48,
+      "s1": 8.51
+    },
+    {
+      "id": "b04",
+      "visual": "boss",
+      "say": "Il nuovo capo: «Gli arretrati chiedili al vecchio. Io non c'entro.»",
+      "text": "«GLI ARRETRATI CHIEDILI AL VECCHIO. [r]IO NON C'ENTRO[/r]»",
+      "start": 8.81,
+      "end": 12.7,
+      "dur": 3.89,
+      "s0": 8.91,
+      "s1": 12.51
+    },
+    {
+      "id": "b05",
+      "visual": "wrong",
+      "say": "Peccato che non funzioni così.",
+      "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
+      "start": 12.7,
+      "end": 14.42,
+      "dur": 1.72,
+      "s0": 12.8,
+      "s1": 14.29
+    },
+    {
+      "id": "b06",
+      "visual": "law",
+      "say": "Quando un'azienda passa di mano, il rapporto di lavoro continua con il nuovo proprietario.",
+      "text": "SE L'AZIENDA PASSA DI MANO, [g]IL RAPPORTO CONTINUA[/g] CON IL NUOVO",
+      "start": 14.42,
+      "end": 18.93,
+      "dur": 4.51,
+      "s0": 14.52,
+      "s1": 18.63
+    },
+    {
+      "id": "b07",
+      "visual": "law",
+      "say": "E per i crediti che avevi, vecchio e nuovo proprietario rispondono insieme.",
+      "text": "PER I TUOI CREDITI, [g]VECCHIO E NUOVO RISPONDONO INSIEME[/g]",
+      "start": 18.93,
+      "end": 22.87,
+      "dur": 3.94,
+      "s0": 19.03,
+      "s1": 22.61
+    },
+    {
+      "id": "b08",
+      "visual": "both",
+      "say": "Quindi Andrea può chiedere gli arretrati a tutti e due.",
+      "text": "ANDREA PUÒ CHIEDERE GLI ARRETRATI [g]A TUTTI E DUE[/g]",
+      "start": 22.87,
+      "end": 25.345,
+      "dur": 2.475,
+      "s0": 22.97,
+      "s1": 25.325
+    },
+    {
+      "id": "b09",
+      "visual": "cede",
+      "say": "Il nuovo capo ci ripensa. «Va bene, li paghiamo noi.»",
+      "text": "IL NUOVO CAPO CI RIPENSA. «VA BENE, [g]LI PAGHIAMO NOI[/g]»",
+      "start": 25.345,
+      "end": 28.74,
+      "dur": 3.395,
+      "s0": 25.385,
+      "s1": 28.44
+    },
+    {
+      "id": "b10",
+      "visual": "cta",
+      "say": "L'azienda ha cambiato padrone, e ti devono ancora soldi?",
+      "text": "L'AZIENDA HA CAMBIATO PADRONE E [r]TI DEVONO ANCORA SOLDI[/r]?",
+      "start": 28.74,
+      "end": 31.79,
+      "dur": 3.05,
+      "s0": 28.84,
+      "s1": 31.58
+    },
+    {
+      "id": "b11",
+      "visual": "cta",
+      "say": "Noi di Pagamì recuperiamo i tuoi crediti, senza spese anticipate. Scrivici.",
+      "text": "NOI DI [i]PAGAMEE[/i] RECUPERIAMO I TUOI CREDITI, [g]SENZA SPESE ANTICIPATE[/g]. [i]SCRIVICI[/i]",
+      "start": 31.79,
+      "end": 37.04,
+      "dur": 5.25,
+      "s0": 31.89,
+      "s1": 36.28
+    }
+  ]
+}
