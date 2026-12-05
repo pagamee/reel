@@ -91,3 +91,57 @@ Commenta CESSIONE e ti seguiamo passo passo. 👇
 #cessionedazienda #stipendinonpagati #lavoro #recuperocrediti #pagamee
 
 _Da verificare: Art. 2112 c.c., comma 2 (responsabilità solidale di cedente e cessionario)._
+
+## 15/12 – n. 40 – Ti scalano soldi dallo stipendio? Non sempre si può.
+Ti è caduto un vassoio e in busta paga ti ritrovi −200 € di «bicchieri rotti»? 🍷
+Le multe disciplinari esistono, ma solo dopo una contestazione scritta e al massimo per 4 ore di paga. E i danni non si scalano a piacere: il datore deve dimostrare la tua colpa. Le trattenute illegittime si recuperano.
+Noi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate.
+Commenta TRATTENUTE e controlliamo la tua busta paga. 👇
+#bustapaga #trattenute #camerieri #recuperocrediti #pagamee
+
+_Da verificare: Art. 7 St. lav. (contestazione scritta, multa max 4 ore di retribuzione); risarcimento solo con prova della colpa (art. 2104-2106 c.c.); verificare il CCNL._
+
+## 16/12 – n. 44 – Pagato a metà e lo chiamano saldo? Il resto ti spetta.
+Fattura da 2.500 €, bonifico da 1.000 € con causale «saldo»? 📷
+Una causale non chiude un debito: per rinunciare al resto serve il tuo accordo. Quei soldi valgono come acconto, e sul resto maturano gli interessi di mora. Rispondi subito per iscritto: «ricevuti come acconto».
+Noi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate.
+Commenta SALDO e ti aiutiamo a recuperare il resto. 👇
+#fatturenonpagate #fotografi #partitaiva #recuperocrediti #pagamee
+
+_Da verificare: Art. 1181 c.c. (il creditore può rifiutare l'adempimento parziale); remissione solo con accordo (art. 1236 c.c.); interessi d.lgs. 231/2002. Attenzione a non accettare per iscritto «a saldo»._
+
+## 17/12 – n. 42 – Il tuo TFR è troppo basso? Controlla la rivalutazione.
+Dopo 10 anni ti arriva il TFR, ma è più basso di quello che ti aspettavi? 📈
+Il TFR accantonato va rivalutato ogni anno: 1,5% fisso più il 75% dell'inflazione. Nel 2022 la rivalutazione è stata quasi del 10%. Chiedi il prospetto di calcolo anno per anno: se manca, la differenza si recupera.
+Noi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate.
+Commenta RIVALUTAZIONE e ricontrolliamo il tuo TFR. 👇
+#tfr #rivalutazione #inflazione #recuperocrediti #pagamee
+
+_Da verificare: Art. 2120, comma 4, c.c.; coefficiente 2022 pari a circa 9,97% (dato ISTAT)._
+
+## 18/12 – n. 41 – Lavori senza contratto? La paga ti spetta.
+Sei mesi al bar senza contratto, e l'ultimo mese non te lo pagano? ☕
+Non serve per forza un contratto scritto: se hai lavorato, la paga ti spetta, quella del CCNL, con contributi e TFR. Le prove? Chat, foto dei turni, pagamenti, testimoni.
+Noi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate.
+Commenta REGOLA e valutiamo il tuo caso. 👇
+#lavoronero #senzacontratto #stipendinonpagati #recuperocrediti #pagamee
+
+_Da verificare: Art. 2126 c.c. (prestazione di fatto); art. 36 Cost.; prova testimoniale e documentale del rapporto subordinato._
+
+## 19/12 – n. 45 – Il Comune paga in ritardo? Ci sono gli interessi.
+Lavori per un Comune e le fatture arrivano pagate dopo 8 mesi? 🏛️
+Anche la pubblica amministrazione deve pagare entro 30 giorni (60 in alcuni casi, come la sanità). In caso di ritardo gli interessi di mora scattano in automatico, come tra privati. E si può chiedere un decreto ingiuntivo anche contro un ente pubblico.
+Noi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate.
+Commenta COMUNE e facciamo i conti degli interessi. 👇
+#pubblicaamministrazione #fatturenonpagate #imprese #recuperocrediti #pagamee
+
+_Da verificare: D.lgs. 231/2002, art. 4, commi 4-5 (PA: 30 giorni, max 60 per sanità o per accordo); per l'esecuzione contro la PA va notificato il titolo e attesi 120 giorni (art. 14 d.l. 669/1996)._
+
+## 20/12 – n. 43 – TFR solo sulla paga base? Conta anche il superminimo.
+Ti hanno calcolato il TFR solo sulla paga base, «il superminimo è un regalo mio»? 🧮
+Di regola il TFR si calcola su tutto quello che ricevi in modo non occasionale: anche superminimo e indennità fisse, salvo diversa previsione del CCNL. 200 € esclusi al mese per 10 anni fanno quasi 2.000 € di TFR in meno.
+Noi di Pagamee recuperiamo i tuoi crediti, senza spese anticipate.
+Commenta CALCOLO e ricalcoliamo il tuo TFR. 👇
+#tfr #superminimo #bustapaga #recuperocrediti #pagamee
+
+_Da verificare: Art. 2120, comma 2, c.c. (retribuzione utile salvo diversa previsione dei contratti collettivi); stima: 200 € × 13 × 10 / 13,5 ≈ 1.900 € più rivalutazione._

@@ -1,6 +1,6 @@
 {
-  "total": 40.46,
-  "engine": "kokoro-im_nicola-1.00",
+  "total": 49.63,
+  "engine": "take",
   "beats": [
     {
       "id": "b01",
@@ -8,120 +8,120 @@
       "say": "Cose che chi non ti paga spera che tu non scopra mai.",
       "text": "COSE CHE CHI NON TI PAGA SPERA CHE TU [r]NON SCOPRA MAI[/r]",
       "start": 0.0,
-      "end": 2.9,
-      "dur": 2.9,
-      "s0": 0.12,
-      "s1": 2.6
+      "end": 3.25,
+      "dur": 3.25,
+      "s0": 0.14,
+      "s1": 2.947
     },
     {
       "id": "b02",
       "visual": "job",
       "say": "Andrea è un fotografo. Per un evento aziendale, fa una fattura da duemilacinquecento euro.",
       "text": "ANDREA È UN [g]FOTOGRAFO[/g]. EVENTO AZIENDALE: FATTURA DA [g]2.500 €[/g]",
-      "start": 2.9,
-      "end": 8.05,
-      "dur": 5.15,
-      "s0": 3.0,
-      "s1": 7.78
+      "start": 3.25,
+      "end": 9.165,
+      "dur": 5.915,
+      "s0": 3.35,
+      "s1": 9.069
     },
     {
       "id": "b03",
       "visual": "transfer",
       "say": "Arriva un bonifico da mille euro. Causale: «saldo».",
       "text": "ARRIVA UN BONIFICO DA [r]1.000 €[/r]. CAUSALE: [r]«SALDO»[/r]",
-      "start": 8.05,
-      "end": 11.01,
-      "dur": 2.96,
-      "s0": 8.15,
-      "s1": 10.825
+      "start": 9.165,
+      "end": 13.3,
+      "dur": 4.135,
+      "s0": 9.25,
+      "s1": 12.945
     },
     {
       "id": "b04",
       "visual": "boss",
       "say": "«C'è scritto saldo. Siamo pari.»",
       "text": "«C'È SCRITTO SALDO. [r]SIAMO PARI[/r]»",
-      "start": 11.01,
-      "end": 12.82,
-      "dur": 1.81,
-      "s0": 11.11,
-      "s1": 12.68
+      "start": 13.3,
+      "end": 15.6,
+      "dur": 2.3,
+      "s0": 13.4,
+      "s1": 15.286
     },
     {
       "id": "b05",
       "visual": "wrong",
       "say": "Peccato che non funzioni così.",
       "text": "PECCATO CHE [g]NON FUNZIONI COSÌ[/g]",
-      "start": 12.82,
-      "end": 14.65,
-      "dur": 1.83,
-      "s0": 12.92,
-      "s1": 14.33
+      "start": 15.6,
+      "end": 17.69,
+      "dur": 2.09,
+      "s0": 15.7,
+      "s1": 17.329
     },
     {
       "id": "b06",
       "visual": "law",
       "say": "Una causale non chiude un debito. Per rinunciare al resto, serve il tuo accordo.",
       "text": "UNA CAUSALE [g]NON CHIUDE UN DEBITO[/g]: PER RINUNCIARE AL RESTO SERVE [g]IL TUO ACCORDO[/g]",
-      "start": 14.65,
-      "end": 18.83,
-      "dur": 4.18,
-      "s0": 14.75,
-      "s1": 18.655
+      "start": 17.69,
+      "end": 22.81,
+      "dur": 5.12,
+      "s0": 17.79,
+      "s1": 22.599
     },
     {
       "id": "b07",
       "visual": "law",
       "say": "Quei mille euro valgono come acconto. E sul resto maturano gli interessi di mora.",
       "text": "QUEI 1.000 € SONO [g]UN ACCONTO[/g]. SUL RESTO MATURANO [g]GLI INTERESSI DI MORA[/g]",
-      "start": 18.83,
-      "end": 23.18,
-      "dur": 4.35,
-      "s0": 18.93,
-      "s1": 22.88
+      "start": 22.81,
+      "end": 28.05,
+      "dur": 5.24,
+      "s0": 22.91,
+      "s1": 27.913
     },
     {
       "id": "b08",
       "visual": "reply",
       "say": "Il consiglio: rispondi subito per iscritto. «Ricevuti come acconto. Restano millecinquecento euro.»",
       "text": "RISPONDI PER ISCRITTO: «[g]RICEVUTI COME ACCONTO[/g]. RESTANO 1.500 €»",
-      "start": 23.18,
-      "end": 29.22,
-      "dur": 6.04,
-      "s0": 23.28,
-      "s1": 28.895
+      "start": 28.05,
+      "end": 35.51,
+      "dur": 7.46,
+      "s0": 28.15,
+      "s1": 35.148
     },
     {
       "id": "b09",
       "visual": "cede",
       "say": "Il cliente ci ripensa. «Va bene, ti mando il resto.»",
       "text": "IL CLIENTE CI RIPENSA. «VA BENE, [g]TI MANDO IL RESTO[/g]»",
-      "start": 29.22,
-      "end": 32.62,
-      "dur": 3.4,
-      "s0": 29.32,
-      "s1": 32.32
+      "start": 35.51,
+      "end": 39.5,
+      "dur": 3.99,
+      "s0": 35.61,
+      "s1": 39.222
     },
     {
       "id": "b10",
       "visual": "cta",
       "say": "Ti hanno pagato solo una parte, e lo chiamano saldo?",
       "text": "TI HANNO PAGATO SOLO UNA PARTE E [r]LO CHIAMANO SALDO[/r]?",
-      "start": 32.62,
-      "end": 35.31,
-      "dur": 2.69,
-      "s0": 32.72,
-      "s1": 35.29
+      "start": 39.5,
+      "end": 43.1,
+      "dur": 3.6,
+      "s0": 39.6,
+      "s1": 42.742
     },
     {
       "id": "b11",
       "visual": "cta",
       "say": "Noi di Pagamì recuperiamo i tuoi crediti, senza spese anticipate. Scrivici.",
       "text": "NOI DI [i]PAGAMEE[/i] RECUPERIAMO I TUOI CREDITI, [g]SENZA SPESE ANTICIPATE[/g]. [i]SCRIVICI[/i]",
-      "start": 35.31,
-      "end": 40.46,
-      "dur": 5.15,
-      "s0": 35.32,
-      "s1": 39.7
+      "start": 43.1,
+      "end": 49.63,
+      "dur": 6.53,
+      "s0": 43.2,
+      "s1": 48.87
     }
   ]
 }
