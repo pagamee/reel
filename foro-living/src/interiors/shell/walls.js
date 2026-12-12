@@ -103,14 +103,14 @@ function outerSkin(b, w, yBase, top) {
 }
 
 /** Reveals (jambs), lintel undersides and sill tops of the openings. */
-function cores(b, w, top) {
+function cores(b, w, top, bHead = b) {
   for (const o of w.openings) {
     const y0 = Math.max(o.y0, 0), y1 = Math.min(o.y1, top);
     if (y1 - y0 < 1e-3) continue;
     const p0 = pt(w, o.s0, w.tIn), q0 = pt(w, o.s0, -w.tOut), p1 = pt(w, o.s1, w.tIn), q1 = pt(w, o.s1, -w.tOut);
     vquad(b, p0[0], p0[1], q0[0], q0[1], y0, y1);
     vquad(b, q1[0], q1[1], p1[0], p1[1], y0, y1);
-    if (o.y1 < top - 1e-3) flat(b, [p0, p1, q1, q0], o.y1, false);
+    if (o.y1 < top - 1e-3) flat(bHead, [p0, p1, q1, q0], o.y1, false);
     if (o.y0 > 1e-3 && o.y0 < top) flat(b, [p0, p1, q1, q0], o.y0, true);
   }
 }
@@ -384,7 +384,7 @@ export function buildWalls(B, plan, ctx) {
       const H = Math.max(w.R.H, w.S && !w.S.open ? w.S.H : 0);
       const top = cut ? Math.min(cutH, H) : H;
       if (w.kind !== 'interior') outerSkin(B.get(FACADE, layer), w, SLAB_BOTTOM, cut ? top : H + 0.32);
-      cores(B.get(WHITE, layer), w, top);
+      cores(B.get(WHITE, layer), w, top, ctx.mats.ceil ? B.get({ m: ctx.mats.ceil, name: 'heads' }, layer) : undefined);
       blocker(B.get(BLOCK, layer), w, cut ? top : H + 0.3);
       if (cut) caps(B.get({ m: 'ceiling', cast: false, name: 'wall-caps' }, layer), w, top);
       else if (w.kind !== 'interior') {

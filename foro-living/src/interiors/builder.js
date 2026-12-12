@@ -113,7 +113,7 @@ function ownMaterials(mood) {
   ceil.emissive = new THREE.Color(0xfff2e2);
   ceil.emissiveIntensity = 0.16;
   // fake ambient occlusion bands where walls meet floor and ceiling
-  const ao = new THREE.MeshBasicMaterial({ color: 0x150e09, alphaMap: gradientTexture(), transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, fog: false });
+  const ao = new THREE.MeshBasicMaterial({ color: 0x150e09, alphaMap: gradientTexture(), transparent: true, opacity: 0.27, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, fog: false });
   ao.name = 'shell-ao';
   return { led, glow, voidGlow, curtain, shadow, ceil, ao };
 }
