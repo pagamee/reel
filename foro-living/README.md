@@ -53,6 +53,9 @@ Su Vercel, Netlify, Cloudflare Pages e simili: cartella del progetto `foro-livin
 
 ## Cosa si può fare
 
+- **Tour guidato** – dall'intro (o dal menu in basso a destra) il sito si racconta da solo in circa
+  un minuto e mezzo: edificio, una residenza dallo spaccato alle stanze, rooftop, arrivo. Un clic o
+  un tasto lo ferma e si prosegue da soli.
 - **Residenze** – i 7 tagli in vendita con planimetria in miniatura, prezzo «a partire da» e
   disponibilità; passando su una scheda la residenza si illumina sull'edificio.
 - **Spaccato** – la camera vola dentro l'edificio, i piani sopra si sollevano e l'alloggio appare
@@ -100,7 +103,8 @@ luci sono generati dal codice all'avvio.
 - `src/data/` – contenuti (`project.js`) e planimetrie (`layouts.js`): stanze, porte, vetrate, arredi.
 - `src/exterior/` – edificio, facciate, vegetazione, piazza, città, cielo e ore del giorno.
 - `src/interiors/` – muri con spessori e aperture, soffitti, arredi (8 famiglie), luci delle stanze.
-- `src/explore/` – spaccato (`dollhouse.js`), visita a piedi (`walk.js`), specchi (`mirrors.js`).
+- `src/explore/` – spaccato (`dollhouse.js`), visita a piedi (`walk.js`), specchi (`mirrors.js`),
+  tour guidato (`tour.js`).
 - `src/materials/` – libreria di materiali e texture procedurali, due finiture.
 - `src/ui/` – interfaccia (`hud.js`), pagina «Il progetto», stili.
 - `src/core/` – renderer, post-produzione, regia della camera, stato e navigazione.

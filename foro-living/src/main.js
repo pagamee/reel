@@ -16,6 +16,7 @@ import * as buildingModule from './exterior/building.js';
 import { createDollhouse } from './explore/dollhouse.js';
 import { createWalk } from './explore/walk.js';
 import { createMirrors } from './explore/mirrors.js';
+import { createTour } from './explore/tour.js';
 import { createUI } from './ui/hud.js';
 import { showFallback } from './ui/fallback.js';
 
@@ -332,6 +333,11 @@ async function boot() {
   on('change:hoverUnit', (id) => building.highlightUnit(id));
   on('change:hoverFloor', (n) => building.highlightFloor(n));
   on('quality:request', ({ level } = {}) => level && app.setQuality(level));
+  // guided tour: started from the intro or the settings menu, stopped by any input or navigation
+  const tour = createTour({ go, walk, setState, emit });
+  on('tour:request', () => tour.toggle());
+  on('nav:go', () => tour.stop());
+  on('nav:back', () => tour.stop());
   on('time:request', ({ time } = {}) => {
     if (!time || time === env.time) return;
     env.setTime(time);
@@ -356,7 +362,7 @@ async function boot() {
   await nextFrame();
   await nextFrame();
 
-  window.__foro = { state, go, back, app, director, env, building, vegetation, dollhouse, walk, mirrors, materials, project, layouts, ui };
+  window.__foro = { state, go, back, app, director, env, building, vegetation, dollhouse, walk, mirrors, tour, materials, project, layouts, ui };
   setState({ ready: true });
   emit('loader:done');
 

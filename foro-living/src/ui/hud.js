@@ -27,6 +27,7 @@ export const ICON = {
   sliders: ico('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
   door: ico('<path d="M7 20V5.5L15 4v16M4.5 20h15M12.4 12.3v.1"/>'),
   expand: ico('<path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15"/>'),
+  play: ico('<path d="M8.5 6v12l9.5-6z"/>'),
 };
 const TIMES = [
   { id: 'giorno', label: 'Giorno', icon: ICON.sun },
@@ -154,7 +155,7 @@ export function createUI({ container }) {
     <div class="seg seg--icons glass" role="group" aria-label="Ora del giorno">${TIMES.map((t) => `<button class="seg-b" data-time="${t.id}" aria-pressed="false" aria-label="${t.label}" title="${t.label}">${t.icon}</button>`).join('')}</div>
     <div class="tools-menu">
       <button class="round glass" data-act="settings" aria-expanded="false" aria-label="Impostazioni grafiche" title="Impostazioni grafiche">${ICON.sliders}</button>
-      <div class="pop glass" hidden><div class="label">Qualità grafica</div>${QUALITIES.map((q) => `<button class="pop-b" data-quality="${q.id}" aria-pressed="false"><b>${q.label}</b><small>${q.note}</small></button>`).join('')}<button class="pop-b pop-b--line" data-act="fullscreen"><b>Schermo intero</b>${ICON.expand}</button></div>
+      <div class="pop glass" hidden><div class="label">Qualità grafica</div>${QUALITIES.map((q) => `<button class="pop-b" data-quality="${q.id}" aria-pressed="false"><b>${q.label}</b><small>${q.note}</small></button>`).join('')}<button class="pop-b pop-b--line" data-act="tour"><b data-k="tour-label">Tour guidato</b>${ICON.play}</button><button class="pop-b" data-act="fullscreen"><b>Schermo intero</b>${ICON.expand}</button></div>
     </div>
   </div>`);
 
@@ -166,7 +167,7 @@ export function createUI({ container }) {
       <p class="intro-sub">${esc(PROJECT.claimSub)}</p>
       <p class="intro-facts"><span>Mario Cucinella Architects</span><span>Classe energetica ${esc(PROJECT.energyClass)}</span><span>${esc(LISTINO.eyebrow)}</span></p>
       <div class="intro-load"><div class="hud-loader" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Caricamento"><i></i></div><span data-k="label">Preparazione della scena</span></div>
-      <div class="intro-cta" hidden><button class="pill pill--solid pill--lg" data-act="enter">${esc(NAV.enter)}${ICON.enter}</button><button class="pill pill--ghost pill--lg" data-act="progetto">${esc(NAV.progetto)}</button></div>
+      <div class="intro-cta" hidden><button class="pill pill--solid pill--lg" data-act="enter">${esc(NAV.enter)}${ICON.enter}</button><button class="pill pill--ghost pill--lg" data-act="tour">${ICON.play}Tour guidato</button><button class="pill pill--ghost pill--lg" data-act="progetto">${esc(NAV.progetto)}</button></div>
     </div>
     <p class="intro-legal">${esc(LEGAL.concept)} ${esc(LEGAL.lines[0])}</p>
   </section>`);
@@ -382,6 +383,10 @@ export function createUI({ container }) {
       emit('nav:go', { mode: 'room', unitId: s.unitId, roomId: getSpace(s.unitId)?.rooms[0]?.id });
     },
     settings: () => togglePop(),
+    tour: () => {
+      if (!pop.hidden) togglePop(false);
+      emit('tour:request', {});
+    },
     fullscreen: () => {
       togglePop(false);
       if (document.fullscreenElement) document.exitFullscreen?.();
@@ -495,6 +500,15 @@ export function createUI({ container }) {
     }),
     on('loader:progress', ({ p, label }) => ui.setProgress(p, label)),
     on('loader:done', () => ui.ready()),
+    on('tour', ({ running } = {}) => {
+      root.dataset.tour = running ? 'on' : 'off';
+      tools.querySelector('[data-k=tour-label]').textContent = running ? 'Ferma il tour' : 'Tour guidato';
+      clearTimeout(toastTimer);
+      if (running) {
+        toast.textContent = mobile.matches ? 'Tour guidato · tocca per fermarlo' : 'Tour guidato · un clic o un tasto per fermarlo e proseguire da soli';
+        toast.hidden = false;
+      } else toast.hidden = true;
+    }),
     on('booking:open', ({ unitId } = {}) => {
       opener = document.activeElement;
       form.hidden = false;
