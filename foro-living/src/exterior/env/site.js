@@ -16,7 +16,7 @@ export const LAYOUT = {
   building: { minX: -56, maxX: 56, minZ: -28, maxZ: 24 }, // kept free (the building base stands here)
   plaza: { minX: -62, maxX: 62, minZ: 24, maxZ: 95 }, // brick-red / grey fields with light bands
   steps: { minX: -62, maxX: 62, minZ: 95, maxZ: 96.2 }, // three steps down to the boulevard pavement
-  neighbourLeft: { minX: -150, maxX: -88, minZ: 20, maxZ: 68, height: 16, canopyY: 21.2, columnsX: -64.5, canopy: { minX: -153, maxX: -60.5, minZ: 13, maxZ: 75 } }, // glazed volume set back under a big canopy on slanted columns
+  neighbourLeft: { minX: -150, maxX: -88, minZ: 4, maxZ: 52, height: 16, canopyY: 21.2, columnsX: -64.5, canopy: { minX: -153, maxX: -60.5, minZ: -3, maxZ: 59 } }, // glazed volume set back under a big canopy on slanted columns
   neighbourRight: { minX: 72, maxX: 132, minZ: -4, maxZ: 82, height: 14.5, roofY: 15.6, columnsX: 64.5 },
   boulevard: { minZ: 103, maxZ: 137, median: [115, 125], halfLength: 430 }, // along X, pines on the median
   streetBack: { minZ: -84, maxZ: -68 },
@@ -1115,7 +1115,7 @@ export function populateSite(nearKit, farKit, { app, footprint } = {}) {
   // 1. umbrella pines on the boulevard median (the Colombo look)
   for (let x = -B.halfLength + 8; x < B.halfLength; x += 13 + r() * 5) pine(x, 120 + (r() - 0.5) * 3, 0.9 + r() * 0.3);
   // 2. pine groups at the front corners of the plaza and beside the neighbours
-  for (const [x, z, s] of [[-58.5, 92.8, 0.98], [58.5, 92, 1.0], [59.5, 78, 0.95], [-154, 70, 1.0], [-153.5, 40, 0.92], [-150, 6, 1.0], [-120, 8, 0.9], [-96, -6, 1.02], [-72, 6, 0.9], [-128, -20, 0.95], [142, 60, 1.0], [146, 24, 0.9], [140, -18, 1.0], [-110, 97.5, 0.95], [104, 97.5, 1.0], [-140, 98, 0.9], [70, -22, 0.95], [100, -24, 1.0]]) add('pine', x, z, s);
+  for (const [x, z, s] of [[-58.5, 92.8, 0.98], [58.5, 92, 1.0], [59.5, 78, 0.95], [-154, 70, 1.0], [-155.2, 40, 0.92], [-150, -12, 1.0], [-120, -10, 0.9], [-96, -14, 1.02], [-72, -10, 0.9], [-128, -24, 0.95], [-132, 74, 1.0], [-104, 82, 0.92], [-80, 70, 0.9], [-146, 88, 0.95], [142, 60, 1.0], [146, 24, 0.9], [140, -18, 1.0], [-110, 97.5, 0.95], [104, 97.5, 1.0], [-140, 98, 0.9], [70, -22, 0.95], [100, -24, 1.0]]) add('pine', x, z, s);
   // 3. park-like back garden: a belt of pines and trees behind the building
   for (let i = 0; i < 30; i++) {
     const x = -150 + r() * 300, z = -59 + r() * 22;

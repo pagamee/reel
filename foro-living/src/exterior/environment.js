@@ -33,7 +33,7 @@ const PRESETS = {
   tramonto: {
     elevation: 7.5, lightElevation: 12,
     zenith: C(0x2d4c8e, 1.0), mid: C(0xe3a28e, 1.12), horizon: C(0xf0b48c, 1.2), ground: C(0x5a4c48, 0.7),
-    sunDisc: C(0xffb060, 9), sunGlow: C(0xff9a50, 1.0), cloudLit: C(0xffa888, 1.75), cloudShade: C(0x7a6c90, 0.85), cover: 0.56, stars: 0,
+    sunDisc: C(0xffb060, 9), sunGlow: C(0xff9a50, 1.0), cloudLit: C(0xffa888, 1.75), cloudShade: C(0x7a6c90, 0.85), cover: 0.5, stars: 0,
     sunColor: C(0xffbd88), sunIntensity: 3.5,
     hemiSky: C(0xa7b3e0), hemiGround: C(0x86624e), hemiIntensity: 0.72, envIntensity: 0.9, skyBrightness: 1,
     fog: C(0xe0ae98, 1.08), haze: 0.001, mist: 0.0115, mistLayers: 1,
