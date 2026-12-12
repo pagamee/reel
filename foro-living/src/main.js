@@ -15,6 +15,7 @@ import { createVegetation } from './exterior/vegetation.js';
 import * as buildingModule from './exterior/building.js';
 import { createDollhouse } from './explore/dollhouse.js';
 import { createWalk } from './explore/walk.js';
+import { createMirrors } from './explore/mirrors.js';
 import { createUI } from './ui/hud.js';
 import { showFallback } from './ui/fallback.js';
 
@@ -80,6 +81,12 @@ async function boot() {
   const walk = createWalk(ctx);
   ctx.dollhouse = dollhouse;
   ctx.walk = walk;
+  // the mirror of the room being visited reflects for real (not at low quality)
+  const mirrors = createMirrors({ app });
+  app.addUpdate(() => {
+    const s = getState();
+    mirrors.update(walk.active && s.mode === 'room' && s.quality !== 'low' ? { space: walk.space, roomId: walk.roomId } : null);
+  }, 2);
 
   // ── named shots ────────────────────────────────────────────────────────────
   const portrait = () => app.size.aspect < 0.8;
@@ -349,7 +356,7 @@ async function boot() {
   await nextFrame();
   await nextFrame();
 
-  window.__foro = { state, go, back, app, director, env, building, vegetation, dollhouse, walk, materials, project, layouts, ui };
+  window.__foro = { state, go, back, app, director, env, building, vegetation, dollhouse, walk, mirrors, materials, project, layouts, ui };
   setState({ ready: true });
   emit('loader:done');
 
