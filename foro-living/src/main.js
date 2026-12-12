@@ -12,7 +12,7 @@ import * as layouts from './data/layouts.js';
 import * as materials from './materials/library.js';
 import { createEnvironment } from './exterior/environment.js';
 import { createVegetation } from './exterior/vegetation.js';
-import { buildBuilding } from './exterior/building.js';
+import * as buildingModule from './exterior/building.js';
 import { createDollhouse } from './explore/dollhouse.js';
 import { createWalk } from './explore/walk.js';
 import { createUI } from './ui/hud.js';
@@ -54,20 +54,25 @@ async function boot() {
 
   const vegetation = createVegetation(app);
   const ctx = { app, director, env, vegetation, post: app.post };
-  const building = buildBuilding(ctx);
+  const building = buildingModule.buildBuilding(ctx);
   ctx.building = building;
   app.scene.add(building, vegetation.group);
   app.addUpdate((dt, t) => {
     building.update(dt, t);
     vegetation.update(dt, t);
   }, 0);
-  // a few placeholder pines so the plant kit is exercised
-  for (let i = 0; i < 14; i++) {
-    const a = (i / 14) * Math.PI * 2;
-    vegetation.add('pine', { position: [Math.cos(a) * (70 + (i % 3) * 14), 0, Math.sin(a) * (62 + (i % 4) * 10)], scale: 0.9 + (i % 5) * 0.06, seed: i });
+  // site vegetation (pines, street trees, plaza planters) is placed by the environment once the
+  // building exists; the loop below is only the fallback for an environment without populate()
+  if (typeof env.populate === 'function') env.populate(vegetation, { building });
+  else {
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2;
+      vegetation.add('pine', { position: [Math.cos(a) * (70 + (i % 3) * 14), 0, Math.sin(a) * (62 + (i % 4) * 10)], scale: 0.9 + (i % 5) * 0.06, seed: i });
+    }
   }
   vegetation.build();
-  env.focusShadows(new THREE.Vector3(0, 18, 4), 70);
+  const site = buildingModule.SITE || {};
+  env.focusShadows(new THREE.Vector3(...(site.shadowCenter || [0, 18, 4])), site.shadowRadius || 70);
   progress(0.7, 'Edificio');
   await nextFrame();
 
@@ -78,11 +83,17 @@ async function boot() {
 
   // ── named shots ────────────────────────────────────────────────────────────
   const portrait = () => app.size.aspect < 0.8;
+  // building.js may export SHOTS = { intro | exterior | servizi | arrivo: { position, target, fov?, fovPortrait?, duration? } }
+  const SHOTS = buildingModule.SHOTS || {};
+  const namedShot = (name, base) => () => {
+    const { fovPortrait, ...s } = { ...base, ...(SHOTS[name] || {}) };
+    return { ...s, fov: portrait() ? fovPortrait ?? s.fov : s.fov };
+  };
   director
-    .registerShot('intro', () => ({ position: [-170, 24, 230], target: [0, 24, 0], fov: portrait() ? 46 : 30, duration: 0 }))
-    .registerShot('exterior', () => ({ position: [-105, 34, 150], target: [0, 21, 0], fov: portrait() ? 52 : 36, duration: 3.2 }))
-    .registerShot('servizi', () => ({ position: [70, 78, 150], target: [0, 26, 0], fov: portrait() ? 52 : 36, duration: 2.6 }))
-    .registerShot('arrivo', () => ({ position: [-34, 2.4, 98], target: [-2, 19, 0], fov: portrait() ? 64 : 48, duration: 3 }));
+    .registerShot('intro', namedShot('intro', { position: [-170, 24, 230], target: [0, 24, 0], fov: 30, fovPortrait: 46, duration: 0 }))
+    .registerShot('exterior', namedShot('exterior', { position: [-105, 34, 150], target: [0, 21, 0], fov: 36, fovPortrait: 52, duration: 3.2 }))
+    .registerShot('servizi', namedShot('servizi', { position: [70, 78, 150], target: [0, 26, 0], fov: 36, fovPortrait: 52, duration: 2.6 }))
+    .registerShot('arrivo', namedShot('arrivo', { position: [-34, 2.4, 98], target: [-2, 19, 0], fov: 48, fovPortrait: 64, duration: 3 }));
   director.shot('intro', { instant: true });
   director.setMode('intro');
   director.setDrift({ amplitude: 2.2, speed: 0.03 });
@@ -134,6 +145,7 @@ async function boot() {
     if (mode === 'intro' || TAB_MODES.includes(mode)) {
       if (walk.active) walk.exit();
       dollhouse.hide();
+      building.mountSpace?.(null);
       animateCutaway(null, 0, instant ? 0 : 1.2);
       env.setInterior(false);
       env.setMode(mode);
@@ -151,7 +163,8 @@ async function boot() {
       if (!spaceId) return;
       const view = dollhouse.show(spaceId, { mood: getState().mood });
       if (!view) return;
-      const floor = view.anchor.roof ? 99 : view.anchor.floor;
+      building.mountSpace?.(spaceId);
+      const floor = view.anchor.cutFloor ?? (view.anchor.roof ? 99 : view.anchor.floor);
       animateCutaway(floor, 1, instant || cut.t === 1 ? 0 : 1.6);
       env.setMode('unit');
 

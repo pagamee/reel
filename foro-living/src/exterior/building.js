@@ -46,6 +46,14 @@ export const SERVICE_STAGING = {
   locker: { trunk: 'E', floor: 1, bearing: 200 },
 };
 
+/**
+ * Camera shots tuned to the massing, read by main.js (all optional; missing entries keep the defaults of main.js):
+ * SHOTS = { intro | exterior | servizi | arrivo: { position:[x,y,z], target:[x,y,z], fov?, fovPortrait?, duration? } }
+ */
+export const SHOTS = {};
+/** Site hints for other modules: { shadowCenter:[x,y,z], shadowRadius, footprint:{minX,maxX,minZ,maxZ} } (all optional). */
+export const SITE = {};
+
 export function getStaging(id) {
   return getSpace(id)?.staging || UNIT_STAGING[id] || SERVICE_STAGING[id] || null;
 }

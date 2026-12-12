@@ -37,14 +37,23 @@ export function createDollhouse(ctx) {
       y: 20,
     };
     const n = anchor.normal;
-    g.rotation.y = Math.atan2(n.x, n.z); // plan +z (terrace side) looks outwards
-    const centre = anchor.roof ? anchor.position.clone() : anchor.position.clone().addScaledVector(n, -(b.depth / 2 - 1.2));
-    const local = new THREE.Vector3(b.cx, 0, b.cz).applyAxisAngle(new THREE.Vector3(0, 1, 0), g.rotation.y);
-    g.position.copy(centre).sub(local);
-    g.position.y = anchor.position.y + 0.05;
-    g.updateMatrixWorld(true);
+    let centre;
+    if (anchor.origin) {
+      // exact placement computed by the building: plan origin [0, 0] → anchor.origin, rotated by rotationY
+      g.rotation.y = anchor.rotationY ?? Math.atan2(n.x, n.z);
+      g.position.copy(anchor.origin);
+      g.updateMatrixWorld(true);
+      centre = anchor.focus ? anchor.focus.clone() : g.localToWorld(new THREE.Vector3(b.cx, 0, b.cz));
+    } else {
+      g.rotation.y = Math.atan2(n.x, n.z); // plan +z (terrace side) looks outwards
+      centre = anchor.roof ? anchor.position.clone() : anchor.position.clone().addScaledVector(n, -(b.depth / 2 - 1.2));
+      const local = new THREE.Vector3(b.cx, 0, b.cz).applyAxisAngle(new THREE.Vector3(0, 1, 0), g.rotation.y);
+      g.position.copy(centre).sub(local);
+      g.position.y = anchor.position.y + 0.05;
+      g.updateMatrixWorld(true);
+    }
     const radius = Math.max(b.width, b.depth) / 2;
-    const center = centre.clone().setY(anchor.position.y);
+    const center = centre.clone().setY(anchor.origin ? anchor.origin.y : anchor.position.y);
     const shot = {
       position: center.clone().addScaledVector(n, radius * 2.0).add(new THREE.Vector3(0, radius * 2.9, 0)),
       target: center.clone(),
