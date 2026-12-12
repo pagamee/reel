@@ -112,7 +112,10 @@ function ownMaterials(mood) {
   ceil.name = 'shell-ceiling';
   ceil.emissive = new THREE.Color(0xfff2e2);
   ceil.emissiveIntensity = 0.16;
-  return { led, glow, voidGlow, curtain, shadow, ceil };
+  // fake ambient occlusion bands where walls meet floor and ceiling
+  const ao = new THREE.MeshBasicMaterial({ color: 0x150e09, alphaMap: gradientTexture(), transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, fog: false });
+  ao.name = 'shell-ao';
+  return { led, glow, voidGlow, curtain, shadow, ceil, ao };
 }
 
 // ───────────────────────────── furniture merging ─────────────────────────────
@@ -354,6 +357,7 @@ const qualityLevel = (q) => (q && q.level) || (typeof q === 'string' ? q : 'medi
  *  group.setCeilings(visible)    true = first-person state; false = cutaway (walls cut at CUT_HEIGHT with caps)
  *  group.setCutaway(on)          alias: setCeilings(!on)
  *  group.setActiveRoom(roomId|null)   lighting focus (null = cutaway / overview rig)
+ *  group.moodPending() → true while furniture still waits for its deferred rebuild after setMood()
  *  group.getStand(roomId) → { position: Vector3 (WORLD, eye level), heading: deg (layout convention, local) }
  *  group.getProbe(roomId, { renderer, scene, size = 128 }) → PMREM texture of the room (cached) | null
  *  group.update(dt, time)        curtain sway, light fades, LED level by time of day
@@ -371,7 +375,10 @@ export function buildUnit(unitDef, mood = 'chiaro', opts = {}) {
   const plan = analysePlan(space);
   plan.id = space.id;
   group.userData.plan = plan;
-  if (plan.issues.length) group.userData.issues = plan.issues;
+  if (plan.issues.length) {
+    group.userData.issues = plan.issues;
+    console.warn(`[interiors] ${space.id}: ${plan.issues.length} plan issue(s)`, plan.issues);
+  }
   const mats = ownMaterials(mood);
   const ctx = { quality, mats, cutH: CUT_HEIGHT, blockerMat: blockerMaterial() };
 
@@ -474,13 +481,47 @@ export function buildUnit(unitDef, mood = 'chiaro', opts = {}) {
   }
   applyState();
 
+  // Mood switch: role-tagged meshes swap at once (applyMood); the furniture, whose pieces may pick
+  // different models / accent colours per mood, is rebuilt room by room between frames (active room first).
+  let moodQueue = [], moodTimer = null, disposed = false;
+  const clearProbes = () => {
+    for (const p of probes.values()) p.dispose();
+    probes.clear();
+  };
+  function refurnish(part, m) {
+    const old = part.merged;
+    for (const g of [old.common, old.full, old.cut]) {
+      g.traverse((o) => o.geometry?.dispose?.());
+      part.rg.remove(g);
+    }
+    furnitureTriangles -= old.triangles;
+    part.merged = furnish(part.r, part.rg, m);
+    part.merged.full.visible = full;
+    part.merged.cut.visible = !full;
+    if (group.userData.stats) group.userData.stats.furnitureTriangles = furnitureTriangles;
+  }
+  function moodStep() {
+    moodTimer = null;
+    if (disposed) return;
+    const part = moodQueue.shift();
+    if (part) refurnish(part, group.userData.mood);
+    if (moodQueue.length) moodTimer = setTimeout(moodStep, 24);
+    else clearProbes();
+  }
   group.setMood = (m) => {
     if (m === group.userData.mood) return;
     group.userData.mood = m;
     applyMood(group, m);
-    for (const p of probes.values()) p.dispose();
-    probes.clear();
+    const src = getMaterial('curtain', m), cur = mats.curtain;
+    cur.color.copy(src.color);
+    for (const k of ['map', 'alphaMap', 'opacity', 'roughness', 'transparent', 'side', 'depthWrite']) cur[k] = src[k];
+    cur.needsUpdate = true;
+    clearProbes();
+    moodQueue = roomParts.filter((p) => p.merged).sort((a, b) => (b.r.id === activeRoom ? 1 : 0) - (a.r.id === activeRoom ? 1 : 0));
+    if (moodQueue.length && !moodTimer) moodTimer = setTimeout(moodStep, 24);
   };
+  /** true while the furniture of some rooms still waits for its rebuild after setMood(). */
+  group.moodPending = () => moodQueue.length > 0;
   group.setCeilings = (v) => {
     full = !!v;
     applyState();
@@ -578,6 +619,9 @@ export function buildUnit(unitDef, mood = 'chiaro', opts = {}) {
   group.userData.stats = { ...sFull, cutaway: sCut, furnitureTriangles: Math.round(furnitureTriangles), lights: lights ? lights.userData.budget : 0 };
 
   group.dispose = () => {
+    disposed = true;
+    moodQueue = [];
+    if (moodTimer) clearTimeout(moodTimer);
     unsubscribe?.();
     const visit = (o) => {
       if (kit && o === kit.group) return;

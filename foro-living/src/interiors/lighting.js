@@ -298,7 +298,7 @@ export function buildSpaceLighting(spaceDef, opts = {}) {
   function level(on) {
     const art = Math.min(1, Math.max(0.12, on * 1.15));
     const sky = Math.max(0.08, 1.12 - on);
-    _c.setHex(SUN.skyHorizon ?? 0xffe0c0).lerp(_c2.setHex(SUN.skyMid ?? 0xd0d8ff), 0.45).lerp(_c2.setHex(SUN.color ?? 0xffffff), 0.25).lerp(_c2.setHex(0xfff6ec), 0.4);
+    _c.setHex(SUN.skyHorizon ?? 0xffe0c0).lerp(_c2.setHex(SUN.skyMid ?? 0xd0d8ff), 0.45).lerp(_c2.setHex(SUN.color ?? 0xffffff), 0.25).lerp(_c2.setHex(0xfff6ec), 0.55);
     for (const s of slots) {
       const d = s.desc;
       if (!d) {

@@ -21,6 +21,7 @@ function rng(seed) {
 }
 /** How "lived in" a trunk storey is tonight (0…1): drives lit windows, terrace glow, downlights. */
 export const occupancy = (d, n) => hash1(d.seed * 7.31 + n * 13.7);
+const ROOF_SERVICE_OF = Object.fromEntries(Object.values(STAGING).filter((s) => s.roof).map((s) => [s.cluster, s.id]));
 const litOf = (d, n) => THREE.MathUtils.smoothstep(occupancy(d, n), 0.3, 0.75);
 
 // ── merged geometry builder with tagged index ranges ────────────────────────────────────────────
@@ -222,7 +223,7 @@ const WINDOW_FRAG = /* glsl */ `
 {
   float mode = vWin.y;
   if (mode > 0.5 && mode < 1.5) {
-    diffuseColor.rgb = vec3(0.085, 0.08, 0.075);
+    diffuseColor.rgb = vec3(0.3, 0.27, 0.245);
     roughnessFactor = 0.95;
   } else if (mode > 1.5 && mode < 2.5) {
     diffuseColor.rgb = vec3(0.9, 0.86, 0.8);
@@ -347,8 +348,8 @@ export function getFacadeMaterials(quality = 'medium') {
   });
   MATS = {
     quality,
-    band: getMaterial('terracottaFins', 'chiaro', { color: 0xb9d6f6, key: 'foro-band2' }),
-    fins: getMaterial('terracotta', 'chiaro', { color: 0xb4d0f0, key: 'foro-fins2' }),
+    band: getMaterial('terracottaFins', 'chiaro', { color: 0xa6c6ea, key: 'foro-band2' }),
+    fins: getMaterial('terracotta', 'chiaro', { color: 0xa4c2e4, key: 'foro-fins2' }),
     fascia: getMaterial('bronze'),
     lawn: getMaterial('grass'),
     soffit,
@@ -430,6 +431,8 @@ export function buildLevel(n, q, into = { geos: newGeos(), fins: [], plants: [] 
     const tFull = mc?.full && !isRoof ? mc.id : null; // terrace sector replaced by a unit
     const tGlass = mc && !isRoof ? mc.id : null;
     const tRoof = mc?.full && isRoof ? mc.id : null; // roof garden replaced by a roof service
+    // trees on the lower roofs of a cluster that hosts a roof service hide with it (their canopies reach over the deck)
+    const tTree = tRoof || (isRoof ? ROOF_SERVICE_OF[d.cluster] : null) || undefined;
     const R = d.r;
     const yDeck = fy - LEVELS.deckDrop + (isRoof ? ROOF_RAISE : 0);
     const lit = isRoof ? 0 : litOf(d, n);
@@ -541,7 +544,7 @@ export function buildLevel(n, q, into = { geos: newGeos(), fins: [], plants: [] 
     } else {
       // roof garden: lawn patches, trees, shrubs (inside the crown ring)
       const lawn = geos.lawn.tag(tRoof);
-      const nPatch = d.kind === 'core' ? 5 : 3;
+      const nPatch = d.kind === 'core' ? 6 : 4;
       for (let i = 0; i < nPatch; i++) {
         const a = rand() * TAU;
         const rr = rand() * (R - 2.6);
@@ -551,7 +554,7 @@ export function buildLevel(n, q, into = { geos: newGeos(), fins: [], plants: [] 
         const o = arcAngles(0, TAU, 0.5).map((t) => ({ a: t, rho: pr * (0.8 + 0.3 * Math.sin(t * 3 + i)) }));
         fan(lawn, blob, o, yDeck + 0.03, 1);
         const kind = rand() < 0.3 ? 'olive' : 'tree';
-        plants.push({ kind, position: [cx, yDeck + 0.03, cz], scale: kind === 'olive' ? 0.95 + rand() * 0.4 : 0.95 + rand() * 0.5, seed: d.seed + i * 5 + n, tag: tRoof || undefined });
+        plants.push({ kind, position: [cx, yDeck + 0.03, cz], scale: kind === 'olive' ? 1.15 + rand() * 0.45 : 1.2 + rand() * 0.65, seed: d.seed + i * 5 + n, tag: tTree });
         for (let k = 0; k < 4; k++) {
           if (rand() > q.plants) continue;
           const b = rand() * TAU, br = pr * (0.3 + rand() * 0.6);

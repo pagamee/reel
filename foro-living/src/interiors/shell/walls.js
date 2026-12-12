@@ -3,7 +3,7 @@
 // cut at one clean height with solid caps). Shared parts go to layer 'common'.
 import * as THREE from 'three';
 import { pointInPolygon, furnitureCorners, FLAT_KINDS } from '../../data/layouts.js';
-import { vquad, flat, obox } from './geom.js';
+import { vquad, flat, obox, quad } from './geom.js';
 import { runOpenings } from './plan.js';
 
 const FLAT = new Set(FLAT_KINDS);
@@ -44,6 +44,43 @@ function skin(b, run, yBase, top) {
     cur = c;
   }
   seg(cur, run.sB, yBase, top);
+}
+
+/**
+ * Fake ambient occlusion along one run: soft dark bands where the wall meets floor and ceiling
+ * (lo = always visible, hi = first-person state only). v = 0 at the corner, 1 at the far edge.
+ */
+const AO_WALL = 0.42, AO_FLAT = 0.38;
+function aoBands(lo, hi, run, ceil) {
+  const E = 0.004;
+  const P = (s, off) => [run.a[0] + run.d[0] * s + run.n[0] * (run.tIn + off), run.a[1] + run.d[1] * s + run.n[1] * (run.tIn + off)];
+  const ops = runOpenings(run);
+  const spans = (blocked) => {
+    const out = [];
+    let cur = run.sA;
+    for (const { o, s0, s1 } of ops) {
+      if (!blocked(o)) continue;
+      const a = Math.max(s0, run.sA), c = Math.min(s1, run.sB);
+      if (c <= a) continue;
+      if (a - cur > 0.03) out.push([cur, a]);
+      cur = Math.max(cur, c);
+    }
+    if (run.sB - cur > 0.03) out.push([cur, run.sB]);
+    return out;
+  };
+  for (const [s0, s1] of spans((o) => o.y0 < AO_WALL)) {
+    const p = P(s0, E), q = P(s1, E), p2 = P(s0, AO_FLAT), q2 = P(s1, AO_FLAT);
+    quad(lo, [p[0], 0, p[1]], [q[0], 0, q[1]], [q[0], AO_WALL, q[1]], [p[0], AO_WALL, p[1]], [[0, 0], [1, 0], [1, 1], [0, 1]]);
+    quad(lo, [p[0], E, p[1]], [p2[0], E, p2[1]], [q2[0], E, q2[1]], [q[0], E, q[1]], [[0, 0], [0, 1], [1, 1], [1, 0]]);
+  }
+  for (const [s0, s1] of spans((o) => o.y1 > ceil - AO_WALL)) {
+    const p = P(s0, E), q = P(s1, E);
+    quad(hi, [p[0], ceil - AO_WALL, p[1]], [q[0], ceil - AO_WALL, q[1]], [q[0], ceil, q[1]], [p[0], ceil, p[1]], [[0, 1], [1, 1], [1, 0], [0, 0]]);
+  }
+  for (const [s0, s1] of spans((o) => o.y1 > ceil - 0.01)) {
+    const p = P(s0, E), q = P(s1, E), p2 = P(s0, AO_FLAT), q2 = P(s1, AO_FLAT);
+    quad(hi, [p[0], ceil - E, p[1]], [q[0], ceil - E, q[1]], [q2[0], ceil - E, q2[1]], [p2[0], ceil - E, p2[1]], [[0, 0], [1, 0], [1, 1], [0, 1]]);
+  }
 }
 
 /** Outer face of a perimeter / façade wall (looks away from the room). */
@@ -320,6 +357,14 @@ function windowUnit(B, layer, w, o, top) {
 export function buildWalls(B, plan, ctx) {
   const { cutH, quality } = ctx;
   const BLOCK = { m: ctx.blockerMat, receive: false, name: 'shadow-blocker' };
+  if (ctx.mats.ao) {
+    const spec = { m: ctx.mats.ao, cast: false, receive: false, order: 1, name: 'ao' };
+    const lo = B.get(spec, 'common'), hi = B.get(spec, 'full');
+    for (const r of plan.rooms) {
+      if (r.open) continue;
+      for (const run of r.runs) aoBands(lo, hi, run, r.ceil);
+    }
+  }
   for (const layer of ['full', 'cut']) {
     const cut = layer === 'cut';
     // room-side faces

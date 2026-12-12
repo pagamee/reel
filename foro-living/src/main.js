@@ -63,7 +63,7 @@ async function boot() {
   }, 0);
   // site vegetation (pines, street trees, plaza planters) is placed by the environment once the
   // building exists; the loop below is only the fallback for an environment without populate()
-  if (typeof env.populate === 'function') env.populate(vegetation, { building });
+  if (typeof env.populate === 'function') env.populate(vegetation, { building, footprint: buildingModule.SITE?.footprint });
   else {
     for (let i = 0; i < 14; i++) {
       const a = (i / 14) * Math.PI * 2;

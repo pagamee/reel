@@ -41,6 +41,8 @@ export { STAIR };
 export const SHOTS = {
   intro: { position: [120, 20, 200], target: [0, 26, 0], fov: 24, fovPortrait: 42, duration: 0 },
   exterior: { position: [58, 30, 150], target: [-22, 18, 4], fov: 36, fovPortrait: 56, duration: 3.2 },
+  // same framing mirrored: building in the left two thirds, for a panel docked on the right
+  exteriorPanelRight: { position: [-58, 30, 150], target: [22, 18, 4], fov: 36, fovPortrait: 56, duration: 3.2 },
   servizi: { position: [70, 92, 132], target: [-8, 14, 2], fov: 38, fovPortrait: 54, duration: 2.6 },
   arrivo: { position: [-47, 1.75, 84], target: [-9, 21, 4], fov: 50, fovPortrait: 66, duration: 3 },
 };
