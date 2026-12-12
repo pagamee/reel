@@ -52,7 +52,7 @@ export function createPost(app) {
   });
   const vignette = new VignetteEffect({ offset: 0.28, darkness: 0.52 });
   const noise = new NoiseEffect({ blendFunction: BlendFunction.OVERLAY, premultiply: false });
-  noise.blendMode.opacity.value = 0.11;
+  noise.blendMode.opacity.value = 0.055;
   const tone = new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC });
   const smaa = new SMAAEffect({ preset: SMAAPreset.MEDIUM });
 

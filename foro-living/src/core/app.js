@@ -31,7 +31,7 @@ export const QUALITY = {
     bloom: true,
     smaa: true,
     transmission: false,
-    textureSize: 512,
+    textureSize: 384,
     anisotropy: 4,
     vegetationDensity: 0.75,
   },
@@ -46,7 +46,7 @@ export const QUALITY = {
     bloom: true,
     smaa: true,
     transmission: true,
-    textureSize: 1024,
+    textureSize: 512, // base size; hero materials (marble, parquet, paving) bake at 2×
     anisotropy: 8,
     vegetationDensity: 1,
   },
@@ -54,6 +54,7 @@ export const QUALITY = {
 
 export function isWebGLAvailable() {
   try {
+    if (new URLSearchParams(window.location.search).has('nowebgl')) return false; // test hook for the fallback
     const c = document.createElement('canvas');
     return !!(window.WebGL2RenderingContext && c.getContext('webgl2'));
   } catch (e) {
@@ -127,7 +128,7 @@ export function createApp({ container, canvas, quality, autoQuality } = {}) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap; // soft filtering is built in (PCFSoft was removed from three)
   renderer.setClearColor(0x0e1210, 1);
   renderer.info.autoReset = true;
 

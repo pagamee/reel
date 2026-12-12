@@ -1,12 +1,14 @@
 // Tiny store + event bus. Single source of UI/experience state.
 //
 // state = {
-//   mode: 'intro'|'exterior'|'attici'|'arrivo'|'floor'|'room',
-//   unitId: string|null,     // unit OR shared-space id currently shown (floor/room modes)
-//   floor: number|null,      // selected residential floor (2..12)
+//   mode: 'intro'|'exterior'|'servizi'|'arrivo'|'unit'|'room',
+//   unitId: string|null,     // unit id (C21, A39, ...) OR shared-space id (rooftop, lobby, ...) shown in unit/room modes
+//   floor: number|null,      // staging floor of the selected unit ("posizione indicativa", never shown as a fact)
 //   roomId: string|null,     // room being visited (room mode)
-//   mood: 'elegance'|'essential',
+//   mood: 'chiaro'|'scuro',  // finishes mood
 //   hoverFloor: number|null, // floor band highlighted on the building
+//   hoverUnit: string|null,  // unit row hovered in the listino (building highlights its loggia)
+//   panel: string|null,      // open overlay: 'progetto'|'booking'|null
 //   ready: boolean,          // loader finished
 //   quality: 'low'|'medium'|'high'
 // }
@@ -15,26 +17,29 @@
 //   'change'            ({ state, prev, keys })           after any setState that changed something
 //   'change:<key>'      (value, prevValue, state)         per changed key, e.g. 'change:mode'
 //   'nav:go'            ({ mode, unitId?, floor?, roomId? })  request a navigation (handled by main.js go())
-//   'nav:back'          ()                                 step back (room→floor→previous tab)
+//   'nav:back'          ()                                 step back (room→unit→previous tab)
 //   'hotspots'          ([{ id, index, name, subtitle, x, y, visible, kind }])  screen-space markers, emitted per frame by dollhouse/walk
 //   'hotspot:click'     ({ id, kind })                     UI → logic
 //   'heading'           ({ deg })                          walk controller compass heading 0..359 (0 = nord)
 //   'loader:progress'   ({ p, label })                     0..1
 //   'loader:done'       ()
-//   'booking:open'      ({ typology? })   'booking:close' ()
+//   'booking:open'      ({ unitId? })   'booking:close' ()
+//   'progetto:open'     ({ section? })  'progetto:close' ()
 //   'quality'           ({ level, pixelRatio })
 //   'context:lost' / 'context:restored'
 
-export const MODES = ['intro', 'exterior', 'attici', 'arrivo', 'floor', 'room'];
-export const MOODS = ['elegance', 'essential'];
+export const MODES = ['intro', 'exterior', 'servizi', 'arrivo', 'unit', 'room'];
+export const MOODS = ['chiaro', 'scuro'];
 
 const state = {
   mode: 'intro',
   unitId: null,
   floor: null,
   roomId: null,
-  mood: 'elegance',
+  mood: 'chiaro',
   hoverFloor: null,
+  hoverUnit: null,
+  panel: null,
   ready: false,
   quality: 'high',
 };
