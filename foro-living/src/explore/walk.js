@@ -409,7 +409,7 @@ export function createWalk(ctx) {
     const key = `${def.id}/${id}`;
     if (standCache.has(key)) return standCache.get(key);
     let at = nav.settle(r.stand.at[0], r.stand.at[1], id);
-    let a = viewHeading(r, at, (r.stand.heading || 0) * DEG);
+    let a = r.stand.fixed ? (r.stand.heading || 0) * DEG : viewHeading(r, at, (r.stand.heading || 0) * DEG);
     if (!isOpenAir(r)) {
       const items = (r.furniture || [])
         .filter((f) => !FLAT.has(f.kind))
@@ -419,9 +419,10 @@ export function createWalk(ctx) {
       const q = rate(r, at, a, items, leaves);
       // the authored view stays unless it is a poor picture: something tall right in front of the
       // lens, a wall close by, (bedroom-sized rooms) hardly any furniture in frame; small rooms are
-      // always composed
+      // always composed, unless their stand is marked `fixed` (framed by hand, e.g. down a corridor
+      // and through a door, which the rating cannot judge)
       const area = Math.abs(polygonArea(r.poly));
-      const poor = q.block || q.depth < 2 || area < 9 || (area < 14 && q.content < 0.3);
+      const poor = !r.stand.fixed && (q.block || q.depth < 2 || area < 9 || (area < 14 && q.content < 0.3));
       if (poor) {
         let best = { sc: q.score, p: at, h: a };
         const tryAt = (p) => {
@@ -455,6 +456,7 @@ export function createWalk(ctx) {
   function restPitch(id = roomId) {
     const r = def?.rooms.find((x) => x.id === id);
     if (!r || isOpenAir(r)) return REST_PITCH;
+    if (Number.isFinite(r.stand?.pitch)) return r.stand.pitch; // framed by hand
     const area = Math.abs(polygonArea(r.poly));
     return area < 7 ? -0.17 : area < 11 ? -0.12 : REST_PITCH;
   }

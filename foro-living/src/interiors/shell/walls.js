@@ -196,9 +196,9 @@ function door(B, layer, w, o, top) {
 
   const sigma = o.from === w.R ? 1 : -1; // side of the declaring room (+n = R)
   if (kind === 'sliding') {
-    // pocket door, half open: the leaf retracts into the longer wall stretch
+    // pocket door, open: the leaf retracts into the longer wall stretch and only its pull edge shows
     const toStart = o.s0 - w.lo >= w.hi - o.s1;
-    const vis = wd * 0.46;
+    const vis = Math.min(0.16, wd * 0.2);
     const s0 = toStart ? o.s0 : o.s1 - vis, s1 = toStart ? o.s0 + vis : o.s1;
     const p = pt(w, s0, 0), q = pt(w, s1, 0);
     obox(bd, p[0], p[1], q[0], q[1], -0.02, 0.02, 0.008, leafTop, '+-ab' + (top < head ? 't' : ''));

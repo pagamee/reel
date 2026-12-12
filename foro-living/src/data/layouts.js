@@ -97,7 +97,9 @@
 //   windows: [ Window, ... ],       glazing segments on this room's boundary
 //   furniture: [ Furniture, ... ],
 //   hotspot: [x, z],                where the numbered marker sits in the cutaway (inside the poly)
-//   stand: { at: [x, z], heading: 90 },   first-person standing point + initial view direction
+//   stand: { at: [x, z], heading: 90 },   first-person standing point + initial view direction;
+//                                   + fixed: true = framed by hand (small rooms are otherwise re-composed
+//                                   by the walk), + pitch (rad, negative = down) = resting tilt of that view
 //   viewpoints: [ { id:'cucina', name:'Cucina', at:[x,z], heading } ],
 //                                   (+) further named standing points inside the same room (zones
 //                                   of an open plan: kitchen, dining…); usable as extra floor
@@ -1018,7 +1020,7 @@ function tracer(plan, pxPerM, origin, rotate = 0) {
   const chairs = (list, extra = {}) => list.map(([cx, cy, rot]) => put('chair', [cx, cy], rot, 0.44, 0.46, extra));
   const door = (to, [x, y], widthPx, kind = 'hinged', extra = {}) => ({ to, at: P(x, y), width: m(widthPx), kind, ...extra });
   const win = (a, b, extra = {}) => ({ a: P(a[0], a[1]), b: P(b[0], b[1]), kind: 'glazing', ...extra });
-  const standOf = (s) => (s ? { at: P(s.at[0], s.at[1]), heading: H(s.heading || 0) } : undefined);
+  const standOf = (s) => (s ? { at: P(s.at[0], s.at[1]), heading: H(s.heading || 0), ...(s.fixed ? { fixed: true } : {}), ...(Number.isFinite(s.pitch) ? { pitch: s.pitch } : {}) } : undefined);
   const views = (list) => (list || []).map((v) => ({ id: v.id, name: v.name, at: P(v.at[0], v.at[1]), heading: H(v.heading || 0) }));
 
   const room = ({ poly, hatch, hotspot, stand, viewpoints, ...rest }) => {
@@ -1235,7 +1237,7 @@ const A26 = (() => {
           t.put('mirror', [793, 686], 0, 0.7, 0.03, { extra: true }),
         ],
         hotspot: [795, 648],
-        stand: { at: [752, 660], heading: 70 },
+        stand: { at: [743.5, 647], heading: 86, fixed: true, pitch: -0.17 }, // from the door: vanity, bath under the window
       }),
       t.room({
         id: 'cabina',
@@ -1263,8 +1265,9 @@ const A26 = (() => {
           t.door('camera', [686, 630], 43, 'hinged', { hinge: 'left', swing: 'out' }),
           t.door('bagno-2', [726, 660], 44, 'hinged', { hinge: 'right', swing: 'out' }),
         ],
+        furniture: [t.put('art', [683.5, 685.4], 0, 0.9, 0.04, { extra: true })],
         hotspot: [650, 660],
-        stand: { at: [600, 660], heading: 90 },
+        stand: { at: [626, 661], heading: 90, fixed: true, pitch: -0.06 }, // past the kitchen door leaf, down the corridor
       }),
       t.terrace({
         id: 'terrazza-1',
@@ -1465,7 +1468,7 @@ const A33 = (() => {
           t.box('wardrobe', [785, 490, 864, 510], 0),
         ],
         hotspot: [836, 452],
-        stand: { at: [808, 458], heading: 70 },
+        stand: { at: [801, 456.5], heading: 122, fixed: true, pitch: -0.12 }, // from the door, towards the corner where two runs meet
       }),
       t.room({
         id: 'disimpegno',
@@ -1496,7 +1499,7 @@ const A33 = (() => {
           t.door('camera', [750, 513], 52, 'sliding'),
         ],
         hotspot: [728, 459],
-        stand: { at: [694, 459], heading: 100 },
+        stand: { at: [748, 480.5], heading: 178, fixed: true, pitch: -0.08 }, // into the suite through the sliding door
       }),
       t.terrace({
         id: 'terrazza-1',
@@ -1684,7 +1687,7 @@ const B29 = (() => {
           t.box('wardrobe', [192, 471, 214, 531], 90),
         ],
         hotspot: [254, 512],
-        stand: { at: [270, 514], heading: 280 },
+        stand: { at: [276.5, 517], heading: 298, fixed: true, pitch: -0.15 }, // towards the corner where the two runs meet
       }),
       t.room({
         id: 'ingresso',
@@ -1904,9 +1907,10 @@ const C26 = (() => {
         furniture: [
           t.box('washer', [689, 531, 711, 553], 270),
           t.box('vanity', [689, 554, 711, 576], 270, { variant: 'laundry' }),
+          t.put('mirror', [710.5, 565], 270, 0.5, 0.03, { extra: true, variant: 'round' }),
         ],
         hotspot: [664, 552],
-        stand: { at: [664, 553], heading: 90 },
+        stand: { at: [658, 542.5], heading: 84, fixed: true, pitch: -0.3 }, // the niche from the door, its open leaf out of frame
       }),
       t.room({
         id: 'disimpegno',
@@ -2130,9 +2134,10 @@ const B30 = (() => {
         furniture: [
           t.box('washer', [491, 387, 517, 409], 180),
           t.box('vanity', [519, 387, 546, 409], 180, { variant: 'laundry' }),
+          t.put('mirror', [532.5, 385.5], 180, 0.5, 0.03, { extra: true, variant: 'round' }),
         ],
         hotspot: [514, 440],
-        stand: { at: [514, 442], heading: 0 },
+        stand: { at: [508.5, 450], heading: 2, fixed: true, pitch: -0.3 }, // the niche from the door, its open leaf out of frame
       }),
       t.room({
         id: 'disimpegno',
@@ -2147,9 +2152,9 @@ const B30 = (() => {
           t.door('bagno', [421.5, 471.5], 42, 'hinged', { hinge: 'right', swing: 'out' }),
           t.door('ripostiglio', [521.5, 471.5], 40, 'hinged', { hinge: 'right', swing: 'out' }),
         ],
-        furniture: [],
+        furniture: [t.put('art', [416.4, 521.8], 0, 1.0, 0.04, { extra: true })],
         hotspot: [440, 499],
-        stand: { at: [452, 499], heading: 270 },
+        stand: { at: [500.5, 498.5], heading: 270, fixed: true, pitch: -0.06 }, // past the living-room door leaf, down the corridor
       }),
       t.terrace({
         id: 'terrazza-1',
@@ -2311,7 +2316,7 @@ const C21 = (() => {
           t.box('wardrobe', [622, 312, 663, 352], 180, { builtIn: true, variant: 'laundry' }),
         ],
         hotspot: [621, 404],
-        stand: { at: [621, 424], heading: 0 },
+        stand: { at: [646, 415], heading: 262, fixed: true, pitch: -0.08 }, // the filter between living room, bedroom and bath
       }),
       t.terrace({
         id: 'terrazza',

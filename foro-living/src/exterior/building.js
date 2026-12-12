@@ -5,7 +5,7 @@
 //   massing data + staging fit:  ./building/massing.js   (pure, node-testable)
 //   geometry + shaders:          ./building/facade.js
 import * as THREE from 'three';
-import { getSpace } from '../data/layouts.js';
+import { getSpace, isOpenAir, pointInPolygon, distToBoundary, polygonBounds } from '../data/layouts.js';
 import { getState } from '../core/state.js';
 import { createVegetation } from './vegetation.js';
 import * as M from './building/massing.js';
@@ -190,13 +190,67 @@ export function buildBuilding(ctx = {}) {
     }
     for (const kit of kits) kit.setTagVisible?.(tag, visible);
   }
+  // The traced plans do not follow the generic rings exactly: plants and fins of the generic building
+  // that still stand inside (or brush against) the indoor rooms of the mounted space go away with it.
+  // Instance matrices hold rest coordinates of the building, so the cutaway lift does not matter here.
+  const intruders = []; // { mesh, index, matrix }
+  function restoreIntruders() {
+    const touched = new Set();
+    for (const it of intruders) {
+      it.mesh.setMatrixAt(it.index, it.matrix);
+      touched.add(it.mesh);
+    }
+    for (const m of touched) m.instanceMatrix.needsUpdate = true;
+    intruders.length = 0;
+  }
+  function hideIntruders(id) {
+    const space = getSpace(id);
+    const st = getStaging(id);
+    if (!space?.rooms || !st?.origin) return;
+    const rooms = space.rooms.filter((r) => !isOpenAir(r)).map((r) => ({ poly: r.poly, b: polygonBounds(r.poly) }));
+    if (!rooms.length) return;
+    const y0 = st.roof ? st.y : floorY(st.floor) + (st.floor === 1 ? 0.05 : 0);
+    const cos = Math.cos(st.rotationY);
+    const sin = Math.sin(st.rotationY);
+    const hits = (x, z, margin) =>
+      rooms.some(
+        (r) =>
+          x > r.b.minX - margin && x < r.b.maxX + margin && z > r.b.minZ - margin && z < r.b.maxZ + margin &&
+          (pointInPolygon([x, z], r.poly) || distToBoundary([x, z], r.poly).distance < margin),
+      );
+    const sweep = (mesh, margin) => {
+      const a = mesh.instanceMatrix.array;
+      let touched = false;
+      for (let i = 0; i < mesh.count; i++) {
+        const o = i * 16;
+        if (Math.abs(a[o]) + Math.abs(a[o + 1]) + Math.abs(a[o + 2]) < 1e-6) continue; // already hidden by its tag
+        const dy = a[o + 13] - y0;
+        if (dy < -0.7 || dy > 2.6) continue; // this storey only
+        const dx = a[o + 12] - st.origin[0];
+        const dz = a[o + 14] - st.origin[1];
+        if (!hits(dx * cos - dz * sin, dx * sin + dz * cos, margin)) continue; // plan = Ry(−rotationY) · (p − origin)
+        intruders.push({ mesh, index: i, matrix: new THREE.Matrix4().fromArray(a, o) });
+        mesh.setMatrixAt(i, _zero);
+        touched = true;
+      }
+      if (touched) mesh.instanceMatrix.needsUpdate = true;
+    };
+    for (const kit of kits) kit.group.traverse((o) => o.isInstancedMesh && sweep(o, 0.75));
+    for (const fr of finRecs) sweep(fr.mesh, 0.12);
+  }
   let mounted = null;
   group.mountSpace = (spaceId) => {
     const id = spaceId && getStaging(spaceId) ? spaceId : null;
     if (id === mounted) return;
-    if (mounted) setTagVisible(mounted, true);
+    if (mounted) {
+      restoreIntruders();
+      setTagVisible(mounted, true);
+    }
     mounted = id;
-    if (mounted) setTagVisible(mounted, false);
+    if (mounted) {
+      setTagVisible(mounted, false);
+      hideIntruders(mounted);
+    }
   };
 
   // ── highlights ───────────────────────────────────────────────────────────────────────────────
