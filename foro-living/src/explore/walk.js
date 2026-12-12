@@ -3,7 +3,7 @@
 // glides from room to room through the doors, compass heading, door + viewpoint hotspots.
 import * as THREE from 'three';
 import gsap from 'gsap';
-import { doorGraph, findPath, EYE_HEIGHT, FLAT_KINDS, furnitureCorners, pointInPolygon, polygonCentroid, polygonArea, distToBoundary, isOpenAir } from '../data/layouts.js';
+import { polygonBounds, doorGraph, findPath, EYE_HEIGHT, FLAT_KINDS, furnitureCorners, pointInPolygon, polygonCentroid, polygonArea, distToBoundary, isOpenAir } from '../data/layouts.js';
 import { emit, getState, setState } from '../core/state.js';
 
 const DEG = Math.PI / 180;
@@ -90,6 +90,7 @@ export function createWalk(ctx) {
   const vel = { x: 0, z: 0 };
   let yaw = 0, pitch = 0, tYaw = 0, tPitch = 0; // world, radians (yaw 0 = looking towards −Z, clockwise)
   let fov = 68, tFov = 68, baseFov = 68;
+  let eye = EYE_HEIGHT, tEye = EYE_HEIGHT; // the lens comes down a little in small rooms, as on a tripod
   let savedFov = camera.fov;
   let lastHeading = -1;
   let glide = null; // { tween }
@@ -118,7 +119,7 @@ export function createWalk(ctx) {
   const toWorld = (x, z, y, out = v) => space.localToWorld(out.set(x, y, z));
 
   function applyCamera() {
-    toWorld(pos.x, pos.z, EYE_HEIGHT + (app.reducedMotion ? 0 : Math.sin(bob) * 0.012), camera.position);
+    toWorld(pos.x, pos.z, eye + (app.reducedMotion ? 0 : Math.sin(bob) * 0.012), camera.position);
     camera.rotation.order = 'YXZ';
     camera.rotation.set(pitch, -yaw, 0);
     if (Math.abs(camera.fov - fov) > 0.01) {
@@ -131,6 +132,7 @@ export function createWalk(ctx) {
     if (!id || id === roomId) return;
     roomId = id;
     tFov = fovFor(id);
+    tEye = eyeFor(id);
     space.setActiveRoom?.(id);
     if (!silent && getState().mode === 'room' && getState().roomId !== id) setState({ roomId: id });
     emit('walk:room', { roomId: id });
@@ -196,11 +198,12 @@ export function createWalk(ctx) {
       if (rooms) setRoom(rooms[rooms.length - 1]);
       else setRoom(nav.locate(pos.x, pos.z)?.id);
       if (endYaw != null) yaw = tYaw = endYaw;
-      tPitch = REST_PITCH;
+      tPitch = restPitch();
       return Promise.resolve();
     }
     const s = { t: 0 };
     const p0 = tPitch;
+    const p1 = restPitch(rooms ? rooms[rooms.length - 1] : roomId);
     return new Promise((resolve) => {
       const tween = gsap.to(s, {
         t: 1,
@@ -221,7 +224,7 @@ export function createWalk(ctx) {
           const w = endYaw == null ? 0 : THREE.MathUtils.smoothstep(s.t, 0.55, 1);
           const want = total > 1.2 ? along + wrap((endYaw ?? along) - along) * w : endYaw ?? yaw;
           tYaw = yaw + wrap(want - yaw);
-          if (endYaw != null) tPitch = p0 + (REST_PITCH - p0) * s.t;
+          if (endYaw != null) tPitch = p0 + (p1 - p0) * s.t;
         },
         onComplete: () => {
           if (glide?.tween === tween) glide = null;
@@ -358,7 +361,48 @@ export function createWalk(ctx) {
     }
     return sw > 0.2 ? [sx / sw, sz / sw] : polygonCentroid(r.poly);
   }
+  // furniture tall enough to hide the room when it stands right in front of the lens
+  const TALL = new Set(['floorLamp', 'plant', 'kitchenTall', 'fridge', 'wardrobe', 'bookshelf', 'shower', 'lockerWall', 'treadmill', 'elliptical', 'bike', 'bar', 'coworkDesk', 'planterPot']);
+  // what a picture of the room is about (the rest of the furniture counts by its footprint)
+  const HERO = { vanity: 3, bath: 1.8, bed: 1.3, bedSingle: 1.3, sofa: 1.3, sofaL: 1.3, kitchenRun: 1.3, kitchenIsland: 1.3, diningTable: 1.2, shower: 1, wc: 0.6, bidet: 0.6, washer: 0.6 };
+  /** How good a picture of room r is from plan point p looking along local heading h. */
+  function rate(r, p, h, items, leaves = []) {
+    const depth = Math.min(6.5, 0.5 * sight(r, p[0], p[1], h) + 0.25 * sight(r, p[0], p[1], h - 0.35) + 0.25 * sight(r, p[0], p[1], h + 0.35));
+    // a wall right beside the lens fills half the frame with nothing
+    const side = Math.min(sight(r, p[0], p[1], h - 0.95), sight(r, p[0], p[1], h + 0.95));
+    const flank = THREE.MathUtils.clamp((1.1 - side) / 0.8, 0, 1);
+    let seen = 0, total = 0, block = 0, crowd = 0;
+    for (const it of items) {
+      total += it.w;
+      const dx = it.x - p[0], dz = it.z - p[1];
+      const dist = Math.hypot(dx, dz);
+      const ang = Math.abs(wrap(Math.atan2(dx, -dz) - h));
+      if (ang < 0.62 && dist > 0.9) seen += it.w * (dist < 1.4 ? 0.5 : 1);
+      if (it.tall && ang < 0.8 && dist - it.rad < 0.95) block = 1;
+      else if (ang < 0.9 && dist - it.rad < 0.45) crowd = 1; // a low piece right under the lens
+    }
+    // an open door leaf standing in the room, right in front of the lens
+    for (const lf of leaves) {
+      for (const t of [0.35, 0.7, 1]) {
+        const dx = lf.a[0] + (lf.b[0] - lf.a[0]) * t - p[0], dz = lf.a[1] + (lf.b[1] - lf.a[1]) * t - p[1];
+        if (Math.hypot(dx, dz) < 1.05 && Math.abs(wrap(Math.atan2(dx, -dz) - h)) < 0.9) block = 1;
+      }
+    }
+    let light = 0;
+    for (const w of r.windows || []) {
+      if (!w.a || !w.b) continue;
+      const mx = (w.a[0] + w.b[0]) / 2 - p[0], mz = (w.a[1] + w.b[1]) / 2 - p[1];
+      if (Math.hypot(mx, mz) > 1.2 && Math.abs(wrap(Math.atan2(mx, -mz) - h)) < 0.6) light = 0.35;
+    }
+    const content = total > 0 ? seen / total : 0.5;
+    return { score: depth / 6.5 + 1.5 * content + light - 1.5 * block - 0.7 * flank - 0.3 * crowd, depth, content, light, block };
+  }
   const standCache = new Map();
+  /**
+   * Where the visitor is put down in a room. The authored stand is kept when it makes a good picture;
+   * otherwise the room is "photographed" from the free spot that shows most of its furniture with the
+   * longest view (doorways included: the classic property shot of a small room).
+   */
   function standOf(id) {
     const r = def.rooms.find((x) => x.id === id);
     if (!r) return null;
@@ -366,34 +410,66 @@ export function createWalk(ctx) {
     if (standCache.has(key)) return standCache.get(key);
     let at = nav.settle(r.stand.at[0], r.stand.at[1], id);
     let a = viewHeading(r, at, (r.stand.heading || 0) * DEG);
-    const doors = nav.graph.get(id) || [];
-    if (!isOpenAir(r) && Math.abs(polygonArea(r.poly)) < 9 && doors.length) {
-      // a small room reads best from its doorway, looking in at what furnishes it: the classic property shot
+    if (!isOpenAir(r)) {
+      const items = (r.furniture || [])
+        .filter((f) => !FLAT.has(f.kind))
+        .map((f) => ({ x: f.x, z: f.z, w: (f.w || 0.5) * (f.d || 0.5) * (HERO[f.kind] || 1), rad: Math.min(f.w || 0.5, f.d || 0.5) / 2, tall: TALL.has(f.kind) }));
+      const leaves = (space?.userData.plan?.leaves || []).filter((l) => l.room === id && !l.folded);
       const [cx, cz] = interest(r);
-      let best = null;
-      for (const e of doors) {
-        const [dx, dz] = e.door.at;
-        const l = Math.hypot(cx - dx, cz - dz) || 1;
-        const p = nav.settle(dx + ((cx - dx) / l) * 0.24, dz + ((cz - dz) / l) * 0.24, id);
-        if (Math.hypot(p[0] - dx, p[1] - dz) > 1.3) continue;
-        const h = Math.atan2(cx - p[0], -(cz - p[1]));
-        const sc = Math.hypot(cx - p[0], cz - p[1]) + 0.5 * sight(r, p[0], p[1], h);
-        if (!best || sc > best.sc) best = { sc, p, h };
-      }
-      if (best) {
+      const q = rate(r, at, a, items, leaves);
+      // the authored view stays unless it is a poor picture: something tall right in front of the
+      // lens, a wall close by, (bedroom-sized rooms) hardly any furniture in frame; small rooms are
+      // always composed
+      const area = Math.abs(polygonArea(r.poly));
+      const poor = q.block || q.depth < 2 || area < 9 || (area < 14 && q.content < 0.3);
+      if (poor) {
+        let best = { sc: q.score, p: at, h: a };
+        const tryAt = (p) => {
+          const hs = [Math.atan2(cx - p[0], -(cz - p[1]))];
+          for (let k = 0; k < 16; k++) hs.push((k / 16) * Math.PI * 2);
+          for (const h of hs) {
+            const sc = rate(r, p, h, items, leaves).score;
+            if (sc > best.sc + 0.02) best = { sc, p, h };
+          }
+        };
+        for (const e of nav.graph.get(id) || []) {
+          const [dx, dz] = e.door.at;
+          const l = Math.hypot(cx - dx, cz - dz) || 1;
+          const p = nav.settle(dx + ((cx - dx) / l) * 0.3, dz + ((cz - dz) / l) * 0.3, id);
+          if (Math.hypot(p[0] - dx, p[1] - dz) < 1.3) tryAt(p);
+        }
+        const b = polygonBounds(r.poly);
+        const step = THREE.MathUtils.clamp(Math.sqrt(Math.abs(polygonArea(r.poly))) / 9, 0.4, 1.2);
+        for (let x = b.minX + step / 2; x < b.maxX; x += step) {
+          for (let z = b.minZ + step / 2; z < b.maxZ; z += step) if (nav.clear(x, z)?.id === id) tryAt([x, z]);
+        }
         at = best.p;
         a = best.h;
       }
     }
-    const stand = { at, yaw: worldYaw(a) };
+    const stand = { at, yaw: worldYaw(a), authored: at[0] === r.stand.at[0] && at[1] === r.stand.at[1] };
     standCache.set(key, stand);
     return stand;
+  }
+  /** Resting tilt of the view: a small room is shot looking a little down at what furnishes it. */
+  function restPitch(id = roomId) {
+    const r = def?.rooms.find((x) => x.id === id);
+    if (!r || isOpenAir(r)) return REST_PITCH;
+    const area = Math.abs(polygonArea(r.poly));
+    return area < 7 ? -0.17 : area < 11 ? -0.12 : REST_PITCH;
+  }
+  /** Eye height: a small room is shot from chest height, which keeps its verticals upright. */
+  function eyeFor(id) {
+    const r = def?.rooms.find((x) => x.id === id);
+    if (!r || isOpenAir(r)) return EYE_HEIGHT;
+    const area = Math.abs(polygonArea(r.poly));
+    return area < 7 ? 1.36 : area < 11 ? 1.47 : EYE_HEIGHT;
   }
   /** Lens for a room: wider in small rooms, as a photographer would choose. */
   function fovFor(id) {
     const r = def?.rooms.find((x) => x.id === id);
     if (!r || isOpenAir(r)) return baseFov;
-    return Math.min(92, baseFov + THREE.MathUtils.clamp((11 - Math.abs(polygonArea(r.poly))) * 1.7, 0, 16));
+    return Math.min(92, baseFov + THREE.MathUtils.clamp((11 - Math.abs(polygonArea(r.poly))) * 1.2, 0, 7));
   }
 
   const walk = {
@@ -437,9 +513,10 @@ export function createWalk(ctx) {
       pos.x = stand.at[0];
       pos.z = stand.at[1];
       yaw = tYaw = stand.yaw;
-      pitch = tPitch = REST_PITCH;
+      pitch = tPitch = restPitch(target);
       setRoom(target, { silent: true });
       fov = tFov;
+      eye = tEye;
       if (pushIn && !instant && !app.reducedMotion) {
         // a short push-in as the view opens
         fov = tFov + 9;
@@ -537,6 +614,7 @@ export function createWalk(ctx) {
       yaw += (tYaw - yaw) * k;
       pitch += (tPitch - pitch) * k;
       fov += (tFov - fov) * (app.reducedMotion ? 1 : 1 - Math.exp(-dt * 6));
+      eye += (tEye - eye) * (app.reducedMotion ? 1 : 1 - Math.exp(-dt * 3.5));
       applyCamera();
       // floor cursor
       const cm = cursor.material;

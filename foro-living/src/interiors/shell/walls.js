@@ -148,9 +148,15 @@ function blocker(b, w, top) {
   box(cur, w.len + 0.03, SLAB_BOTTOM, top);
 }
 
-function furnitureHit(room, p) {
+const ON_WALL = new Set(['art', 'mirror', 'boiserie', 'marbleWall', 'curtain']);
+function furnitureHit(room, p, wallToo = false) {
   for (const f of room.def.furniture || []) {
-    if (FLAT.has(f.kind) || f.kind === 'tableLamp') continue;
+    if (FLAT.has(f.kind)) {
+      // what hangs on a wall only matters to a leaf folded back against that wall
+      if (wallToo && ON_WALL.has(f.kind) && pointInPolygon(p, furnitureCorners({ ...f, w: (f.w || 0.5) + 0.1, d: 0.4 }))) return true;
+      continue;
+    }
+    if (f.kind === 'tableLamp') continue;
     if (pointInPolygon(p, furnitureCorners({ ...f, w: (f.w || 0.5) + 0.06, d: (f.d || 0.5) + 0.06 }))) return true;
   }
   return false;
@@ -215,6 +221,29 @@ function door(B, layer, w, o, top) {
   search: for (const side of [swingSide, -swingSide]) {
     const room = side > 0 ? w.R : w.S;
     if (!room || room.open) continue;
+    {
+      // wide open: folded back against its own wall, or as far as the corner behind it allows,
+      // so that the leaf stands neither in the room nor in the view (only over a free stretch
+      // of wall: no other opening, furniture, mirror…)
+      const Hf = pt(w, sh, side > 0 ? w.tIn + 0.032 : -(w.tOut + 0.032));
+      for (const ang of [177, 162, 148, 134, 120, 106]) {
+        const th = (ang * Math.PI) / 180;
+        const dir = [w.d[0] * cdir * Math.cos(th) + w.n[0] * side * Math.sin(th), w.d[1] * cdir * Math.cos(th) + w.n[1] * side * Math.sin(th)];
+        const sEnd = sh + cdir * Math.cos(th) * L;
+        const lo = Math.min(sh, sEnd), hi = Math.max(sh, sEnd);
+        let ok = lo > w.lo + 0.005 && hi < w.hi - 0.005;
+        for (const o2 of w.openings) if (o2 !== o && o2.s0 < hi + 0.06 && o2.s1 > lo - 0.06) ok = false;
+        for (const f of [0.12, 0.4, 0.65, 0.85, 1.0, 1.08]) {
+          if (!ok) break;
+          const p = [Hf[0] + dir[0] * L * f, Hf[1] + dir[1] * L * f];
+          if (!pointInPolygon(p, room.poly) || furnitureHit(room, p, true)) ok = false;
+        }
+        if (ok) {
+          best = { H: Hf, dir, room, folded: ang > 170, wide: true };
+          break search;
+        }
+      }
+    }
     const off = side > 0 ? w.tIn - 0.022 : -(w.tOut - 0.022);
     const H = pt(w, sh, off);
     for (const ang of tryAngles) {
@@ -229,16 +258,17 @@ function door(B, layer, w, o, top) {
         }
       }
       if (ok) {
-        best = { H, dir };
+        best = { H, dir, room };
         break search;
       }
-      if (!fallback && ang === 30) fallback = { H, dir };
+      if (!fallback && ang === 30) fallback = { H, dir, room };
     }
   }
   if (!best) best = fallback;
   if (!best) return;
   const { H, dir } = best;
   const E = [H[0] + dir[0] * L, H[1] + dir[1] * L];
+  o.leaf = { a: H, b: E, room: best.room.def.id, folded: !!best.folded, wide: !!best.wide }; // for the visit: where an open leaf stands
   obox(bd, H[0], H[1], E[0], E[1], -0.02, 0.02, 0.008, leafTop, '+-ab' + (top < head ? 't' : ''));
   if (top > 1.1) {
     const h0 = [H[0] + dir[0] * (L - 0.16), H[1] + dir[1] * (L - 0.16)], h1 = [H[0] + dir[0] * (L - 0.04), H[1] + dir[1] * (L - 0.04)];
@@ -445,6 +475,8 @@ export function buildWalls(B, plan, ctx) {
       obox(bt, p[0], p[1], q[0], q[1], -w.tOut, w.tIn, 0, 0.004, 't');
     }
   }
+  // open door leaves in plan: [{ a, b, room, folded }]
+  plan.leaves = plan.walls.flatMap((w) => w.openings.filter((o) => o.leaf).map((o) => o.leaf));
 }
 
 const FLOOR_ROLE = { parquet: 'floor', stone: 'bathFloor', tile: 'kitchenFloor', paving: 'terraceFloor', grass: 'grass', water: 'water' };

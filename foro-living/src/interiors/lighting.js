@@ -172,6 +172,8 @@ export function buildSpaceLighting(spaceDef, opts = {}) {
     const own = fixturesOf(id);
     const nOwn = Math.min(own.length, 3);
     const mid = polygonCentroid(r.poly);
+    // a small room needs less light for the same exposure (its walls are all close to the lamps)
+    const small = isOpenAir(r) ? 1 : Math.min(1, Math.max(0.5, Math.abs(polygonArea(r.poly)) / 10));
     farthest(own, stand, nOwn).forEach((p0, i) => {
       // keep the real light off the walls (a downlight 30 cm from a wall burns a hot spot on it)
       let p = p0, clear = distToBoundary([p[0], p[2]], r.poly).distance;
@@ -181,7 +183,7 @@ export function buildSpaceLighting(spaceDef, opts = {}) {
         if (c > clear) { p = q; clear = c; }
       }
       const tame = Math.min(1, Math.max(0.35, clear / 0.95)) ** 1.4;
-      rig.spots.push({ id: `spot:${id}:${i}`, position: p, intensity: TUNE.spot * tame * (nOwn < 3 && own.length <= 2 ? 1.25 : 1), angle: 1.05, distance: 7.5 });
+      rig.spots.push({ id: `spot:${id}:${i}`, position: p, intensity: TUNE.spot * tame * small * (nOwn < 3 && own.length <= 2 ? 1.25 : 1), angle: 1.05, distance: 7.5 });
     });
     const edges = (graph.get(id) || []).slice().sort((a, b) => (b.door.full ? 1 : 0) - (a.door.full ? 1 : 0));
     const seen = new Set([id]);

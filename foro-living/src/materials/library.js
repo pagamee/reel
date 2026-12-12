@@ -259,11 +259,11 @@ function genTravertine({ seed = 1 }) {
     mul3(o, 0.95 + fine * 0.1);
     // pits follow the bedding bands
     const pn = fbm(u, v, 40, 110, 3, seed + 11);
-    const pm = smooth(0.66, 0.74, pn + (b - 0.5) * 0.25);
+    const pm = smooth(0.7, 0.78, pn + (b - 0.5) * 0.25);
     tmpA[0] = o[0];
     tmpA[1] = o[1];
     tmpA[2] = o[2];
-    mix3(o, tmpA, pit, pm * 0.8);
+    mix3(o, tmpA, pit, pm * 0.5);
     o[3] = 0.6 - pm * 0.6 + fine * 0.04;
     o[4] = 0.42 + pm * 0.45 + fine * 0.08;
   };
@@ -427,6 +427,31 @@ function genTiles({ base, joint, cols, rows, offset = 0.5, seed = 1, toneVar = 0
     mix3(o, tmpA, joint, j);
     o[3] = 0.7 - j * 0.6 * bevel + (s - 0.5) * 0.08 + (c - 0.5) * 0.06;
     o[4] = rough + j * 0.3 + (c - 0.5) * 0.15 + (s - 0.5) * 0.1;
+  };
+}
+
+/**
+ * Lays a slab grid over any generator: the pattern runs through, thin joints cut it into large
+ * format slabs (cols × rows per texture, sizes in metres) — a continuous-vein wall cladding.
+ */
+function withJoints(gen, { cols = 2, rows = 1, sizeU = 2.4, sizeV = 2.8, jointW = 0.003, joint, tone = 0.025, seed = 1 }) {
+  return (u, v, o) => {
+    gen(u, v, o);
+    const cx = u * cols, cy = v * rows;
+    const col = Math.floor(cx), row = Math.floor(cy);
+    const lx = cx - col, ly = cy - row;
+    // slabs from different blocks: a whisper of tone difference
+    mul3(o, 1 + (hash2(mod(col, cols), mod(row, rows), seed) - 0.5) * 2 * tone);
+    const e = Math.min(Math.min(lx, 1 - lx) * (sizeU / cols), Math.min(ly, 1 - ly) * (sizeV / rows));
+    const j = 1 - smooth(jointW * 0.4, jointW, e);
+    if (j > 0) {
+      tmpA[0] = o[0];
+      tmpA[1] = o[1];
+      tmpA[2] = o[2];
+      mix3(o, tmpA, joint, j * 0.85);
+      o[3] -= j * 0.35;
+      o[4] += j * 0.3;
+    }
   };
 }
 
@@ -608,6 +633,25 @@ const TEX = {
     normal: 0.3,
     res: 2,
   },
+  // bathroom cladding: honed, lightly veined stone in full-height slabs 1.2 m wide
+  bathStone: {
+    gen: () =>
+      withJoints(
+        genMarble({ base: hex(0xddd5c8), cloudCol: hex(0xcdc4b6), veinCol: hex(0xf0ebe3), vein2Col: hex(0xa99f90), seed: 45, veinScale: 2, veinWidth: 1.25, rough: 0.32, cloud: 0.6, strength: 0.4 }),
+        { joint: hex(0xa69d8f), seed: 45 },
+      ),
+    normal: 0.3,
+    res: 2,
+  },
+  bathStoneDark: {
+    gen: () =>
+      withJoints(
+        genMarble({ base: hex(0x6b6965), cloudCol: hex(0x55534f), veinCol: hex(0xa39d92), vein2Col: hex(0x8b867e), seed: 46, veinScale: 2, veinWidth: 0.9, rough: 0.32, cloud: 0.75, strength: 0.3 }),
+        { joint: hex(0x3c3a37), seed: 46 },
+      ),
+    normal: 0.3,
+    res: 2,
+  },
   oakParquet: { gen: () => genParquet({ light: hex(0xc8a47c), dark: hex(0x9c7a56), seed: 51, rough: 0.44 }), normal: 0.9, res: 2 },
   walnutParquet: { gen: () => genParquet({ light: hex(0x9a6a44), dark: hex(0x5e3d27), seed: 52, rough: 0.42, contrast: 1.1 }), normal: 0.9, res: 2 },
   darkParquet: { gen: () => genParquet({ light: hex(0x5f4a3b), dark: hex(0x32261f), seed: 53, rough: 0.4, contrast: 1.0, toneVar: 0.2 }), normal: 0.9, res: 2 },
@@ -715,6 +759,8 @@ const DEFS = {
   marbleLight: { type: P, tex: 'marbleLight', tile: 2.4, normalScale: 0.25, clearcoat: 0.6, clearcoatRoughness: 0.12 },
   marbleBookmatch: { type: P, tex: 'marbleBookmatch', tile: [1.6, 3.2], normalScale: 0.25, clearcoat: 0.6, clearcoatRoughness: 0.1 },
   marbleDark: { type: P, tex: 'marbleDark', tile: 2.4, normalScale: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.18 },
+  bathStone: { type: P, tex: 'bathStone', tile: [2.4, 2.8], normalScale: 0.3, clearcoat: 0.22, clearcoatRoughness: 0.3 },
+  bathStoneDark: { type: P, tex: 'bathStoneDark', tile: [2.4, 2.8], normalScale: 0.3, clearcoat: 0.22, clearcoatRoughness: 0.3 },
   porcelain: { tex: 'porcelain', tile: 1.2, normalScale: 0.5 },
   porcelainDark: { tex: 'porcelainDark', tile: 1.2, normalScale: 0.5 },
   // wood
@@ -762,6 +808,8 @@ const DEFS = {
   // glass / water / light
   glass: { type: P, glass: { tint: 0xf2f7f6, opacity: 0.14, roughness: 0.03, thickness: 0.02 } },
   glassTinted: { type: P, glass: { tint: 0xbfd0cf, opacity: 0.28, roughness: 0.04, thickness: 0.02 } },
+  showerGlass: { type: P, glass: { tint: 0xdcebe6, opacity: 0.24, roughness: 0.03, thickness: 0.02 } },
+  glassEdge: { color: 0x7f9d95, roughness: 0.2, transparent: true, opacity: 0.75, depthWrite: false },
   glassRibbed: { type: P, glass: { tint: 0xeef2ee, opacity: 0.4, roughness: 0.35, thickness: 0.04 }, tex: 'timberSlats', normalOnly: true, tile: [0.25, 2.4], normalScale: 0.5 },
   mirror: { color: 0xf4f6f6, metalness: 1, roughness: 0.03, envMapIntensity: 1.3 },
   water: { type: P, tex: 'water', tile: 4, normalOnly: true, normalScale: 0.7, color: 0x1f5a5e, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.88, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6, animated: [0.02, 0.012] },
@@ -793,7 +841,7 @@ export const MOOD_ROLES = {
     backsplash: 'marbleLight',
     kitchenFloor: 'oakParquet',
     bathFloor: 'travertine',
-    bathWall: 'marbleLight',
+    bathWall: 'bathStone',
     vanity: 'oakVeneer',
     sofa: 'boucle',
     cushion: 'linenDark',
@@ -829,7 +877,7 @@ export const MOOD_ROLES = {
     backsplash: 'marbleDark',
     kitchenFloor: 'porcelain',
     bathFloor: 'porcelainDark',
-    bathWall: 'marbleDark',
+    bathWall: 'bathStoneDark',
     vanity: 'darkVeneer',
     sofa: 'linen',
     cushion: 'linenSage',

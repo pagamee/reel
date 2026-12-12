@@ -347,7 +347,8 @@ a.pill { text-decoration: none; color: var(--text); }
   .modal-contacts { margin: 12px 0 8px; }
   .fld-row { flex-direction: column; gap: 14px; }
   .hud-intro h1 { margin: 10px 0 8px; }
-  .intro-facts span + span::before { margin: 0 8px; }
+  .intro-facts { flex-direction: column; gap: 5px; font-size: 10px; }
+  .intro-facts span + span::before { content: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0ms !important; }

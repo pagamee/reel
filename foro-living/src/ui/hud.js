@@ -289,7 +289,8 @@ export function createUI({ container }) {
     const panel = [panelRes, panelSrv, sheet].find((p) => !p.hidden);
     let left = 0;
     let bottom = 0;
-    if (panel && mobile.matches) bottom = Math.round(panel.getBoundingClientRect().height + 12);
+    // phone: the subject is centred between the top bar and the bottom sheet
+    if (panel && mobile.matches) bottom = Math.max(0, Math.round(panel.getBoundingClientRect().height + 12 - top.getBoundingClientRect().bottom));
     else if (panel && (s.mode === 'unit' || s.mode === 'servizi')) left = Math.round(panel.getBoundingClientRect().right);
     emit('ui:inset', { left, bottom });
   }

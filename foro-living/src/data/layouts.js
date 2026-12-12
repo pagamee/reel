@@ -1857,7 +1857,7 @@ const C26 = (() => {
           t.put('art', [715, 370], 270, 0.8, 0.04, { extra: true }),
         ],
         hotspot: [625, 345],
-        stand: { at: [622, 386], heading: 20 },
+        stand: { at: [610, 318], heading: 122 }, // from the terrace door: bed, art and rug with the light behind
       }),
       t.room({
         id: 'bagno',

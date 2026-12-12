@@ -251,8 +251,16 @@ async function boot() {
       director.setDrift(null);
       setState({ mode: 'unit', unitId: spaceId, roomId: null, floor: view.anchor.floor ?? null, hoverUnit: null });
       director.setMode('unit');
-      director.setOrbitLimits('unit', { minDistance: view.radius * 1.2, maxDistance: view.radius * 5 });
-      const fly = director.flyTo({ ...view.shot, duration: instant || fromRoom ? 0 : 2.6, arc: 6 });
+      // pull the camera back when the free area of the canvas is narrow (portrait, docked sheet)
+      const { width, height } = app.size;
+      const narrow = width <= 760;
+      const freeW = narrow ? width : Math.max(320, width - 410);
+      const freeH = narrow ? height * 0.32 : height;
+      const base = view.shot.position.distanceTo(view.shot.target);
+      const k = Math.max(1, (Math.max(3.2 * (height / freeW), 2.6 * (height / freeH)) * view.radius) / base);
+      const shot = { ...view.shot, position: view.shot.target.clone().lerp(view.shot.position, k) };
+      director.setOrbitLimits('unit', { minDistance: view.radius * 1.2, maxDistance: view.radius * 5 * k });
+      const fly = director.flyTo({ ...shot, duration: instant || fromRoom ? 0 : 2.6, arc: 6 });
       if (fromRoom && !instant) fade(false, 520);
       await fly;
       return;

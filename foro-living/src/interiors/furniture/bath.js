@@ -59,8 +59,13 @@ function shower(g, p) {
   P.add('steel', box(Math.min(0.7, w - 0.24), 0.003, 0.05), [0, 0.0295, zb - 0.1]);
   // frameless glass: a fixed panel and a hinged door
   const fx = w * 0.58, y0 = 0.03, gh = H - y0;
-  P.add('glass', box(fx - 0.004, gh, gt), [-w / 2 + fx / 2, y0 + gh / 2, zf]);
-  P.add('glass', box(w - fx - 0.008, gh, gt), [-w / 2 + fx + (w - fx) / 2, y0 + gh / 2, zf]);
+  const panes = [[-w / 2 + fx / 2, fx - 0.004], [-w / 2 + fx + (w - fx) / 2, w - fx - 0.008]];
+  for (const [px, pw] of panes) {
+    P.add('showerGlass', box(pw, gh, gt), [px, y0 + gh / 2, zf]);
+    // polished edges: what makes frameless glass readable
+    P.add('glassEdge', box(pw, 0.007, gt + 0.003), [px, y0 + gh - 0.0035, zf], null, { cast: false });
+    for (const s of [-1, 1]) P.add('glassEdge', box(0.007, gh, gt + 0.003), [px + s * (pw / 2 - 0.0035), y0 + gh / 2, zf], null, { cast: false });
+  }
   P.add('metal', box(fx, 0.018, 0.022), [-w / 2 + fx / 2, y0 + 0.004, zf]);
   for (const y of [y0 + 0.3, H - 0.3]) P.add('metal', box(0.05, 0.05, 0.02), [-w / 2 + fx, y, zf]);
   P.add('metal', rod([w / 2 - 0.07, 0.95, zf - 0.03], [w / 2 - 0.07, 1.25, zf - 0.03], 0.007));
