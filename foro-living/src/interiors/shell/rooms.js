@@ -145,8 +145,8 @@ export function buildCeilings(B, plan, ctx) {
       const st = axisStretch(r);
       if (st) {
         const y = (inZone(r, st.a) ? H - LOWERED : r.ceil) - 0.003;
-        obox(led, st.a[0], st.a[1], st.b[0], st.b[1], -0.016, 0.016, y - 0.01, y, 'u');
-        obox(trim, st.a[0], st.a[1], st.b[0], st.b[1], -0.03, 0.03, y - 0.01, y + 0.0015, 'u');
+        obox(led, st.a[0], st.a[1], st.b[0], st.b[1], -0.016, 0.016, y - 0.0035, y, 'u');
+        obox(trim, st.a[0], st.a[1], st.b[0], st.b[1], -0.03, 0.03, y - 0.0015, y, 'u');
         r.fixtures.linear.push({ a: st.a, b: st.b, y });
       }
     }

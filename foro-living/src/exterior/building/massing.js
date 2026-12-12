@@ -69,8 +69,8 @@ const TRUNK_ROWS = [
   ['C4', 'C', -8.9, -5.8, 5.1, 2.0, 12, 'back'],
   ['C5', 'C', 0.28, -2.04, 3.86, 1.5, 10, 'back'],
   ['C6', 'C', 8.9, -6.0, 5.0, 2.0, 11, 'back'],
-  ['C7', 'C', -4.8, 1.0, 6.7, 0.5, 12, 'core'],
-  ['C8', 'C', 4.8, 1.0, 6.7, 0.5, 11, 'core'],
+  ['C7', 'C', -5.2, 1.6, 6.2, 0.5, 12, 'core'],
+  ['C8', 'C', 5.2, 1.6, 6.2, 0.5, 11, 'core'],
 ];
 // low recessed trunks that fill the gaps between the groups (world coordinates)
 const GAP_ROWS = [
@@ -159,7 +159,7 @@ export function cellRadius(d, others, theta, key = 'r') {
     if (dist >= r + ro || dist < 1e-6) continue;
     const h = (dist * dist + r * r - ro * ro) / (2 * dist);
     const cos = (ex * dx + ez * dz) / dist;
-    if (cos > 1e-6) rho = Math.min(rho, Math.max(0.05, h) / cos);
+    if (cos > 1e-6) rho = Math.min(rho, Math.max(0.05, h) / cos + 0.03); // 3 cm overlap hides the seams between cells
   }
   return rho;
 }
@@ -425,7 +425,7 @@ function stageRoof(id, plan) {
   return {
     id, kind: 'service', roof: true, cluster: cl.id, trunk: members[0]?.id, trunks: members.map((t) => t.id), floor: plan.floor, cutFloor: plan.floor,
     y, rotationY: cl.yaw, origin: centre, focus: centre, bearing: bearingOf(cl.yaw), fitError: 0,
-    deck: { outline: local0.map((p) => [+(p[0] - lc[0]).toFixed(3), +(p[1] - lc[1]).toFixed(3)]), trunks: members.map((t) => t.id), y: +(y + LEVELS.deckDrop).toFixed(3), area: +area.toFixed(1), center: [+centre[0].toFixed(3), +centre[1].toFixed(3)], rotationY: cl.yaw },
+    deck: { outline: local0.map((p) => [+(p[0] - lc[0]).toFixed(3), +(p[1] - lc[1]).toFixed(3)]), trunks: members.map((t) => t.id), y: +y.toFixed(3), area: +area.toFixed(1), center: [+centre[0].toFixed(3), +centre[1].toFixed(3)], rotationY: cl.yaw },
   };
 }
 /** Roof decks are finished this much above the structural storey level (insulation + paving). */
