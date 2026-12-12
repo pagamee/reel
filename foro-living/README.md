@@ -51,6 +51,11 @@ npm run preview
 Su Vercel, Netlify, Cloudflare Pages e simili: cartella del progetto `foro-living`, comando di build
 `npm run build`, cartella di output `dist`. Non servono server, database né chiavi.
 
+Il concept è pubblicato su Vercel come progetto a sé, `foro-living-concept`, non collegato a questo
+repository: gli aggiornamenti si ripubblicano a mano (con la CLI, dalla cartella `foro-living`:
+`vercel link --project foro-living-concept`, poi `vercel deploy --prod`). `vercel.json` fissa build,
+cache delle risorse e intestazione `noindex`; `.vercelignore` lascia fuori ciò che la build non usa.
+
 ## Cosa si può fare
 
 - **Tour guidato** – dall'intro (o dal menu in basso a destra) il sito si racconta da solo in circa

@@ -1,0 +1,8 @@
+# only what the build needs goes to Vercel
+node_modules
+dist
+docs
+dev
+scripts
+*.log
+.DS_Store
