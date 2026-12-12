@@ -436,7 +436,8 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
     modTarget.sky = interior ? 0.88 : 1;
     modTarget.hemi = interior ? 1.25 : 1;
     modTarget.envI = interior ? 1.1 : 1;
-    modTarget.inside = interior ? 1 : 0;
+    // the cutaway model is lit like a maquette: mostly neutral fill, so finishes read true
+    modTarget.inside = interior ? 1 : mode === 'unit' ? 0.7 : 0;
     // intro: the mist layers close in around the building (it rises out of them); elsewhere they
     // stay away from the plaza
     modTarget.hole = mode === 'intro' ? 0.22 : 1;

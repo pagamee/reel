@@ -244,7 +244,11 @@ export function createWalk(ctx) {
     drag.moved = 0;
     drag.t = performance.now();
     drag.type = e.pointerType || 'mouse';
-    canvas.setPointerCapture?.(e.pointerId);
+    try {
+      canvas.setPointerCapture?.(e.pointerId);
+    } catch {
+      /* the pointer is already gone (synthetic or cancelled events) */
+    }
   }
   function onMove(e) {
     if (!active) return;

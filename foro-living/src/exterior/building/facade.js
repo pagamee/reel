@@ -223,7 +223,7 @@ const WINDOW_FRAG = /* glsl */ `
 {
   float mode = vWin.y;
   if (mode > 0.5 && mode < 1.5) {
-    diffuseColor.rgb = vec3(0.3, 0.27, 0.245);
+    diffuseColor.rgb = vec3(0.07, 0.066, 0.062); // section cut: dark, like a poché
     roughnessFactor = 0.95;
   } else if (mode > 1.5 && mode < 2.5) {
     diffuseColor.rgb = vec3(0.9, 0.86, 0.8);

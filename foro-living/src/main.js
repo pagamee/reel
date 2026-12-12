@@ -93,12 +93,33 @@ async function boot() {
     .registerShot('intro', namedShot('intro', { position: [-170, 24, 230], target: [0, 24, 0], fov: 30, fovPortrait: 46, duration: 0 }))
     .registerShot('exterior', namedShot('exterior', { position: [-105, 34, 150], target: [0, 21, 0], fov: 36, fovPortrait: 52, duration: 3.2 }))
     .registerShot('servizi', namedShot('servizi', { position: [70, 78, 150], target: [0, 26, 0], fov: 36, fovPortrait: 52, duration: 2.6 }))
-    .registerShot('arrivo', namedShot('arrivo', { position: [-34, 2.4, 98], target: [-2, 19, 0], fov: 48, fovPortrait: 64, duration: 3 }));
+    .registerShot('arrivo', namedShot('arrivo', { position: [-34, 2.4, 98], target: [-2, 19, 0], fov: 48, fovPortrait: 64, duration: 3 }))
+    .registerShot('contesto', namedShot('contesto', { position: [-150, 132, 236], target: [6, 6, -10], fov: 40, fovPortrait: 58, duration: 3.4 }));
   director.shot('intro', { instant: true });
   director.setMode('intro');
   director.setDrift({ amplitude: 2.2, speed: 0.03 });
 
+  // The HUD reports how much of the canvas a docked panel covers ('ui:inset'): the optical centre
+  // of the camera moves to the middle of the free area, so shots and orbits stay centred on it.
+  const inset = { x: 0, y: 0 };
+  const applyInset = () => {
+    const { width, height } = app.size;
+    if (Math.abs(inset.x) < 1 && Math.abs(inset.y) < 1) {
+      if (app.camera.view) app.camera.clearViewOffset();
+    } else app.camera.setViewOffset(width, height, -inset.x / 2, inset.y / 2, width, height);
+  };
+  on('ui:inset', ({ left = 0, bottom = 0 } = {}) => {
+    gsap.killTweensOf(inset);
+    if (app.reducedMotion || !getState().ready) {
+      inset.x = left;
+      inset.y = bottom;
+      applyInset();
+    } else gsap.to(inset, { x: left, y: bottom, duration: 1.1, ease: 'power2.inOut', onUpdate: applyInset });
+  });
+  app.onResize(applyInset);
+
   // ── navigation ─────────────────────────────────────────────────────────────
+  const DEG = Math.PI / 180;
   let returnMode = 'exterior';
   let cut = { t: 0, floor: null };
   let navToken = 0;
@@ -192,6 +213,10 @@ async function boot() {
       director.setDrift(mode === 'intro' ? { amplitude: 2.2, speed: 0.03 } : mode === 'arrivo' ? { amplitude: 0.25, speed: 0.04 } : null);
       if (TAB_MODES.includes(mode)) returnMode = mode;
       setState({ mode, unitId: null, roomId: null, floor: null, hoverUnit: null, hoverFloor: null });
+      if (mode === 'arrivo') {
+        // the street-level stop looks up at the towers, the "contesto" stop is a bird's-eye view
+        director.setOrbitLimits('arrivo', opts.shot === 'contesto' ? { minDistance: 140, maxDistance: 420, minPolar: 28 * DEG, maxPolar: 78 * DEG } : { minDistance: 20, maxDistance: 120, minPolar: 70 * DEG, maxPolar: 96 * DEG });
+      }
       director.setMode(mode);
       const shot = director.shot(opts.shot || mode, instant || fromRoom || (prev === mode && !opts.shot) ? { instant: true } : {});
       if (fromRoom && !instant) fade(false, 520);
@@ -320,10 +345,42 @@ async function boot() {
   setState({ ready: true });
   emit('loader:done');
 
-  // deep link for tests: ?go=unit&unit=C21  |  ?go=room&unit=C21&room=soggiorno  |  ?go=exterior
+  // ── deep links: #/residenze · #/servizi · #/arrivo · #/spazio/<id> · #/spazio/<id>/<stanza> ──
+  const TAB_SLUG = { exterior: 'residenze', servizi: 'servizi', arrivo: 'arrivo' };
+  const routeOf = (s) => (s.mode === 'unit' ? `#/spazio/${s.unitId}` : s.mode === 'room' ? `#/spazio/${s.unitId}/${s.roomId}` : TAB_SLUG[s.mode] ? `#/${TAB_SLUG[s.mode]}` : '');
+  const parseRoute = (hash) => {
+    const [a, b, c] = String(hash).replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+    if (a === 'spazio' && layouts.hasLayout(b)) return c ? { mode: 'room', unitId: b, roomId: c } : { mode: 'unit', unitId: b };
+    const tab = Object.keys(TAB_SLUG).find((k) => TAB_SLUG[k] === a);
+    return tab ? { mode: tab } : null;
+  };
+  let fromHistory = false;
+  on('change', ({ keys }) => {
+    if (!keys.some((k) => k === 'mode' || k === 'unitId' || k === 'roomId')) return;
+    const r = routeOf(getState());
+    if (!r || r === location.hash) return;
+    // rooms visited on foot replace the entry, a new space or section adds one (browser "back" works)
+    const push = !fromHistory && !!location.hash && (keys.includes('mode') || keys.includes('unitId'));
+    history[push ? 'pushState' : 'replaceState'](null, '', r);
+  });
+  window.addEventListener('popstate', async () => {
+    const r = parseRoute(location.hash);
+    if (!r) return;
+    fromHistory = true;
+    try {
+      await go(r.mode, r);
+    } finally {
+      fromHistory = false;
+    }
+  });
+
+  // tests: ?go=unit&unit=C21  |  ?go=room&unit=C21&room=soggiorno  |  ?go=exterior ; visitors: the hash route
   const p = new URLSearchParams(location.search);
+  const route = parseRoute(location.hash);
   if (p.get('go')) await go(p.get('go'), { unitId: p.get('unit'), roomId: p.get('room'), instant: true });
+  else if (route) await go(route.mode, { ...route, instant: true });
   if (p.get('mood')) setState({ mood: p.get('mood') });
+  if (p.get('time')) emit('time:request', { time: p.get('time') });
 }
 
 boot().catch((err) => {
