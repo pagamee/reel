@@ -10,7 +10,8 @@
 //   hoverUnit: string|null,  // unit row hovered in the listino (building highlights its loggia)
 //   panel: string|null,      // open overlay: 'progetto'|'booking'|null
 //   ready: boolean,          // loader finished
-//   quality: 'low'|'medium'|'high'
+//   quality: 'low'|'medium'|'high',
+//   time: 'giorno'|'tramonto'|'sera'   // time of day of the scene
 // }
 //
 // Bus events (convention shared by all modules):
@@ -26,6 +27,9 @@
 //   'booking:open'      ({ unitId? })   'booking:close' ()
 //   'progetto:open'     ({ section? })  'progetto:close' ()
 //   'quality'           ({ level, pixelRatio })
+//   'quality:request'   ({ level })                        UI → app: change the quality level
+//   'time:request'      ({ time })                         UI → environment: change the time of day
+//   'walk:room'         ({ roomId })                       the visitor walked into another room
 //   'context:lost' / 'context:restored'
 
 export const MODES = ['intro', 'exterior', 'servizi', 'arrivo', 'unit', 'room'];
@@ -42,6 +46,7 @@ const state = {
   panel: null,
   ready: false,
   quality: 'high',
+  time: 'tramonto',
 };
 
 const listeners = new Map(); // event -> Set<fn>

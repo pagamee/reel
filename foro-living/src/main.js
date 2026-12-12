@@ -103,6 +103,18 @@ async function boot() {
   let cut = { t: 0, floor: null };
   let navToken = 0;
 
+  // dark veil used for the cuts between the overview and the first-person view
+  const veil = document.createElement('div');
+  veil.className = 'foro-veil';
+  stage.appendChild(veil);
+  const fade = (on, ms = 340) =>
+    new Promise((resolve) => {
+      if (app.reducedMotion) ms = Math.min(ms, 120);
+      veil.style.transitionDuration = `${ms}ms`;
+      veil.classList.toggle('on', on);
+      setTimeout(resolve, ms + 40);
+    });
+
   function animateCutaway(floor, to, duration = 1.6) {
     if (floor != null) cut.floor = floor;
     gsap.killTweensOf(cut);
@@ -129,64 +141,133 @@ async function boot() {
     return fallback;
   }
 
+  // Inside a room the image-based light comes from a probe of the room itself (warm bounce, real
+  // reflections of the interior) instead of the open sky.
+  const useProbe = () => getState().quality !== 'low' && !new URLSearchParams(location.search).has('noprobe');
+  let probeTimer = null;
+  function applyProbe() {
+    probeTimer = null;
+    if (getState().mode !== 'room' || !walk.active || !useProbe()) return;
+    const tex = dollhouse.view?.group.getProbe?.(walk.roomId, { renderer: app.renderer, scene: app.scene });
+    if (tex) app.scene.environment = tex;
+  }
+  function scheduleProbe(delay = 60) {
+    clearTimeout(probeTimer);
+    probeTimer = setTimeout(applyProbe, delay);
+  }
+  function restoreEnvironment() {
+    clearTimeout(probeTimer);
+    probeTimer = null;
+    if (env.envMap && app.scene.environment !== env.envMap) app.scene.environment = env.envMap;
+  }
+
   /**
    * go(mode, opts) → Promise<void>
    *  go('intro' | 'exterior' | 'servizi' | 'arrivo')
    *  go('unit', { unitId })                 cutaway of a unit or shared space
    *  go('room', { unitId, roomId })         first person inside a room
-   *  opts.instant = true skips the camera flights (tests / deep links)
+   *  opts.instant = true skips the camera flights and fades (tests / deep links)
    */
   async function go(mode, opts = {}) {
     const token = ++navToken;
+    const stale = () => token !== navToken;
     const prev = getState().mode;
     const instant = !!opts.instant;
+    const fromRoom = prev === 'room';
     app.holdScaler(3000);
 
     if (mode === 'intro' || TAB_MODES.includes(mode)) {
+      if (fromRoom && !instant) {
+        await fade(true);
+        if (stale()) return;
+      }
       if (walk.active) walk.exit();
       dollhouse.hide();
       building.mountSpace?.(null);
-      animateCutaway(null, 0, instant ? 0 : 1.2);
-      env.setInterior(false);
+      restoreEnvironment();
+      animateCutaway(null, 0, instant || fromRoom ? 0 : 1.2);
+      env.setInterior(false, { instant: fromRoom });
       env.setMode(mode);
       director.setEnabled(true);
       director.setDrift(mode === 'intro' ? { amplitude: 2.2, speed: 0.03 } : mode === 'arrivo' ? { amplitude: 0.25, speed: 0.04 } : null);
       if (TAB_MODES.includes(mode)) returnMode = mode;
       setState({ mode, unitId: null, roomId: null, floor: null, hoverUnit: null, hoverFloor: null });
       director.setMode(mode);
-      await director.shot(mode, instant || prev === mode ? { instant: true } : {});
+      const shot = director.shot(opts.shot || mode, instant || fromRoom || (prev === mode && !opts.shot) ? { instant: true } : {});
+      if (fromRoom && !instant) fade(false, 520);
+      await shot;
       return;
     }
 
-    if (mode === 'unit' || mode === 'room') {
-      const spaceId = resolveSpaceId(opts.unitId || getState().unitId);
-      if (!spaceId) return;
-      const view = dollhouse.show(spaceId, { mood: getState().mood });
-      if (!view) return;
-      building.mountSpace?.(spaceId);
-      const floor = view.anchor.cutFloor ?? (view.anchor.roof ? 99 : view.anchor.floor);
-      animateCutaway(floor, 1, instant || cut.t === 1 ? 0 : 1.6);
-      env.setMode('unit');
+    if (mode !== 'unit' && mode !== 'room') return;
+    const spaceId = resolveSpaceId(opts.unitId || getState().unitId);
+    if (!spaceId) return;
+    const space = layouts.getSpace(spaceId);
 
-      if (mode === 'unit') {
-        if (walk.active) walk.exit();
-        env.setInterior(false);
-        director.setEnabled(true);
-        director.setDrift(null);
-        setState({ mode: 'unit', unitId: spaceId, roomId: null, floor: view.anchor.floor ?? null, hoverUnit: null });
-        director.setMode('unit');
-        director.setOrbitLimits('unit', { minDistance: view.radius * 1.2, maxDistance: view.radius * 5 });
-        await director.flyTo({ ...view.shot, duration: instant ? 0 : 2.6, arc: 6 });
+    if (mode === 'unit') {
+      if (fromRoom && !instant) {
+        await fade(true);
+        if (stale()) return;
+      }
+      if (walk.active) walk.exit();
+      restoreEnvironment();
+      const view = dollhouse.show(spaceId, { mood: getState().mood, full: false });
+      if (!view) {
+        fade(false);
         return;
       }
+      building.mountSpace?.(spaceId);
+      const floor = view.anchor.cutFloor ?? (view.anchor.roof ? 99 : view.anchor.floor);
+      const snap = instant || fromRoom || (cut.t === 1 && cut.floor === floor);
+      animateCutaway(floor, 1, snap ? 0 : 1.6);
+      env.setMode('unit');
+      env.setInterior(false, { instant: fromRoom });
+      director.setEnabled(true);
+      director.setDrift(null);
+      setState({ mode: 'unit', unitId: spaceId, roomId: null, floor: view.anchor.floor ?? null, hoverUnit: null });
+      director.setMode('unit');
+      director.setOrbitLimits('unit', { minDistance: view.radius * 1.2, maxDistance: view.radius * 5 });
+      const fly = director.flyTo({ ...view.shot, duration: instant || fromRoom ? 0 : 2.6, arc: 6 });
+      if (fromRoom && !instant) fade(false, 520);
+      await fly;
+      return;
+    }
 
-      const roomId = view.space.rooms.some((r) => r.id === opts.roomId) ? opts.roomId : view.space.rooms[0].id;
-      director.setEnabled(false);
-      env.setInterior(true);
-      setState({ mode: 'room', unitId: spaceId, roomId, floor: view.anchor.floor ?? null });
-      if (walk.active && walk.roomId) await walk.goTo(roomId);
-      else await walk.enter(view.group, roomId, { instant });
-      if (token !== navToken) return;
+    // ── room: first person ──
+    const roomId = space.rooms.some((r) => r.id === opts.roomId) ? opts.roomId : space.rooms[0].id;
+    if (fromRoom && walk.active && dollhouse.view?.spaceId === spaceId) {
+      // same space: walk there through the doors
+      setState({ roomId });
+      await walk.goTo(roomId);
+      if (!stale()) scheduleProbe();
+      return;
+    }
+    if (!instant) {
+      // dive towards the room while the view closes
+      const hs = prev === 'unit' && dollhouse.view?.spaceId === spaceId ? dollhouse.getHotspots().find((x) => x.id === roomId) : null;
+      if (hs) director.flyTo({ position: app.camera.position.clone().lerp(hs.world, 0.3), target: hs.world, duration: 0.7, ease: 'power2.in' });
+      await fade(true, 400);
+      if (stale()) return;
+      director.stop?.();
+    }
+    if (walk.active) walk.exit();
+    const view = dollhouse.show(spaceId, { mood: getState().mood, full: true });
+    if (!view) {
+      fade(false);
+      return;
+    }
+    building.mountSpace?.(spaceId);
+    animateCutaway(null, 0, 0); // the whole building stands again around the visitor
+    env.setMode('room');
+    env.setInterior(true, { instant: true });
+    director.setEnabled(false);
+    director.setDrift(null);
+    setState({ mode: 'room', unitId: spaceId, roomId, floor: view.anchor.floor ?? null, hoverUnit: null });
+    await walk.enter(view.group, roomId, { instant, pushIn: !instant });
+    if (instant) applyProbe();
+    else {
+      scheduleProbe(30);
+      setTimeout(() => !stale() && fade(false, 560), 90);
     }
   }
 
@@ -199,10 +280,27 @@ async function boot() {
 
   on('nav:go', (o = {}) => go(o.mode, o));
   on('nav:back', back);
-  on('hotspot:click', ({ id }) => go('room', { unitId: getState().unitId, roomId: id }));
-  on('change:mood', (mood) => dollhouse.setMood(mood));
+  on('hotspot:click', ({ id, kind }) => {
+    if (kind === 'view') walk.goToView(String(id).replace(/^view:/, ''));
+    else go('room', { unitId: getState().unitId, roomId: id });
+  });
+  on('walk:room', () => getState().mode === 'room' && scheduleProbe(700));
+  on('change:mood', (mood) => {
+    dollhouse.setMood(mood);
+    if (getState().mode === 'room') scheduleProbe(900);
+  });
   on('change:hoverUnit', (id) => building.highlightUnit(id));
   on('change:hoverFloor', (n) => building.highlightFloor(n));
+  on('quality:request', ({ level } = {}) => level && app.setQuality(level));
+  on('time:request', ({ time } = {}) => {
+    if (!time || time === env.time) return;
+    env.setTime(time);
+    setState({ time });
+    if (getState().mode === 'room') {
+      dollhouse.view?.group.clearProbes?.();
+      scheduleProbe(2800);
+    }
+  });
 
   app.onQuality((q) => {
     app.post.setQuality(q.level);

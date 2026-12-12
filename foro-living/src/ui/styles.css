@@ -32,6 +32,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .foro-root { position: fixed; inset: 0; }
 .foro-stage { position: absolute; inset: 0; }
 .foro-canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+.foro-veil { position: absolute; inset: 0; background: #0b0907; opacity: 0; pointer-events: none; transition: opacity 340ms ease; }
+.foro-veil.on { opacity: 1; }
 .foro-ui { position: absolute; inset: 0; pointer-events: none; }
 .foro-ui > * { pointer-events: auto; }
 .foro-ui [hidden] { display: none !important; }

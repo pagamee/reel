@@ -2576,7 +2576,7 @@ const LOBBY = (() => {
     id: 'lobby',
     service: 'lobby',
     name: 'Living room / Lobby',
-    ceiling: 4.4,
+    ceiling: 3.95, // under the soffit of the base storey modelled by the building (4.1 m; the space is staged 5 cm above the plaza)
     entrance: { room: 'lobby', at: door, width: 1.9, heading: round((360 - t) % 360), hinge: 'right', marker: [round(door[0] + out[0] * 1.0), round(door[1] + out[1] * 1.0)] },
     rooms: [
       {
@@ -2677,7 +2677,7 @@ const COWORKING = (() => {
     id: 'coworking',
     service: 'coworking',
     name: 'Coworking',
-    ceiling: 3.3,
+    ceiling: 3.0, // the upper base storey is 3.05 m clear in the building model
     entrance: { room: 'open-space', at: [8.3, 0], width: 1.2, heading: 180, hinge: 'right' },
     rooms: [
       {
@@ -2780,7 +2780,7 @@ const PALESTRA = (() => {
     id: 'palestra',
     service: 'palestra',
     name: 'Palestra',
-    ceiling: 3.3,
+    ceiling: 3.0,
     entrance: { room: 'sala-attrezzi', at: [10.6, 0], width: 1.1, heading: 180, hinge: 'left' },
     rooms: [
       {
@@ -2868,7 +2868,7 @@ const RELAX = (() => {
     id: 'relax',
     service: 'relax',
     name: 'Area relax',
-    ceiling: 3.2,
+    ceiling: 3.0,
     entrance: { room: 'lounge', at: [1.7, 0], width: 1.0, heading: 180, hinge: 'right' },
     rooms: [
       {

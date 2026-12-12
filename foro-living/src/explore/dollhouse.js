@@ -1,6 +1,6 @@
-// Cutaway "dollhouse" of a unit / shared space with numbered room hotspots.
-// FOUNDATION PLACEHOLDER with the final API: builds the space, stages it on the building at its
-// (indicative) anchor, hides ceilings and emits screen-space hotspots every frame.
+// Cutaway "dollhouse" of a unit / shared space with numbered room hotspots: builds the space (lazily,
+// a few are kept in memory), stages it on the building at its (indicative) anchor, switches between
+// the cut state (overview) and the full state (first person) and emits screen-space hotspots.
 import * as THREE from 'three';
 import { getSpace, spaceBounds } from '../data/layouts.js';
 import { buildUnit, buildShared } from '../interiors/builder.js';
@@ -9,7 +9,7 @@ import { emit, getState } from '../core/state.js';
 /**
  * createDollhouse(ctx) → dollhouse          ctx = { app, building, director?, env? }
  *  dollhouse.group                     Group in the scene holding the staged space
- *  dollhouse.show(spaceId, { mood? }) → view | null
+ *  dollhouse.show(spaceId, { mood?, full = false }) → view | null     full = first-person state (ceilings on)
  *        view = { spaceId, space, group (built space, see builder.js), center: Vector3 (world),
  *                 normal: Vector3 (world, outwards), radius: number, shot: { position, target, fov } }
  *  dollhouse.hide()
@@ -25,7 +25,8 @@ export function createDollhouse(ctx) {
   const group = new THREE.Group();
   group.name = 'dollhouse';
   app.scene.add(group);
-  const built = new Map(); // spaceId → built group
+  const built = new Map(); // spaceId → built group (insertion order = least recently used first)
+  const KEEP = 3;
   let view = null;
   const v = new THREE.Vector3();
 
@@ -70,7 +71,7 @@ export function createDollhouse(ctx) {
     get view() {
       return view;
     },
-    show(spaceId, { mood } = {}) {
+    show(spaceId, { mood, full = false } = {}) {
       const space = getSpace(spaceId);
       if (!space) {
         console.warn(`[dollhouse] layout non disponibile per "${spaceId}"`);
@@ -81,12 +82,21 @@ export function createDollhouse(ctx) {
       let g = built.get(spaceId);
       if (!g) {
         g = space.kind === 'shared' ? buildShared(space, m, { quality: app.quality }) : buildUnit(space, m, { quality: app.quality });
-        built.set(spaceId, g);
-      } else if (g.userData.mood !== m) g.setMood(m);
-      group.add(g);
-      g.setCeilings(false);
-      g.setActiveRoom(null);
-      view = { spaceId, space, group: g, ...stage(space, g) };
+      } else {
+        built.delete(spaceId);
+        if (g.userData.mood !== m) g.setMood(m);
+      }
+      built.set(spaceId, g); // most recently used last
+      for (const [id, old] of built) {
+        if (built.size <= KEEP) break;
+        if (id === spaceId) continue;
+        built.delete(id);
+        old.dispose();
+      }
+      if (g.parent !== group) group.add(g);
+      g.setCeilings(!!full);
+      if (!full) g.setActiveRoom(null);
+      view = view && view.spaceId === spaceId ? { ...view, group: g } : { spaceId, space, group: g, ...stage(space, g) };
       return view;
     },
     hide() {

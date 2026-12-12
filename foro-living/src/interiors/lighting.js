@@ -12,7 +12,7 @@ import { polygonCentroid, isOpenAir, doorGraph, polygonBounds, polygonArea, dist
 import { SUN } from '../exterior/environment.js';
 
 export const LIGHT_BUDGET = { rect: 2, spot: 4, point: 2 };
-const WARM = 0xffd2a0;
+const WARM = 0xffe2c0; // warm white as a camera balanced for the room would see it (not orange)
 const TUNE = { spot: 6.5, neighbour: 0.5, fill: 1.3, lamp: 2.6, rect: 1.6, cutSpot: 9, cutPoint: 4 };
 let rectInit = false;
 
@@ -298,7 +298,7 @@ export function buildSpaceLighting(spaceDef, opts = {}) {
   function level(on) {
     const art = Math.min(1, Math.max(0.12, on * 1.15));
     const sky = Math.max(0.08, 1.12 - on);
-    _c.setHex(SUN.skyHorizon ?? 0xffe0c0).lerp(_c2.setHex(SUN.skyMid ?? 0xd0d8ff), 0.45).lerp(_c2.setHex(SUN.color ?? 0xffffff), 0.25).lerp(_c2.setHex(0xfff6ec), 0.55);
+    _c.setHex(SUN.skyHorizon ?? 0xffe0c0).lerp(_c2.setHex(SUN.skyMid ?? 0xd0d8ff), 0.45).lerp(_c2.setHex(SUN.color ?? 0xffffff), 0.25).lerp(_c2.setHex(0xfff6ec), 0.68);
     for (const s of slots) {
       const d = s.desc;
       if (!d) {

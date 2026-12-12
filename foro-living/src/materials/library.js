@@ -598,7 +598,7 @@ const TEX = {
     res: 2,
   },
   marbleBookmatch: {
-    gen: () => genMarble({ base: hex(0xf4f1eb), cloudCol: hex(0xe0dbd1), veinCol: hex(0x9a6f35), vein2Col: hex(0x90887c), seed: 47, veinScale: 2, shear: 0.7, veinWidth: 2.2, cloud: 0.4, strength: 1.15 }),
+    gen: () => genMarble({ base: hex(0xf4f1eb), cloudCol: hex(0xe0dbd1), veinCol: hex(0x9a6f35), vein2Col: hex(0x90887c), seed: 47, veinScale: 1.2, shear: 0.7, veinWidth: 2.2, cloud: 0.4, strength: 1.15 }),
     normal: 0.25,
     res: 2,
     wrap: THREE.MirroredRepeatWrapping,

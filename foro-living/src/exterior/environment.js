@@ -51,6 +51,10 @@ const PRESETS = {
     lightsOn: 1,
   },
 };
+// neutral bounce light used inside rooms (normalised to luminance 1; see apply())
+const INSIDE_SKY = new THREE.Color(1.06, 0.99, 0.9);
+const INSIDE_GROUND = new THREE.Color(1.07, 0.99, 0.88);
+const _inside = new THREE.Color();
 const COLOR_KEYS = ['zenith', 'mid', 'horizon', 'ground', 'sunDisc', 'sunGlow', 'cloudLit', 'cloudShade', 'sunColor', 'hemiSky', 'hemiGround', 'fog', 'silhouette', 'silhouetteLight'];
 const NUM_KEYS = ['elevation', 'lightElevation', 'cover', 'stars', 'sunIntensity', 'hemiIntensity', 'envIntensity', 'skyBrightness', 'haze', 'mist', 'mistLayers', 'lightsOn'];
 
@@ -102,11 +106,13 @@ const MODE_LOOK = {
  *  env.focusShadows(center: Vector3, radius)    fit the sun shadow frustum around a region (texel-snapped)
  *  env.setMode(mode)         atmosphere per app mode: 'intro' thickest low mist (hero), 'exterior' /
  *                            'servizi' medium, 'arrivo' clear plaza, 'unit' / 'room' light haze. Smooth.
- *  env.setInterior(on)       true while the camera is inside an apartment looking out: thinner haze
+ *  env.setInterior(on, { instant = false }?)   true while the camera is inside an apartment looking out: thinner haze
  *                            and mist so the city stays readable through the glazing, the sky dome is
  *                            dimmed by 12 % (no blown-out windows next to the darker room), the sky fill
  *                            (hemisphere) is raised by 25 % and the environment light by 10 % so the
- *                            interior is never black. Sun, shadows and time preset are untouched. Smooth.
+ *                            interior is never black; the fill turns near-neutral (bounce light of pale
+ *                            rooms instead of sky / ground colours). Sun, shadows and time preset are
+ *                            untouched. Smooth, or immediate with instant.
  *  env.populate(vegetation, { building, footprint }?)   site plants: the ones on / around the site block are
  *                            added to the given kit (NOT built here: the caller calls build()), the far woods
  *                            and street trees go to env.farVegetation (own lighter kit, built here). Deterministic;
@@ -136,8 +142,8 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
   let blend = null; // { t, duration, envAt }
 
   // mode / interior multipliers (smoothed)
-  const mod = { haze: 1, mist: 1, layers: 1, sky: 1, hemi: 1, envI: 1, hole: 1 };
-  const modTarget = { haze: 1, mist: 1, layers: 1, sky: 1, hemi: 1, envI: 1, hole: 1 };
+  const mod = { haze: 1, mist: 1, layers: 1, sky: 1, hemi: 1, envI: 1, hole: 1, inside: 0 };
+  const modTarget = { haze: 1, mist: 1, layers: 1, sky: 1, hemi: 1, envI: 1, hole: 1, inside: 0 };
   let mode = 'exterior';
   let interior = false;
 
@@ -248,6 +254,14 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
     sun.intensity = cur.sunIntensity;
     hemi.color.copy(cur.hemiSky);
     hemi.groundColor.copy(cur.hemiGround);
+    if (mod.inside > 0.001) {
+      // Inside a room the fill light stands for what pale walls, ceilings and floors bounce around:
+      // near-neutral and slightly warm instead of the colour of the open sky / ground (no pink or
+      // brown cast on plaster), with the same luminance as the sky fill of the current time.
+      const l = 0.2126 * cur.hemiSky.r + 0.7152 * cur.hemiSky.g + 0.0722 * cur.hemiSky.b;
+      hemi.color.lerp(_inside.copy(INSIDE_SKY).multiplyScalar(l * 1.08), 0.85 * mod.inside);
+      hemi.groundColor.lerp(_inside.copy(INSIDE_GROUND).multiplyScalar(l * 0.92), 0.85 * mod.inside);
+    }
     hemi.intensity = cur.hemiIntensity * mod.hemi;
     scene.environmentIntensity = cur.envIntensity * mod.envI;
     if (atmosFog) {
@@ -339,9 +353,14 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
       refreshModTargets();
       return env;
     },
-    setInterior(on) {
+    setInterior(on, { instant = false } = {}) {
       interior = !!on;
       refreshModTargets();
+      if (instant) {
+        // cuts behind the veil: no visible blend, and room probes captured right away are correct
+        Object.assign(mod, modTarget);
+        apply();
+      }
       return env;
     },
     populate(vegetation, { building, footprint } = {}) {
@@ -417,6 +436,7 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
     modTarget.sky = interior ? 0.88 : 1;
     modTarget.hemi = interior ? 1.25 : 1;
     modTarget.envI = interior ? 1.1 : 1;
+    modTarget.inside = interior ? 1 : 0;
     // intro: the mist layers close in around the building (it rises out of them); elsewhere they
     // stay away from the plaza
     modTarget.hole = mode === 'intro' ? 0.22 : 1;
