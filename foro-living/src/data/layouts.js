@@ -1910,7 +1910,7 @@ const C26 = (() => {
           t.put('mirror', [710.5, 565], 270, 0.5, 0.03, { extra: true, variant: 'round' }),
         ],
         hotspot: [664, 552],
-        stand: { at: [658, 542.5], heading: 84, fixed: true, pitch: -0.3 }, // the niche from the door, its open leaf out of frame
+        stand: { at: [658, 542.5], heading: 92, fixed: true, pitch: -0.3 }, // the niche from the door, its open leaf out of frame
       }),
       t.room({
         id: 'disimpegno',
@@ -2137,7 +2137,7 @@ const B30 = (() => {
           t.put('mirror', [532.5, 385.5], 180, 0.5, 0.03, { extra: true, variant: 'round' }),
         ],
         hotspot: [514, 440],
-        stand: { at: [508.5, 450], heading: 2, fixed: true, pitch: -0.3 }, // the niche from the door, its open leaf out of frame
+        stand: { at: [508.5, 450], heading: 6, fixed: true, pitch: -0.3 }, // the niche from the door, its open leaf out of frame
       }),
       t.room({
         id: 'disimpegno',
