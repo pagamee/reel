@@ -120,28 +120,29 @@ const TILE_PAINTERS = {
     }
   },
   [TILE.pine]: (g, x, y, s, r) => {
-    // dense tufts of long needles
+    // dense tufts of fine needles filling a rounded mass
     g.lineCap = 'round';
     for (let pass = 0; pass < 3; pass++) {
-      const nodes = 16;
+      const nodes = 30;
       for (let i = 0; i < nodes; i++) {
         const a = r() * 6.28;
-        const rad = Math.sqrt(r()) * s * 0.3;
+        const rad = Math.sqrt(r()) * s * 0.34;
         const cx = x + s * 0.5 + Math.cos(a) * rad;
-        const cy = y + s * 0.5 + Math.sin(a) * rad * 0.9;
-        const dir = Math.atan2(cy - (y + s * 0.62), cx - (x + s * 0.5)) + (r() - 0.5) * 1.2;
-        for (let k = 0; k < 46; k++) {
-          const an = dir + (r() - 0.5) * 2.6;
-          const len = s * (0.09 + r() * 0.075);
-          g.strokeStyle = `hsla(${92 + r() * 26},${30 + r() * 18}%,${15 + pass * 6 + r() * 12}%,0.95)`;
-          g.lineWidth = Math.max(0.8, s * 0.0065);
+        const cy = y + s * 0.5 + Math.sin(a) * rad * 0.92;
+        const dir = Math.atan2(cy - (y + s * 0.6), cx - (x + s * 0.5)) + (r() - 0.5) * 1.4;
+        const hue = 92 + r() * 24;
+        for (let k = 0; k < 44; k++) {
+          const an = dir + (r() - 0.5) * 3.0;
+          const len = s * (0.05 + r() * 0.06);
+          g.strokeStyle = `hsla(${hue + r() * 8},${26 + r() * 16}%,${11 + pass * 6 + r() * 10}%,0.96)`;
+          g.lineWidth = Math.max(0.7, s * 0.0048);
           g.beginPath();
           g.moveTo(cx, cy);
           g.lineTo(cx + Math.cos(an) * len, cy + Math.sin(an) * len);
           g.stroke();
         }
       }
-      if (pass < 2) shade(g, x, y, s, 0.22);
+      if (pass < 2) shade(g, x, y, s, 0.2);
     }
   },
   [TILE.lavender]: (g, x, y, s, r) => {
@@ -200,11 +201,11 @@ const TILE_PAINTERS = {
     // vines hanging from the TOP edge, leafy all the way down
     g.lineCap = 'round';
     for (let pass = 0; pass < 2; pass++) {
-      const vines = 9;
+      const vines = 7;
       for (let i = 0; i < vines; i++) {
         let px = x + s * (0.1 + (i + r() * 0.8) * (0.8 / vines));
         let py = y + s * 0.02;
-        const len = s * (0.55 + r() * 0.42);
+        const len = s * (0.3 + r() * 0.66);
         const steps = 22;
         const sway = (r() - 0.5) * 0.5;
         const hue = 96 + r() * 24;
@@ -218,9 +219,9 @@ const TILE_PAINTERS = {
           g.moveTo(px, py);
           g.lineTo(nx, ny);
           g.stroke();
-          const ll = s * (0.075 - f * 0.03) * (0.8 + r() * 0.5);
+          const ll = s * (0.095 - f * 0.035) * (0.8 + r() * 0.5);
           for (const side of [-1, 1]) {
-            if (r() < 0.86) drawLeaf(g, nx, ny, Math.PI + side * (0.75 + r() * 0.7), ll, ll * 0.36, hue + (r() - 0.5) * 16, 36 + r() * 14, 23 + pass * 9 + r() * 10 - f * 4);
+            if (r() < 0.86) drawLeaf(g, nx, ny, Math.PI + side * (0.75 + r() * 0.7), ll, ll * 0.4, hue + (r() - 0.5) * 18, 30 + r() * 14, 19 + pass * 8 + r() * 10 - f * 4);
           }
           px = nx;
           py = ny;
@@ -248,7 +249,7 @@ const TILE_PAINTERS = {
       }
     }
   },
-  [TILE.bark]: (g, x, y, s, r) => barkTile(g, x, y, s, r, 18, 34, 24),
+  [TILE.bark]: (g, x, y, s, r) => barkTile(g, x, y, s, r, 20, 22, 20),
   [TILE.barkGrey]: (g, x, y, s, r) => barkTile(g, x, y, s, r, 30, 14, 30),
 };
 
@@ -627,30 +628,30 @@ const RECIPES = {
     const r = mulberry(53);
     const G = newGeo();
     // mound on the soil, just behind the rim
-    puff(G, r, [0, 0.1, -0.16], [0.5, 0.2, 0.22], N(14, d), SZ(0.36, d), TILE.shrubA, { flat: -0.2, sway: 0.015, altTile: TILE.leafB, altShare: 0.4 });
-    // strands over the rim and down the outer face (local +Z = outwards)
-    const strands = N(11, d);
+    puff(G, r, [0, 0.12, -0.16], [0.5, 0.2, 0.22], N(12, d), SZ(0.36, d), TILE.shrubA, { flat: -0.2, sway: 0.015, altTile: TILE.leafB, altShare: 0.4 });
+    // foliage spilling over the rim (local +Z = outwards): irregular lumps hugging the outer face
+    for (let i = 0; i < 4; i++) {
+      const cx = (i / 3 - 0.5) * 0.8 + (r() - 0.5) * 0.12;
+      const drop = 0.1 + r() * 0.3;
+      puff(G, r, [cx, -drop, 0.12], [0.22, 0.16 + drop * 0.6, 0.11], N(7, d), SZ(0.34, d), TILE.shrubA, { flat: -1, sway: 0.03, altTile: TILE.leafB, altShare: 0.5, aoMin: 0.5, upBias: 0.2 });
+    }
+    // trailing strands of very different lengths
+    const strands = N(8, d);
     for (let i = 0; i < strands; i++) {
-      const x = ((i + r() * 0.7) / strands - 0.5) * 1.05;
-      const w = SZ(0.34, d) * (0.85 + r() * 0.4);
-      const len = 0.62 + r() * 0.42;
-      const zOut = 0.07 + r() * 0.1;
-      const yaw = (r() - 0.5) * 0.7;
+      const x = ((i + r() * 0.8) / strands - 0.5) * 1.0;
+      const w = SZ(0.4, d) * (0.8 + r() * 0.45);
+      const len = 0.45 + r() * 0.6;
+      const zOut = 0.07 + r() * 0.12;
+      const yaw = (r() - 0.5) * 0.9;
       const right = [Math.cos(yaw), 0, Math.sin(yaw)];
       const n = norm3([Math.sin(yaw) * -0.4, 0.45, 1]);
       const ph = r();
       const flip = r() < 0.5;
-      // over the rim: from the soil (z < 0) to the edge
-      const top = [x, 0.16 + r() * 0.06, -0.14];
-      const edge = [x + (r() - 0.5) * 0.05, 0.06, zOut];
-      const d1 = [edge[0] - top[0], edge[1] - top[1], edge[2] - top[2]];
-      const l1 = Math.hypot(d1[0], d1[1], d1[2]);
-      card(G, edge, right, [-d1[0] / l1, -d1[1] / l1, -d1[2] / l1], w, l1, TILE.cascade, n, 0.9, 0.004, 0, ph, flip, 0, 0.2, 1);
-      // hanging part, slightly bulging outwards
-      const end = [edge[0] + (r() - 0.5) * 0.12, -len, zOut + 0.05 + r() * 0.1];
+      const edge = [x, 0.05, zOut];
+      const end = [x + (r() - 0.5) * 0.16, -len, zOut + 0.04 + r() * 0.1];
       const d2 = [edge[0] - end[0], edge[1] - end[1], edge[2] - end[2]];
       const l2 = Math.hypot(d2[0], d2[1], d2[2]);
-      card(G, end, right, [d2[0] / l2, d2[1] / l2, d2[2] / l2], w, l2, TILE.cascade, n, 0.62, 0.075, 0.004, ph, flip, 0.2, 0.2 + 0.8 * Math.min(1, len / 1.04), 0.9);
+      card(G, end, right, [d2[0] / l2, d2[1] / l2, d2[2] / l2], w, l2, TILE.cascade, n, 0.6, 0.07, 0.004, ph, flip, 0, 1, 0.9);
     }
     return finish(G);
   },
@@ -704,12 +705,12 @@ const RECIPES = {
     tube(G, path, 7, TILE.bark, 0.9);
     const fork = [path[6][0], top, path[6][2]];
     const crownY = 14.4 + v * 0.3;
-    const lobes = 7 + v;
-    const centres = [[fork[0], crownY + 0.35, fork[2], 3.3]];
+    const lobes = 8 + v;
+    const centres = [[fork[0], crownY + 0.3, fork[2], 3.4]];
     for (let i = 0; i < lobes; i++) {
       const a = (i / lobes) * 6.28 + r() * 0.5;
-      const rad = 3.0 + r() * 1.3;
-      centres.push([fork[0] + Math.cos(a) * rad, crownY - 0.1 + r() * 0.5, fork[2] + Math.sin(a) * rad, 2.3 + r() * 0.7]);
+      const rad = 3.2 + r() * 1.5;
+      centres.push([fork[0] + Math.cos(a) * rad, crownY - 0.25 + r() * 0.45, fork[2] + Math.sin(a) * rad, 2.2 + r() * 0.7]);
     }
     for (let i = 0; i < centres.length; i++) {
       const c = centres[i];
@@ -717,7 +718,7 @@ const RECIPES = {
         const mid = [(fork[0] + c[0]) / 2, fork[1] + (c[1] - fork[1]) * 0.72, (fork[2] + c[2]) / 2];
         tube(G, [[fork[0], fork[1] - 0.3, fork[2], 0.15, 0.06], [mid[0], mid[1], mid[2], 0.1, 0.09], [c[0], c[1] - 0.2, c[2], 0.04, 0.12]], 5, TILE.bark, 0.6);
       }
-      puff(G, r, [c[0], c[1], c[2]], [c[3], c[3] * 0.42, c[3]], N(i === 0 ? 34 : 24, d), SZ(2.5, d), TILE.pine, { flat: -0.28, sway: 0.13, upBias: 0.9, aoMin: 0.34, jitter: 0.5 });
+      puff(G, r, [c[0], c[1], c[2]], [c[3], c[3] * 0.36, c[3]], N(i === 0 ? 40 : 27, d), SZ(2.0, d), TILE.pine, { flat: -0.22, sway: 0.13, upBias: 0.9, aoMin: 0.3, jitter: 0.5 });
     }
     return finish(G);
   },
@@ -736,13 +737,14 @@ const RECIPES = {
   fern(d) {
     const r = mulberry(173);
     const G = newGeo();
-    const n = N(12, d);
+    const n = N(17, d);
     for (let i = 0; i < n; i++) {
-      const a = (i / n) * 6.28 + r() * 0.4;
+      const inner = i % 3 === 0;
+      const a = (i / n) * 6.28 * 2.0 + r() * 0.4;
       const out = [Math.cos(a), 0, Math.sin(a)];
       const right = [-Math.sin(a), 0, Math.cos(a)];
       const w = SZ(0.3, d);
-      const rise = 0.9 + r() * 0.35;
+      const rise = (inner ? 1.2 : 0.8) + r() * 0.3;
       const up1 = norm3([out[0] * Math.cos(rise), Math.sin(rise), out[2] * Math.cos(rise)]);
       const l1 = 0.36 + r() * 0.1;
       const mid = [up1[0] * l1, up1[1] * l1, up1[2] * l1];

@@ -27,7 +27,7 @@ export const ATMOS_GLSL = /* glsl */ `
     float s = dot( h / max( length( h ), 1e-4 ), vec2( ${SUN_AZIMUTH.x.toFixed(5)}, ${SUN_AZIMUTH.y.toFixed(5)} ) );
     float w = smoothstep( -0.35, 1.0, s );
     w *= w;
-    return mix( base * vec3( 0.78, 0.89, 1.12 ), base * vec3( 1.24, 0.98, 0.74 ), w );
+    return mix( base * vec3( 0.74, 0.90, 1.16 ), base * vec3( 1.24, 0.97, 0.72 ), w );
   }
 `;
 

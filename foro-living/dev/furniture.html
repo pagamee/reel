@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fo.Ro Living – arredi (dev)</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0e1210; overflow: hidden; }
+      #stage { position: fixed; inset: 0; }
+      canvas { display: block; width: 100%; height: 100%; }
+      #info { position: fixed; left: 12px; top: 10px; font: 12px/1.5 system-ui, sans-serif; color: #1d1b19; background: rgba(255,255,255,0.72); padding: 4px 9px; border-radius: 6px; max-width: 92vw; white-space: pre-wrap; }
+      .tag { position: fixed; transform: translate(-50%, 0); font: 600 11px/1.25 system-ui, sans-serif; color: #1d1b19; background: rgba(255,255,255,0.78); padding: 2px 7px; border-radius: 5px; white-space: nowrap; text-align: center; pointer-events: none; }
+      .tag small { font-weight: 400; opacity: 0.75; }
+      .tag.generic { background: rgba(255,214,170,0.85); }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="info"></div>
+    <script type="module" src="./furniture.js"></script>
+  </body>
+</html>

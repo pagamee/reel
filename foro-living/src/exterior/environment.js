@@ -1,187 +1,421 @@
-// Sky, sun, fog/mist, ground and the reflection environment map.
-// FOUNDATION PLACEHOLDER: a working dusk sky + sun + PMREM env map + plain ground so the app and the
-// materials page are lit correctly. The exterior engineer replaces/extends the scenery (plaza,
-// pines, skyline, mist) keeping this exported API.
+// Sky, sun, atmosphere, reflection environment map and the whole site around the building.
+//
+//   sky dome        src/exterior/env/sky.js         procedural golden hour → dusk → blue hour
+//   atmosphere      src/exterior/env/atmosphere.js  distance haze + low mist for EVERY material (fog chunks)
+//   site            src/exterior/env/site.js        plaza, neighbours, streets, city, skyline, lamps, mist layers
+//
+// Time presets (blended smoothly): 'giorno' late-afternoon golden light · 'tramonto' (default) golden
+// hour turning to dusk, the hero look · 'sera' blue hour, artificial lights dominant.
 import * as THREE from 'three';
+import { installAtmosphere, AtmosphereFog, SUN_AZIMUTH } from './env/atmosphere.js';
+import { createSkyUniforms, createSkyDome } from './env/sky.js';
+import { buildSite, populateSite, LAYOUT } from './env/site.js';
 
-/** Dusk light rig shared by every scene (direction = FROM the scene TOWARDS the sun). */
-export const SUN = {
-  direction: new THREE.Vector3(-0.72, 0.26, 0.64).normalize(),
-  color: 0xffcfa6,
-  intensity: 3.2,
-  skyTop: 0x2b3f6b,
-  skyMid: 0xd9a08e,
-  skyHorizon: 0xf6c9a0,
-  ground: 0x4a4038,
-  fog: 0xc9a79a,
+installAtmosphere();
+
+export const TIMES = ['giorno', 'tramonto', 'sera'];
+export { LAYOUT as SITE_LAYOUT };
+
+const C = (hex, k = 1) => new THREE.Color(hex).multiplyScalar(k);
+// Every colour is scene-linear radiance (it goes through ACES like the lit scene).
+const PRESETS = {
+  giorno: {
+    elevation: 31, lightElevation: 31,
+    zenith: C(0x2f66b8, 1.05), mid: C(0x9fc3ea, 1.1), horizon: C(0xf3e2cb, 1.25), ground: C(0x6f675c, 0.8),
+    sunDisc: C(0xfff0d0, 22), sunGlow: C(0xffe2b0, 0.9), cloudLit: C(0xfff4e4, 1.7), cloudShade: C(0x8f9bb4, 0.95), cover: 0.42, stars: 0,
+    sunColor: C(0xffe3bf), sunIntensity: 4.4,
+    hemiSky: C(0xbfd6f7), hemiGround: C(0x94806a), hemiIntensity: 0.95, envIntensity: 0.95, skyBrightness: 1,
+    fog: C(0xdfe2e4, 1.0), haze: 0.00075, mist: 0.0028, mistLayers: 0.5,
+    silhouette: C(0x4f6276, 0.9), silhouetteLight: C(0xc9c2b4, 1.0),
+    lightsOn: 0.25,
+  },
+  tramonto: {
+    elevation: 7.5, lightElevation: 12,
+    zenith: C(0x2a4884, 0.95), mid: C(0xcfa59c, 0.95), horizon: C(0xf0b48c, 1.2), ground: C(0x5a4c48, 0.7),
+    sunDisc: C(0xffb060, 14), sunGlow: C(0xff9a50, 1.1), cloudLit: C(0xffab7e, 1.55), cloudShade: C(0x6a6088, 0.8), cover: 0.56, stars: 0,
+    sunColor: C(0xffbd88), sunIntensity: 3.5,
+    hemiSky: C(0xa7b3e0), hemiGround: C(0x86624e), hemiIntensity: 0.72, envIntensity: 0.9, skyBrightness: 1,
+    fog: C(0xd8ab98, 0.92), haze: 0.00105, mist: 0.0115, mistLayers: 1,
+    silhouette: C(0x3c3a52, 0.75), silhouetteLight: C(0xb08a7c, 0.9),
+    lightsOn: 0.8,
+  },
+  sera: {
+    elevation: -5.5, lightElevation: 17,
+    zenith: C(0x101b44, 0.8), mid: C(0x33427e, 0.8), horizon: C(0x8f6f86, 0.72), ground: C(0x23222e, 0.7),
+    sunDisc: C(0xff8050, 0), sunGlow: C(0xff7a48, 0.75), cloudLit: C(0xc77a78, 0.62), cloudShade: C(0x232848, 0.7), cover: 0.5, stars: 1,
+    sunColor: C(0x9aa4dc), sunIntensity: 0.85,
+    hemiSky: C(0x6a80c6), hemiGround: C(0x3a3448), hemiIntensity: 0.62, envIntensity: 0.75, skyBrightness: 1,
+    fog: C(0x5a5878, 0.62), haze: 0.00115, mist: 0.0095, mistLayers: 0.9,
+    silhouette: C(0x16182c, 0.8), silhouetteLight: C(0x4a4660, 0.8),
+    lightsOn: 1,
+  },
 };
+const COLOR_KEYS = ['zenith', 'mid', 'horizon', 'ground', 'sunDisc', 'sunGlow', 'cloudLit', 'cloudShade', 'sunColor', 'hemiSky', 'hemiGround', 'fog', 'silhouette', 'silhouetteLight'];
+const NUM_KEYS = ['elevation', 'lightElevation', 'cover', 'stars', 'sunIntensity', 'hemiIntensity', 'envIntensity', 'skyBrightness', 'haze', 'mist', 'mistLayers', 'lightsOn'];
 
-const skyVert = /* glsl */ `
-  varying vec3 vDir;
-  void main() {
-    vDir = normalize((modelMatrix * vec4(position, 0.0)).xyz);
-    vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-    gl_Position = p.xyww;
-  }
-`;
-const skyFrag = /* glsl */ `
-  uniform vec3 uTop; uniform vec3 uMid; uniform vec3 uHorizon; uniform vec3 uGround;
-  uniform vec3 uSunDir; uniform vec3 uSunColor; uniform float uIntensity;
-  varying vec3 vDir;
-  void main() {
-    vec3 d = normalize(vDir);
-    float h = d.y;
-    vec3 col = mix(uHorizon, uMid, smoothstep(0.0, 0.12, h));
-    col = mix(col, uTop, smoothstep(0.06, 0.5, h));
-    // warm side of the sky towards the sun
-    float s = max(dot(normalize(vec3(d.x, 0.0, d.z)), normalize(vec3(uSunDir.x, 0.0, uSunDir.z))), 0.0);
-    col += uSunColor * pow(s, 3.0) * 0.28 * (1.0 - smoothstep(0.0, 0.55, h));
-    float sd = max(dot(d, uSunDir), 0.0);
-    col += uSunColor * (pow(sd, 900.0) * 14.0 + pow(sd, 60.0) * 0.9 + pow(sd, 8.0) * 0.22);
-    col = mix(col, uGround, smoothstep(0.0, -0.08, h));
-    gl_FragColor = vec4(col * uIntensity, 1.0);
-    #include <tonemapping_fragment>
-    #include <colorspace_fragment>
-  }
-`;
-
-function makeSky() {
-  const mat = new THREE.ShaderMaterial({
-    vertexShader: skyVert,
-    fragmentShader: skyFrag,
-    side: THREE.BackSide,
-    depthWrite: false,
-    depthTest: true,
-    fog: false,
-    toneMapped: true,
-    uniforms: {
-      uTop: { value: new THREE.Color(SUN.skyTop) },
-      uMid: { value: new THREE.Color(SUN.skyMid) },
-      uHorizon: { value: new THREE.Color(SUN.skyHorizon) },
-      uGround: { value: new THREE.Color(SUN.ground) },
-      uSunDir: { value: SUN.direction.clone() },
-      uSunColor: { value: new THREE.Color(SUN.color) },
-      uIntensity: { value: 1 },
-    },
-  });
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), mat);
-  sky.scale.setScalar(4000);
-  sky.frustumCulled = false;
-  sky.renderOrder = -1000;
-  sky.name = 'sky';
-  return sky;
+function sunVector(elevationDeg, out) {
+  const e = (elevationDeg * Math.PI) / 180;
+  return out.set(SUN_AZIMUTH.x * Math.cos(e), Math.sin(e), SUN_AZIMUTH.y * Math.cos(e));
 }
 
 /**
- * createEnvironment(app, { ground = true, fog = true } = {}) → env
- *  env.group                THREE.Group already added to app.scene (sky, lights, ground…)
- *  env.sun                  THREE.DirectionalLight (casts shadows; frame it with env.focusShadows)
- *  env.hemi                 THREE.HemisphereLight
- *  env.sky                  sky dome mesh
- *  env.envMap               PMREM texture (also set as scene.environment)
- *  env.sunDirection         Vector3 (scene → sun)
- *  env.focusShadows(center: Vector3, radius: number)   fit the sun shadow frustum around a region
- *  env.setMode(mode)        per-mode tuning hook (fog density, exposure…)
- *  env.setInterior(on)      true while inside a room: fog off, softer fill
- *  env.update(dt, time)     per-frame animation (mist, wind…)
+ * Light rig shared by every scene, kept in sync with the current time preset
+ * (direction = FROM the scene TOWARDS the light; colours as hex numbers).
+ */
+export const SUN = {
+  direction: sunVector(PRESETS.tramonto.lightElevation, new THREE.Vector3()),
+  color: PRESETS.tramonto.sunColor.getHex(),
+  intensity: PRESETS.tramonto.sunIntensity,
+  skyTop: PRESETS.tramonto.zenith.getHex(),
+  skyMid: PRESETS.tramonto.mid.getHex(),
+  skyHorizon: PRESETS.tramonto.horizon.getHex(),
+  ground: PRESETS.tramonto.ground.getHex(),
+  fog: PRESETS.tramonto.fog.getHex(),
+  time: 'tramonto',
+  lightsOn: PRESETS.tramonto.lightsOn,
+};
+
+// per-mode atmosphere: [haze ×, low mist ×, drifting mist layers ×]
+const MODE_LOOK = {
+  intro: [1.0, 1.15, 1.0],
+  exterior: [0.95, 0.85, 0.8],
+  servizi: [0.95, 0.8, 0.8],
+  arrivo: [0.85, 0.45, 0.6],
+  unit: [0.8, 0.55, 0.6],
+  room: [0.8, 0.6, 0.6],
+};
+
+/**
+ * createEnvironment(app, { ground = true, fog = true, site = ground, time = 'tramonto' } = {}) → env
+ *  env.group                 THREE.Group already added to app.scene (sky, lights, site…)
+ *  env.sun                   THREE.DirectionalLight (casts shadows; frame it with env.focusShadows)
+ *  env.hemi                  THREE.HemisphereLight (sky / ground fill)
+ *  env.sky                   sky dome mesh
+ *  env.envMap                current PMREM texture (= scene.environment; a NEW texture after every
+ *                            time change: read it from here or from scene.environment, do not cache it)
+ *  env.sunDirection          Vector3 (scene → light), live
+ *  env.time                  current preset name ('giorno' | 'tramonto' | 'sera')
+ *  env.lightsOn              0…1, how much artificial light should be on (≈ 0.25 by day, 0.8 at
+ *                            tramonto, 1 at sera; blended): read it every frame for window glow, lamps, LED
+ *  env.setTime(name, { duration = 2.5 } = {})   blend to a preset (duration 0 = instant) → env
+ *  env.focusShadows(center: Vector3, radius)    fit the sun shadow frustum around a region (texel-snapped)
+ *  env.setMode(mode)         atmosphere per app mode: 'intro' thickest low mist (hero), 'exterior' /
+ *                            'servizi' medium, 'arrivo' clear plaza, 'unit' / 'room' light haze. Smooth.
+ *  env.setInterior(on)       true while the camera is inside an apartment looking out: thinner haze
+ *                            and mist so the city stays readable through the glazing, the sky dome is
+ *                            dimmed by 12 % (no blown-out windows next to the darker room), the sky fill
+ *                            (hemisphere) is raised by 25 % and the environment light by 10 % so the
+ *                            interior is never black. Sun, shadows and time preset are untouched. Smooth.
+ *  env.populate(vegetation, { building }?)       adds the site plants to a kit (no build() inside)
+ *  env.site                  { group, layout } or null;  env.layout = SITE_LAYOUT (what stands where)
+ *  env.fog                   the AtmosphereFog set as scene.fog (haze, mist densities) or null
+ *  env.update(dt, time)      per-frame animation (blends, clouds, mist drift)
  *  env.dispose()
  */
-export function createEnvironment(app, { ground = true, fog = true } = {}) {
+export function createEnvironment(app, { ground = true, fog = true, site = ground, time = 'tramonto' } = {}) {
   const { scene, renderer } = app;
   const group = new THREE.Group();
   group.name = 'environment';
   scene.add(group);
+  const quality = app.quality?.level || 'medium';
 
-  const sky = makeSky();
+  // current look (blended), starts on the requested preset
+  const cur = {};
+  const from = {};
+  let target = PRESETS[time] ? time : 'tramonto';
+  for (const k of COLOR_KEYS) {
+    cur[k] = PRESETS[target][k].clone();
+    from[k] = new THREE.Color();
+  }
+  for (const k of NUM_KEYS) cur[k] = PRESETS[target][k];
+  let blend = null; // { t, duration, envAt }
+
+  // mode / interior multipliers (smoothed)
+  const mod = { haze: 1, mist: 1, layers: 1, sky: 1, hemi: 1, envI: 1 };
+  const modTarget = { haze: 1, mist: 1, layers: 1, sky: 1, hemi: 1, envI: 1 };
+  let mode = 'exterior';
+  let interior = false;
+
+  // ── sky ──
+  const skyU = createSkyUniforms();
+  const sky = createSkyDome(skyU, { octaves: quality === 'low' ? 3 : 5 });
   group.add(sky);
-
-  // reflection / ambient environment from the procedural sky
-  const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
-  const envSky = makeSky();
-  envSky.material.uniforms.uIntensity.value = 1.0;
-  envSky.scale.setScalar(50);
+  const envSky = createSkyDome(skyU, { octaves: 3, disc: 0.12, radius: 50, segments: 24 });
   envScene.add(envSky);
-  const envRT = pmrem.fromScene(envScene, 0.02, 0.1, 200);
-  envSky.geometry.dispose();
-  envSky.material.dispose();
-  pmrem.dispose();
-  scene.environment = envRT.texture;
-  scene.environmentIntensity = 0.85;
-  scene.background = null;
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  let envRT = null;
+  let envDirty = true;
 
-  const fogColor = new THREE.Color(SUN.fog);
-  if (fog) scene.fog = new THREE.FogExp2(fogColor, 0.0016);
-
-  const sun = new THREE.DirectionalLight(SUN.color, SUN.intensity);
+  // ── lights ──
+  const sun = new THREE.DirectionalLight(0xffffff, 1);
   sun.name = 'sun';
-  sun.position.copy(SUN.direction).multiplyScalar(200);
   sun.castShadow = true;
   sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.04;
+  sun.shadow.normalBias = 0.05;
   group.add(sun, sun.target);
-
-  const hemi = new THREE.HemisphereLight(0x9fb4e0, 0x4a3a2c, 0.55);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x888888, 0.6);
   hemi.name = 'hemi';
   group.add(hemi);
+  const sunDirection = new THREE.Vector3();
+  const skySunDir = skyU.uSunDir.value;
 
-  function focusShadows(center, radius) {
+  // ── atmosphere ──
+  const atmosFog = fog ? new AtmosphereFog(0xffffff, 0.001, 0.006) : null;
+  if (atmosFog) scene.fog = atmosFog;
+  scene.background = null;
+
+  // uniforms shared with the site
+  const look = {
+    lights: { value: cur.lightsOn },
+    time: { value: 0 },
+    fogColor: { value: new THREE.Color() },
+    mist: { value: 1 },
+    px: { value: 800 },
+    hazeDensity: { value: 0.001 },
+    silhouette: { value: new THREE.Color() },
+    silhouetteLight: { value: new THREE.Color() },
+  };
+
+  // ── shadows ──
+  const shadowCenter = new THREE.Vector3(0, 18, 4);
+  let shadowRadius = 80;
+  const _right = new THREE.Vector3(), _up = new THREE.Vector3(), _c = new THREE.Vector3();
+  function fitShadows() {
     const size = app.quality.shadowMapSize || 2048;
     if (sun.shadow.mapSize.x !== size) {
       sun.shadow.mapSize.set(size, size);
       sun.shadow.map?.dispose();
       sun.shadow.map = null;
     }
-    sun.target.position.copy(center);
-    sun.position.copy(center).addScaledVector(SUN.direction, radius * 2.5);
+    // snap the frustum centre to shadow texels (in light space) so shadows do not swim
+    const texel = (shadowRadius * 2) / size;
+    _right.crossVectors(THREE.Object3D.DEFAULT_UP, sunDirection).normalize();
+    _up.crossVectors(sunDirection, _right).normalize();
+    const u = Math.round(shadowCenter.dot(_right) / texel) * texel;
+    const v = Math.round(shadowCenter.dot(_up) / texel) * texel;
+    const w = shadowCenter.dot(sunDirection);
+    _c.set(0, 0, 0).addScaledVector(_right, u).addScaledVector(_up, v).addScaledVector(sunDirection, w);
+    const dist = shadowRadius * 2.2 + 60;
+    sun.target.position.copy(_c);
+    sun.position.copy(_c).addScaledVector(sunDirection, dist);
     const cam = sun.shadow.camera;
-    cam.left = cam.bottom = -radius;
-    cam.right = cam.top = radius;
-    cam.near = 0.5;
-    cam.far = radius * 5;
+    cam.left = cam.bottom = -shadowRadius;
+    cam.right = cam.top = shadowRadius;
+    cam.near = 1;
+    cam.far = dist + shadowRadius * 2.2 + 60;
     cam.updateProjectionMatrix();
     sun.target.updateMatrixWorld();
+    sun.updateMatrixWorld();
   }
-  focusShadows(new THREE.Vector3(0, 20, 0), 80);
+  function focusShadows(center, radius) {
+    shadowCenter.copy(center);
+    shadowRadius = radius;
+    fitShadows();
+  }
 
+  // ── site ──
+  const siteObj = site ? buildSite({ app, look }) : null;
+  if (siteObj) group.add(siteObj.group);
   let groundMesh = null;
-  if (ground) {
-    groundMesh = new THREE.Mesh(
-      new THREE.CircleGeometry(1500, 64),
-      new THREE.MeshStandardMaterial({ color: 0x3b3a33, roughness: 0.95, metalness: 0 })
-    );
+  if (ground && !siteObj) {
+    groundMesh = new THREE.Mesh(new THREE.CircleGeometry(1500, 64), new THREE.MeshStandardMaterial({ color: 0x3b3a33, roughness: 0.95, metalness: 0 }));
     groundMesh.rotation.x = -Math.PI / 2;
     groundMesh.receiveShadow = true;
     groundMesh.name = 'ground';
     group.add(groundMesh);
   }
 
+  function apply() {
+    for (const k of ['zenith', 'mid', 'horizon', 'ground', 'sunDisc', 'sunGlow', 'cloudLit', 'cloudShade']) {
+      skyU['u' + k[0].toUpperCase() + k.slice(1)].value.copy(cur[k]);
+    }
+    // the sky horizon IS the fog colour, so far objects melt into the sky
+    skyU.uHorizon.value.copy(cur.fog);
+    skyU.uCover.value = cur.cover;
+    skyU.uStars.value = cur.stars;
+    sunVector(cur.elevation, skySunDir);
+    sunVector(cur.lightElevation, sunDirection);
+    sky.material.uniforms.uBrightness.value = cur.skyBrightness * mod.sky;
+    sun.color.copy(cur.sunColor);
+    sun.intensity = cur.sunIntensity;
+    hemi.color.copy(cur.hemiSky);
+    hemi.groundColor.copy(cur.hemiGround);
+    hemi.intensity = cur.hemiIntensity * mod.hemi;
+    scene.environmentIntensity = cur.envIntensity * mod.envI;
+    if (atmosFog) {
+      atmosFog.color.copy(cur.fog);
+      atmosFog.haze = cur.haze * mod.haze;
+      atmosFog.mist = cur.mist * mod.mist;
+    }
+    look.fogColor.value.copy(cur.fog);
+    look.hazeDensity.value = cur.haze * mod.haze;
+    look.mist.value = cur.mistLayers * mod.layers;
+    look.lights.value = cur.lightsOn;
+    look.silhouette.value.copy(cur.silhouette);
+    look.silhouetteLight.value.copy(cur.silhouetteLight);
+    siteObj?.setLights(cur.lightsOn);
+    // exported rig
+    SUN.direction.copy(sunDirection);
+    SUN.color = cur.sunColor.getHex();
+    SUN.intensity = cur.sunIntensity;
+    SUN.skyTop = cur.zenith.getHex();
+    SUN.skyMid = cur.mid.getHex();
+    SUN.skyHorizon = cur.fog.getHex();
+    SUN.ground = cur.ground.getHex();
+    SUN.fog = cur.fog.getHex();
+    SUN.time = target;
+    SUN.lightsOn = cur.lightsOn;
+    fitShadows();
+  }
+
+  function bakeEnv() {
+    const prevTarget = renderer.getRenderTarget();
+    const rt = pmrem.fromScene(envScene, 0.03, 0.1, 200);
+    renderer.setRenderTarget(prevTarget);
+    scene.environment = rt.texture;
+    envRT?.dispose();
+    envRT = rt;
+    envDirty = false;
+  }
+
+  apply();
+  bakeEnv();
+
   const env = {
     group,
     sun,
     hemi,
     sky,
-    envMap: envRT.texture,
-    sunDirection: SUN.direction.clone(),
+    sunDirection,
+    fog: atmosFog,
+    site: siteObj,
+    layout: LAYOUT,
+    get envMap() {
+      return envRT.texture;
+    },
+    get time() {
+      return target;
+    },
+    get lightsOn() {
+      return cur.lightsOn;
+    },
+    get mode() {
+      return mode;
+    },
+    get interior() {
+      return interior;
+    },
     focusShadows,
-    setMode(mode) {
-      if (scene.fog) scene.fog.density = mode === 'intro' ? 0.0024 : mode === 'unit' ? 0.0009 : 0.0016;
+    setTime(name, { duration = 2.5 } = {}) {
+      if (!PRESETS[name]) {
+        console.warn(`[environment] orario sconosciuto: ${name}`);
+        return env;
+      }
+      target = name;
+      if (duration <= 0 || app.reducedMotion) {
+        for (const k of COLOR_KEYS) cur[k].copy(PRESETS[name][k]);
+        for (const k of NUM_KEYS) cur[k] = PRESETS[name][k];
+        blend = null;
+        apply();
+        bakeEnv();
+        return env;
+      }
+      for (const k of COLOR_KEYS) from[k].copy(cur[k]);
+      for (const k of NUM_KEYS) from[k] = cur[k];
+      blend = { t: 0, duration, envAt: 0.5 };
+      return env;
+    },
+    setMode(m) {
+      mode = m;
+      refreshModTargets();
+      return env;
     },
     setInterior(on) {
-      if (scene.fog) scene.fog.density = on ? 0.0004 : 0.0016;
-      hemi.intensity = on ? 0.35 : 0.55;
+      interior = !!on;
+      refreshModTargets();
+      return env;
     },
-    update() {},
+    populate(vegetation, { building } = {}) {
+      if (!vegetation?.add) return env;
+      populateSite(vegetation, { app, footprint: readFootprint(building) });
+      return env;
+    },
+    update(dt, t) {
+      const time = t ?? look.time.value + dt;
+      look.time.value = time;
+      skyU.uTime.value = time;
+      let dirty = false;
+      if (blend) {
+        blend.t = Math.min(1, blend.t + dt / blend.duration);
+        const k = blend.t * blend.t * (3 - 2 * blend.t);
+        const P = PRESETS[target];
+        for (const key of COLOR_KEYS) cur[key].copy(from[key]).lerp(P[key], k);
+        for (const key of NUM_KEYS) cur[key] = from[key] + (P[key] - from[key]) * k;
+        dirty = true;
+        if (blend.t >= blend.envAt && blend.envAt < 1) {
+          blend.envAt = 1;
+          envDirty = true;
+        }
+        if (blend.t >= 1) {
+          blend = null;
+          envDirty = true;
+        }
+      }
+      const a = 1 - Math.exp(-Math.min(dt, 0.1) * 3.2);
+      for (const key in mod) {
+        const d = modTarget[key] - mod[key];
+        if (Math.abs(d) > 1e-4) {
+          mod[key] += d * a;
+          dirty = true;
+        }
+      }
+      if (dirty) apply();
+      if (envDirty) bakeEnv();
+      siteObj?.update(dt, time);
+    },
     dispose() {
+      offQuality?.();
       scene.remove(group);
-      envRT.dispose();
+      siteObj?.dispose();
+      envRT?.dispose();
+      pmrem.dispose();
       sky.geometry.dispose();
       sky.material.dispose();
+      envSky.geometry.dispose();
+      envSky.material.dispose();
       groundMesh?.geometry.dispose();
       groundMesh?.material.dispose();
-      if (scene.environment === envRT.texture) scene.environment = null;
+      if (scene.fog === atmosFog) scene.fog = null;
+      scene.environment = null;
     },
   };
-  app.onQuality(() => focusShadows(sun.target.position.clone(), sun.shadow.camera.right));
+
+  function refreshModTargets() {
+    const m = MODE_LOOK[mode] || MODE_LOOK.exterior;
+    modTarget.haze = m[0] * (interior ? 0.8 : 1);
+    modTarget.mist = m[1] * (interior ? 0.75 : 1);
+    modTarget.layers = m[2] * (interior ? 0.8 : 1);
+    modTarget.sky = interior ? 0.88 : 1;
+    modTarget.hemi = interior ? 1.25 : 1;
+    modTarget.envI = interior ? 1.1 : 1;
+  }
+  refreshModTargets();
+  Object.assign(mod, modTarget);
+  apply();
+
+  const offQuality = app.onQuality?.(() => fitShadows());
   return env;
+}
+
+/** SITE.footprint of building.js (optional): { minX, maxX, minZ, maxZ } or an array of [x, z] points. */
+function readFootprint(building) {
+  const fp = building?.userData?.footprint || building?.footprint;
+  if (!fp) return null;
+  if (Array.isArray(fp) && fp.length) {
+    const xs = fp.map((p) => p[0] ?? p.x), zs = fp.map((p) => p[1] ?? p.z);
+    return { minX: Math.min(...xs), maxX: Math.max(...xs), minZ: Math.min(...zs), maxZ: Math.max(...zs) };
+  }
+  if (Number.isFinite(fp.minX) && Number.isFinite(fp.maxX) && Number.isFinite(fp.minZ) && Number.isFinite(fp.maxZ)) return fp;
+  return null;
 }
