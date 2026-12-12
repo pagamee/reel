@@ -219,10 +219,10 @@ function build() {
     pages = Math.ceil(all.length / per);
     const list = all.slice(page * per, page * per + per);
     const objs = list.map((e) => createFurniture(e.kind, { item: e.item, mood, quality: app.quality.level, height: e.height || roomHeight, roomType: e.roomType, seed }));
-    const cell = Math.max(1.2, ...objs.map((o) => Math.max(o.userData.size[0], o.userData.size[1]))) + 0.7;
-    const cols = num('cols', Math.ceil(Math.sqrt(list.length * 1.6)));
+    const cell = Math.max(1.0, ...objs.map((o) => Math.max(o.userData.size[0], o.userData.size[1]))) + 0.45;
+    const cols = num('cols', Math.ceil(Math.sqrt(list.length * 1.9)));
     objs.forEach((o, i) => {
-      const cx = -(i % cols) * cell, cz = Math.floor(i / cols) * (cell + 0.3); // −x = towards the right of the screen
+      const cx = -(i % cols) * cell, cz = -Math.floor(i / cols) * (cell + 0.35); // first row in front // −x = towards the right of the screen
       o.position.set(cx, 0, cz);
       root.add(o);
       o.updateMatrixWorld(true);
@@ -234,7 +234,6 @@ function build() {
     root.updateMatrixWorld(true);
     subject.setFromObject(root);
     subject.min.y = 0;
-    subject.max.y = Math.min(subject.max.y, 1.6);
     info.textContent = `arredi · famiglia ${q.get('family') || 'living'} · pagina ${page + 1}/${pages} · mood ${mood} · q=${app.quality.level}`;
     return;
   }
@@ -269,7 +268,7 @@ function build() {
 function frame() {
   const c = subject.getCenter(new THREE.Vector3());
   const R = Math.max(0.3, subject.getSize(new THREE.Vector3()).length() / 2);
-  const dirs = { three: [-0.62, 0.36, -1], front: [0, 0.1, -1], side: [-1, 0.1, 0], back: [0.55, 0.45, 1], top: [0, 1, 0], low: [-0.5, 0.16, -1] };
+  const dirs = { three: q.has('all') ? [-0.2, 0.62, -1] : [-0.62, 0.36, -1], front: [0, 0.1, -1], side: [-1, 0.1, 0], back: [0.55, 0.45, 1], top: [0, 1, 0], low: [-0.5, 0.16, -1] };
   const dir = new THREE.Vector3(...(dirs[view] || dirs.three)).normalize();
   if (q.has('az') || q.has('el')) {
     const az = (num('az', 30) * Math.PI) / 180, el = (num('el', 25) * Math.PI) / 180;
@@ -283,7 +282,7 @@ function frame() {
   // smallest distance at which the 8 corners of the subject fit the frame
   const corners = [];
   for (const x of [subject.min.x, subject.max.x]) for (const y of [subject.min.y, subject.max.y]) for (const z of [subject.min.z, subject.max.z]) corners.push(new THREE.Vector3(x, y, z));
-  const margin = num('zoom', 0.86);
+  const margin = num('zoom', q.has('all') ? 0.93 : 0.86);
   const p = new THREE.Vector3();
   let lo = 0.2, hi = 200;
   for (let i = 0; i < 40; i++) {

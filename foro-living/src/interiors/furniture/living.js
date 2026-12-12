@@ -171,7 +171,7 @@ function roundChair(g, p, fabric) {
   for (const sx of [-1, 1])
     for (const sz of [-1, 1]) {
       const x = sx * (sw / 2 - 0.14), z = scz + sz * (sdp / 2 - 0.14);
-      P.add('tableBase', rod([x + sx * 0.05, 0, z + sz * 0.04], [x, py, z], 0.0075, 0.011, { quality: q }));
+      P.add('tableBase', rod([x + sx * 0.05, 0.003, z + sz * 0.04], [x, py, z], 0.0075, 0.011, { quality: q }));
     }
   P.into(g);
 }
@@ -200,8 +200,8 @@ function loungeChair(g, p, fabric) {
   // brass frame: splayed legs and side stretchers
   for (const s of [-1, 1]) {
     const x = s * (w / 2 - at / 2);
-    const f0 = [x, 0.31, zf + 0.07], f1 = [x + s * 0.012, 0, zf + 0.012];
-    const r0 = [x, 0.27, zr - 0.06], r1 = [x + s * 0.012, 0, Math.min(d / 2 - 0.03, zr + 0.1)];
+    const f0 = [x, 0.31, zf + 0.07], f1 = [x + s * 0.012, 0.004, zf + 0.014];
+    const r0 = [x, 0.27, zr - 0.06], r1 = [x + s * 0.012, 0.004, Math.min(d / 2 - 0.03, zr + 0.1)];
     P.add('brass', rod(f1, f0, 0.007, 0.011, { quality: q }));
     P.add('brass', rod(r1, r0, 0.007, 0.011, { quality: q }));
     const mid = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -223,7 +223,7 @@ function pouf(g, p) {
   const R = Math.min(w, d) / 2;
   if (p.variant === 'gymBall') {
     // matte exercise ball resting on the floor
-    P.add('ceramic', sphere(R, { quality: q }), [0, R, 0], null, { matOpts: { color: 0x3b5357, roughness: 0.6, clearcoat: 0, key: 'gymBall' } });
+    P.add('ceramic', sphere(R, { quality: q }), [0, R, 0], null, { matOpts: { color: 0x3b5357, roughness: 0.7, clearcoat: 0, envMapIntensity: 0.35, key: 'gymBall' } });
     P.add('blackMetal', rod([0, 2 * R - 0.002, 0], [0, 2 * R + 0.003, 0], 0.012, 0.012));
     return P.into(g);
   }
@@ -523,6 +523,10 @@ function curtain(g, p) {
   P.into(g);
 }
 
+// A point light close to the library's near-perfect mirror (roughness 0.03) overflows the HDR buffer and
+// blacks out the bloom pass: mirrors use a slightly softer variant, still a clean reflection.
+const MIRROR = { cast: false, matOpts: { roughness: 0.09, key: 'mirrorSafe' } };
+
 function mirror(g, p) {
   const { w, d, mood, quality: q } = p;
   const P = parts(mood);
@@ -533,7 +537,7 @@ function mirror(g, p) {
     const y0 = 0.12, y1 = Math.min(p.height - 0.35, 2.3);
     const n = Math.ceil(w / 1.25);
     const pw = w / n;
-    for (let i = 0; i < n; i++) P.add('mirror', box(pw - 0.004, y1 - y0, 0.006), [-w / 2 + pw * (i + 0.5), (y0 + y1) / 2, zb - 0.012]);
+    for (let i = 0; i < n; i++) P.add('mirror', box(pw - 0.004, y1 - y0, 0.006), [-w / 2 + pw * (i + 0.5), (y0 + y1) / 2, zb - 0.012], null, MIRROR);
     P.add('blackMetal', box(w, y1 - y0 + 0.02, 0.008), [0, (y0 + y1) / 2, zb - 0.004]);
     for (const y of [y0 - 0.006, y1 + 0.006]) P.add('blackMetal', box(w, 0.012, Math.min(d, 0.024)), [0, y, zb - Math.min(d, 0.024) / 2]);
   } else if (v === 'vanity' || v === 'round') {
@@ -543,13 +547,13 @@ function mirror(g, p) {
     const yc = 1.08 + hm / 2;
     const shape = (k) => (round ? rrShape(w - k, w - k, (w - k) / 2) : rrShape(w - k, hm - k, 0.035));
     const cs = seg(q, 6, 10, 16);
-    P.add('mirror', extrude(shape(0), 0.005, { axis: 'z', curveSegments: cs }), [0, yc, -zb + 0.005]);
+    P.add('mirror', extrude(shape(0), 0.005, { axis: 'z', curveSegments: cs }), [0, yc, -zb + 0.005], null, MIRROR);
     P.add('blackMetal', extrude(shape(0.05), Math.max(0.004, d - 0.01), { axis: 'z', curveSegments: cs }), [0, yc, -zb + 0.0075 + Math.max(0.004, d - 0.01) / 2]);
     // frosted light band set into the glass
     const band = shape(0.07);
     band.holes.push(new THREE.Path(shape(0.07 + 0.03).getPoints(cs)));
     P.add('led', extrude(band, 0.002, { axis: 'z', curveSegments: cs }), [0, yc, -zb + 0.0015], null, { matOpts: GLOW.shade });
-    declareLight(g, { position: [0, yc, -0.2], intensity: 0.45, distance: 3, name: 'mirror' });
+    declareLight(g, { position: [0, yc + hm / 2 + 0.1, -0.4], intensity: 0.4, distance: 3, name: 'mirror' });
   } else {
     // full-length mirror in a slim metal frame, hung on the wall or (variant 'leaning') leaning on it
     const hm = clamp(p.h, 0.6, 2.2);
@@ -562,7 +566,7 @@ function mirror(g, p) {
     const G = new THREE.Group();
     const PP = parts(mood);
     PP.add('metal', extrude(frame, d, { axis: 'z', bevel: 0.003, curveSegments: 3 }));
-    PP.add('mirror', box(w - 2 * fw + 0.004, hm - 2 * fw + 0.004, 0.004), [0, 0, -d / 2 + Math.min(0.012, d * 0.4)]);
+    PP.add('mirror', box(w - 2 * fw + 0.004, hm - 2 * fw + 0.004, 0.004), [0, 0, -d / 2 + Math.min(0.012, d * 0.4)], null, MIRROR);
     PP.add('blackMetal', box(w - 2 * fw + 0.004, hm - 2 * fw + 0.004, 0.004), [0, 0, d / 2 - 0.004]);
     PP.into(G);
     P.addObject(G, at, rot);

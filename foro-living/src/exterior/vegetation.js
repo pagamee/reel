@@ -21,9 +21,11 @@
 //   hedge      1.0 m long (local X) × 0.6 m deep × 0.9 m tall clipped segment; chain them along a line
 //   olive      3.6 m tall, silvery crown ⌀ 3.2 m, gnarled trunk
 //   fern       1.2 m wide × 0.6 m tall rosette of arching fronds
+//   oak        8 m tall evergreen street / park tree (holm oak), dense crown ⌀ 6.5 m, clear trunk 2.8 m
+//              (use this, not a scaled-up `tree`, for anything taller than about 5 m)
 import * as THREE from 'three';
 
-export const PLANT_KINDS = ['shrub', 'cascade', 'tree', 'pine', 'lavender', 'grassTuft', 'hedge', 'olive', 'fern'];
+export const PLANT_KINDS = ['shrub', 'cascade', 'tree', 'pine', 'lavender', 'grassTuft', 'hedge', 'olive', 'fern', 'oak'];
 
 /** Nominal size of each kind at scale 1, metres: [width, height above origin, depth below origin]. */
 export const PLANT_SIZES = {
@@ -36,6 +38,7 @@ export const PLANT_SIZES = {
   hedge: [1.0, 0.9, 0],
   olive: [3.2, 3.6, 0],
   fern: [1.2, 0.6, 0],
+  oak: [6.5, 8, 0],
 };
 
 // ── shared wind / light state (one clock for every kit) ────────────────────────────────────────
@@ -249,8 +252,8 @@ const TILE_PAINTERS = {
       }
     }
   },
-  [TILE.bark]: (g, x, y, s, r) => barkTile(g, x, y, s, r, 20, 22, 20),
-  [TILE.barkGrey]: (g, x, y, s, r) => barkTile(g, x, y, s, r, 30, 14, 30),
+  [TILE.bark]: (g, x, y, s, r) => barkTile(g, x, y, s, r, 20, 16, 20),
+  [TILE.barkGrey]: (g, x, y, s, r) => barkTile(g, x, y, s, r, 32, 9, 27),
 };
 
 function broadleaf(g, x, y, s, r, o) {
@@ -434,9 +437,9 @@ function getMaterials(app) {
     alphaTest: 0.42,
     side: THREE.DoubleSide,
     vertexColors: true,
-    roughness: 0.78,
+    roughness: 0.88,
     metalness: 0,
-    envMapIntensity: 0.55,
+    envMapIntensity: 0.3,
   });
   mat.name = 'vegetation';
   mat.shadowSide = THREE.DoubleSide;
@@ -673,6 +676,23 @@ const RECIPES = {
     puff(G, r, [fork[0], 3.55, fork[2]], [0.95, 0.75, 0.95], N(18, d), SZ(0.95, d), TILE.leafB, { flat: -0.5, sway: 0.085, aoMin: 0.55 });
     return finish(G);
   },
+  oak(d) {
+    const r = mulberry(211);
+    const G = newGeo();
+    const fork = [0.15, 3.0, -0.1];
+    tube(G, [[0, -0.1, 0, 0.2, 0], [0.05, 1.5, -0.03, 0.17, 0.004], [fork[0], fork[1], fork[2], 0.15, 0.012]], 7, TILE.barkGrey, 0.8);
+    const lobes = 7;
+    for (let i = 0; i < lobes; i++) {
+      const a = (i / lobes) * 6.28 + r() * 0.6;
+      const rad = 1.5 + r() * 0.9;
+      const cy = 4.9 + r() * 1.3;
+      const c = [fork[0] + Math.cos(a) * rad, cy, fork[2] + Math.sin(a) * rad];
+      tube(G, [[fork[0], fork[1] - 0.1, fork[2], 0.1, 0.012], [fork[0] + Math.cos(a) * rad * 0.5, fork[1] + (cy - fork[1]) * 0.62, fork[2] + Math.sin(a) * rad * 0.5, 0.07, 0.03], [c[0], c[1], c[2], 0.03, 0.06]], d < 0.6 ? 3 : 5, TILE.barkGrey, 0.7);
+      puff(G, r, c, [1.75, 1.45, 1.75], N(20, d), SZ(1.35, d), TILE.leafB, { flat: -0.75, sway: 0.085, altTile: TILE.hedge, altShare: 0.3, aoMin: 0.4 });
+    }
+    puff(G, r, [fork[0], 6.4, fork[2]], [2.0, 1.5, 2.0], N(26, d), SZ(1.35, d), TILE.leafB, { flat: -0.4, sway: 0.1, altTile: TILE.hedge, altShare: 0.3, aoMin: 0.5 });
+    return finish(G);
+  },
   olive(d) {
     const r = mulberry(97);
     const G = newGeo();
@@ -702,7 +722,7 @@ const RECIPES = {
       const bend = Math.pow(f, 1.7);
       path.push([lx * bend + Math.sin(f * 3.1) * 0.12, y, lz * bend + Math.cos(f * 2.3) * 0.1 - 0.1, 0.36 - 0.14 * f, 0.06 * f * f]);
     }
-    tube(G, path, 7, TILE.bark, 0.9);
+    tube(G, path, d < 0.6 ? 5 : 7, TILE.bark, 0.9);
     const fork = [path[6][0], top, path[6][2]];
     const crownY = 14.4 + v * 0.3;
     const lobes = 8 + v;
@@ -716,7 +736,7 @@ const RECIPES = {
       const c = centres[i];
       if (i > 0) {
         const mid = [(fork[0] + c[0]) / 2, fork[1] + (c[1] - fork[1]) * 0.72, (fork[2] + c[2]) / 2];
-        tube(G, [[fork[0], fork[1] - 0.3, fork[2], 0.15, 0.06], [mid[0], mid[1], mid[2], 0.1, 0.09], [c[0], c[1] - 0.2, c[2], 0.04, 0.12]], 5, TILE.bark, 0.6);
+        tube(G, [[fork[0], fork[1] - 0.3, fork[2], 0.15, 0.06], [mid[0], mid[1], mid[2], 0.1, 0.09], [c[0], c[1] - 0.2, c[2], 0.04, 0.12]], d < 0.6 ? 3 : 5, TILE.bark, 0.6);
       }
       puff(G, r, [c[0], c[1], c[2]], [c[3], c[3] * 0.36, c[3]], N(i === 0 ? 40 : 27, d), SZ(2.0, d), TILE.pine, { flat: -0.22, sway: 0.13, upBias: 0.9, aoMin: 0.3, jitter: 0.5 });
     }
@@ -808,8 +828,8 @@ function fan(G, r, count, w, h, tile, leanMin, leanMax, sway, spread) {
   }
 }
 
-const VARIANTS = { shrub: 2, tree: 2, pine: 2 };
-const CASTS = { shrub: true, cascade: true, tree: true, pine: true, hedge: true, olive: true, lavender: false, grassTuft: false, fern: false };
+const VARIANTS = { shrub: 2, pine: 2 };
+const CASTS = { shrub: true, cascade: true, tree: true, pine: true, hedge: true, olive: true, oak: true, lavender: false, grassTuft: false, fern: false };
 const DIRECTIONAL = { cascade: true, hedge: true };
 const geoCache = new Map();
 function getGeometry(kind, variant, density) {

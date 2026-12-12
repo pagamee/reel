@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { installAtmosphere, AtmosphereFog, SUN_AZIMUTH } from './env/atmosphere.js';
 import { createSkyUniforms, createSkyDome } from './env/sky.js';
 import { buildSite, populateSite, LAYOUT } from './env/site.js';
+import { createVegetation } from './vegetation.js';
 
 installAtmosphere();
 
@@ -31,20 +32,20 @@ const PRESETS = {
   },
   tramonto: {
     elevation: 7.5, lightElevation: 12,
-    zenith: C(0x2a4884, 0.95), mid: C(0xcfa59c, 0.95), horizon: C(0xf0b48c, 1.2), ground: C(0x5a4c48, 0.7),
-    sunDisc: C(0xffb060, 14), sunGlow: C(0xff9a50, 1.1), cloudLit: C(0xffab7e, 1.55), cloudShade: C(0x6a6088, 0.8), cover: 0.56, stars: 0,
+    zenith: C(0x2d4c8e, 1.0), mid: C(0xe3a28e, 1.12), horizon: C(0xf0b48c, 1.2), ground: C(0x5a4c48, 0.7),
+    sunDisc: C(0xffb060, 9), sunGlow: C(0xff9a50, 1.0), cloudLit: C(0xffa888, 1.75), cloudShade: C(0x7a6c90, 0.85), cover: 0.56, stars: 0,
     sunColor: C(0xffbd88), sunIntensity: 3.5,
     hemiSky: C(0xa7b3e0), hemiGround: C(0x86624e), hemiIntensity: 0.72, envIntensity: 0.9, skyBrightness: 1,
-    fog: C(0xd8ab98, 0.92), haze: 0.00105, mist: 0.0115, mistLayers: 1,
+    fog: C(0xe0ae98, 1.08), haze: 0.001, mist: 0.0115, mistLayers: 1,
     silhouette: C(0x3c3a52, 0.75), silhouetteLight: C(0xb08a7c, 0.9),
     lightsOn: 0.8,
   },
   sera: {
     elevation: -5.5, lightElevation: 17,
-    zenith: C(0x101b44, 0.8), mid: C(0x33427e, 0.8), horizon: C(0x8f6f86, 0.72), ground: C(0x23222e, 0.7),
-    sunDisc: C(0xff8050, 0), sunGlow: C(0xff7a48, 0.75), cloudLit: C(0xc77a78, 0.62), cloudShade: C(0x232848, 0.7), cover: 0.5, stars: 1,
-    sunColor: C(0x9aa4dc), sunIntensity: 0.85,
-    hemiSky: C(0x6a80c6), hemiGround: C(0x3a3448), hemiIntensity: 0.62, envIntensity: 0.75, skyBrightness: 1,
+    zenith: C(0x16245a, 0.85), mid: C(0x3a4a8a, 0.85), horizon: C(0x8f6f86, 0.72), ground: C(0x23222e, 0.7),
+    sunDisc: C(0xff8050, 0), sunGlow: C(0xff7a48, 0.75), cloudLit: C(0xc77a78, 0.62), cloudShade: C(0x2a3058, 0.75), cover: 0.5, stars: 0.5,
+    sunColor: C(0xa0a8e0), sunIntensity: 1.05,
+    hemiSky: C(0x7088cc), hemiGround: C(0x40394e), hemiIntensity: 0.82, envIntensity: 0.8, skyBrightness: 1,
     fog: C(0x5a5878, 0.62), haze: 0.00115, mist: 0.0095, mistLayers: 0.9,
     silhouette: C(0x16182c, 0.8), silhouetteLight: C(0x4a4660, 0.8),
     lightsOn: 1,
@@ -77,7 +78,7 @@ export const SUN = {
 
 // per-mode atmosphere: [haze ×, low mist ×, drifting mist layers ×]
 const MODE_LOOK = {
-  intro: [1.0, 1.15, 1.0],
+  intro: [1.0, 1.5, 1.25],
   exterior: [0.95, 0.85, 0.8],
   servizi: [0.95, 0.8, 0.8],
   arrivo: [0.85, 0.45, 0.6],
@@ -106,7 +107,11 @@ const MODE_LOOK = {
  *                            dimmed by 12 % (no blown-out windows next to the darker room), the sky fill
  *                            (hemisphere) is raised by 25 % and the environment light by 10 % so the
  *                            interior is never black. Sun, shadows and time preset are untouched. Smooth.
- *  env.populate(vegetation, { building }?)       adds the site plants to a kit (no build() inside)
+ *  env.populate(vegetation, { building, footprint }?)   site plants: the ones on / around the site block are
+ *                            added to the given kit (NOT built here: the caller calls build()), the far woods
+ *                            and street trees go to env.farVegetation (own lighter kit, built here). Deterministic;
+ *                            keeps clear of `footprint` ({minX,maxX,minZ,maxZ} | [[x,z]…]; default the spec's
+ *                            x ∈ [−56, 56], z ∈ [−28, 24]), the plaza centre, the neighbours and the carriageways.
  *  env.site                  { group, layout } or null;  env.layout = SITE_LAYOUT (what stands where)
  *  env.fog                   the AtmosphereFog set as scene.fog (haze, mist densities) or null
  *  env.update(dt, time)      per-frame animation (blends, clouds, mist drift)
@@ -131,8 +136,8 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
   let blend = null; // { t, duration, envAt }
 
   // mode / interior multipliers (smoothed)
-  const mod = { haze: 1, mist: 1, layers: 1, sky: 1, hemi: 1, envI: 1 };
-  const modTarget = { haze: 1, mist: 1, layers: 1, sky: 1, hemi: 1, envI: 1 };
+  const mod = { haze: 1, mist: 1, layers: 1, sky: 1, hemi: 1, envI: 1, hole: 1 };
+  const modTarget = { haze: 1, mist: 1, layers: 1, sky: 1, hemi: 1, envI: 1, hole: 1 };
   let mode = 'exterior';
   let interior = false;
 
@@ -146,6 +151,7 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
   const pmrem = new THREE.PMREMGenerator(renderer);
   let envRT = null;
   let envDirty = true;
+  let farKit = null;
 
   // ── lights ──
   const sun = new THREE.DirectionalLight(0xffffff, 1);
@@ -175,6 +181,7 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
     hazeDensity: { value: 0.001 },
     silhouette: { value: new THREE.Color() },
     silhouetteLight: { value: new THREE.Color() },
+    mistHole: { value: 1 },
   };
 
   // ── shadows ──
@@ -251,6 +258,7 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
     look.fogColor.value.copy(cur.fog);
     look.hazeDensity.value = cur.haze * mod.haze;
     look.mist.value = cur.mistLayers * mod.layers;
+    look.mistHole.value = mod.hole;
     look.lights.value = cur.lightsOn;
     look.silhouette.value.copy(cur.silhouette);
     look.silhouetteLight.value.copy(cur.silhouetteLight);
@@ -336,10 +344,19 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
       refreshModTargets();
       return env;
     },
-    populate(vegetation, { building } = {}) {
+    populate(vegetation, { building, footprint } = {}) {
       if (!vegetation?.add) return env;
-      populateSite(vegetation, { app, footprint: readFootprint(building) });
+      // far plants (woods, neighbourhood street trees) live in the environment's own lighter kit:
+      // fewer leaf cards, no shadow casting. It is built here; the caller builds its own kit.
+      farKit?.dispose();
+      farKit = createVegetation(app, { castShadow: false, receiveShadow: false, density: (app.quality?.vegetationDensity ?? 1) * 0.55, name: 'site-vegetation-far' });
+      group.add(farKit.group);
+      populateSite(vegetation, farKit, { app, footprint: readFootprint(footprint) || readFootprint(building?.userData?.footprint || building?.footprint) });
+      farKit.build();
       return env;
+    },
+    get farVegetation() {
+      return farKit;
     },
     update(dt, t) {
       const time = t ?? look.time.value + dt;
@@ -378,6 +395,7 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
       offQuality?.();
       scene.remove(group);
       siteObj?.dispose();
+      farKit?.dispose();
       envRT?.dispose();
       pmrem.dispose();
       sky.geometry.dispose();
@@ -399,6 +417,9 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
     modTarget.sky = interior ? 0.88 : 1;
     modTarget.hemi = interior ? 1.25 : 1;
     modTarget.envI = interior ? 1.1 : 1;
+    // intro: the mist layers close in around the building (it rises out of them); elsewhere they
+    // stay away from the plaza
+    modTarget.hole = mode === 'intro' ? 0.22 : 1;
   }
   refreshModTargets();
   Object.assign(mod, modTarget);
@@ -408,11 +429,10 @@ export function createEnvironment(app, { ground = true, fog = true, site = groun
   return env;
 }
 
-/** SITE.footprint of building.js (optional): { minX, maxX, minZ, maxZ } or an array of [x, z] points. */
-function readFootprint(building) {
-  const fp = building?.userData?.footprint || building?.footprint;
+/** A footprint as { minX, maxX, minZ, maxZ } or an array of [x, z] points (SITE.footprint of building.js). */
+function readFootprint(fp) {
   if (!fp) return null;
-  if (Array.isArray(fp) && fp.length) {
+  if (Array.isArray(fp) && fp.length > 2) {
     const xs = fp.map((p) => p[0] ?? p.x), zs = fp.map((p) => p[1] ?? p.z);
     return { minX: Math.min(...xs), maxX: Math.max(...xs), minZ: Math.min(...zs), maxZ: Math.max(...zs) };
   }

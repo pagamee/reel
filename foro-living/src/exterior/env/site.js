@@ -16,7 +16,7 @@ export const LAYOUT = {
   building: { minX: -56, maxX: 56, minZ: -28, maxZ: 24 }, // kept free (the building base stands here)
   plaza: { minX: -62, maxX: 62, minZ: 24, maxZ: 95 }, // brick-red / grey fields with light bands
   steps: { minX: -62, maxX: 62, minZ: 95, maxZ: 96.2 }, // three steps down to the boulevard pavement
-  neighbourLeft: { minX: -150, maxX: -88, minZ: 28, maxZ: 84, height: 21, canopyY: 26.5, columnsX: -64.5, canopy: { minX: -153, maxX: -60.5, minZ: 21, maxZ: 91 } }, // glazed volume set back under a big canopy on slanted columns
+  neighbourLeft: { minX: -150, maxX: -88, minZ: 20, maxZ: 68, height: 16, canopyY: 21.2, columnsX: -64.5, canopy: { minX: -153, maxX: -60.5, minZ: 13, maxZ: 75 } }, // glazed volume set back under a big canopy on slanted columns
   neighbourRight: { minX: 72, maxX: 132, minZ: -4, maxZ: 82, height: 14.5, roofY: 15.6, columnsX: 64.5 },
   boulevard: { minZ: 103, maxZ: 137, median: [115, 125], halfLength: 430 }, // along X, pines on the median
   streetBack: { minZ: -84, maxZ: -68 },
@@ -274,12 +274,14 @@ function cityBlocks(layout, look) {
         '#include <color_fragment>',
         /* glsl */ `#include <color_fragment>
         vec3 bEmissive = vec3( 0.0 );
+        // quantised: an interpolated per-instance value is not bit-exact from pixel to pixel
+        float bSeed = floor( vBlockSeed * 255.0 + 0.5 ) / 255.0;
         if ( vFacade.z > 0.5 ) {
           // flat roof: terracotta tiles or grey membrane, darker parapet rim
-          vec3 roof = mix( vec3( 0.30, 0.28, 0.26 ), vec3( 0.42, 0.25, 0.18 ), step( 0.55, vBlockSeed ) );
-          diffuseColor.rgb = roof * ( 0.85 + 0.3 * bHash( floor( vFacade.xy * 0.2 ) + vBlockSeed ) );
+          vec3 roof = mix( vec3( 0.30, 0.28, 0.26 ), vec3( 0.42, 0.25, 0.18 ), step( 0.55, bSeed ) );
+          diffuseColor.rgb = roof * ( 0.85 + 0.3 * bHash( floor( vFacade.xy * 0.2 ) + bSeed ) );
         } else {
-          vec2 cell = vec2( 3.3 + vBlockSeed * 0.8, 3.2 );
+          vec2 cell = vec2( 3.3 + bSeed * 0.8, 3.2 );
           vec2 g = vec2( vFacade.x, vFacade.y - 1.0 ) / cell;
           vec2 id = floor( g );
           vec2 f = fract( g );
@@ -289,10 +291,10 @@ function cityBlocks(layout, look) {
           float win = mix( wx * wy, 0.27, aa );
           float ground = step( g.y, 0.0 );
           win = mix( win, mix( smoothstep( 0.08, 0.12, f.x ) * smoothstep( 0.92, 0.88, f.x ) * 0.9, 0.7, aa ), ground );
-          float rnd = bHash( id + vBlockSeed * 71.0 );
-          float rnd2 = bHash( id * 1.7 + vBlockSeed * 13.0 );
+          float rnd = bHash( id + bSeed * 71.0 );
+          float rnd2 = bHash( id * 1.7 + bSeed * 13.0 );
           // shutters: some windows closed (green / brown), the rest dark glass
-          vec3 glassCol = mix( vec3( 0.05, 0.06, 0.08 ), mix( vec3( 0.16, 0.22, 0.16 ), vec3( 0.25, 0.17, 0.12 ), step( 0.5, vBlockSeed ) ), step( 0.72, rnd2 ) );
+          vec3 glassCol = mix( vec3( 0.05, 0.06, 0.08 ), mix( vec3( 0.16, 0.22, 0.16 ), vec3( 0.25, 0.17, 0.12 ), step( 0.5, bSeed ) ), step( 0.72, rnd2 ) );
           // balcony slab line + cornice
           float slab = ( 1.0 - smoothstep( 0.0, 0.07, f.y ) ) * ( 1.0 - aa ) * 0.35;
           diffuseColor.rgb *= 1.0 - slab;
@@ -321,9 +323,9 @@ function cityBlocks(layout, look) {
 }
 
 // ── far tree masses ─────────────────────────────────────────────────────────────────────────────
-function canopyBlobs(layout, count, seed) {
+function canopyBlobs(layout, count, seed, detail = 0) {
   const r = mulberry(seed);
-  const geo = new THREE.IcosahedronGeometry(1, 1);
+  const geo = new THREE.IcosahedronGeometry(1, detail);
   const p = geo.attributes.position;
   const colors = new Float32Array(p.count * 3);
   for (let i = 0; i < p.count; i++) {
@@ -447,7 +449,7 @@ function skyline(look) {
       for (let i = 0; i < 46; i++) {
         const a = r() * Math.PI * 2;
         const n = 3 + Math.floor(r() * 6);
-        for (let k = 0; k < n; k++) pine(L, li, a + (r() - 0.5) * 0.028, 1.3 + r() * 0.7, 0);
+        for (let k = 0; k < n; k++) pine(L, li, a + (r() - 0.5) * 0.028, 1.0 + r() * 0.5, 0);
       }
     }
   });
@@ -530,6 +532,30 @@ function skyline(look) {
   return mesh;
 }
 
+// coffered soffit / roof panel pattern for the neighbours' big roofs
+function roofTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#3d3833';
+  g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 4; y++) {
+    for (let x = 0; x < 4; x++) {
+      const l = 15 + ((x * 7 + y * 13) % 5) * 2;
+      g.fillStyle = `hsl(28,9%,${l}%)`;
+      g.fillRect(x * 64 + 4, y * 64 + 4, 56, 56);
+      g.fillStyle = 'rgba(255,240,220,0.06)';
+      g.fillRect(x * 64 + 4, y * 64 + 4, 56, 3);
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(5, 4);
+  t.anisotropy = 4;
+  return t;
+}
+
 // ── drifting mist layers ────────────────────────────────────────────────────────────────────────
 function mistLayers(count, look, noise) {
   const group = new THREE.Group();
@@ -544,7 +570,7 @@ function mistLayers(count, look, noise) {
       depthWrite: false,
       side: THREE.DoubleSide,
       fog: false,
-      uniforms: { uFog: look.fogColor, uAmount: look.mist, uTime: look.time, uNoise: { value: noise }, uOffset: { value: new THREE.Vector2(i * 0.37, i * 0.61) }, uGain: { value: 0.62 - i * 0.08 } },
+      uniforms: { uFog: look.fogColor, uAmount: look.mist, uHole: look.mistHole, uTime: look.time, uNoise: { value: noise }, uOffset: { value: new THREE.Vector2(i * 0.37, i * 0.61) }, uGain: { value: 0.62 - i * 0.08 } },
       vertexShader: /* glsl */ `
         varying vec3 vWorld;
         void main() {
@@ -557,6 +583,7 @@ function mistLayers(count, look, noise) {
         uniform float uAmount;
         uniform float uTime;
         uniform float uGain;
+        uniform float uHole;
         uniform vec2 uOffset;
         uniform sampler2D uNoise;
         varying vec3 vWorld;
@@ -570,7 +597,7 @@ function mistLayers(count, look, noise) {
                   + texture2D( uNoise, p * 0.0053 - uOffset - uTime * vec2( 0.005, 0.0031 ) ).r * 0.38;
           float a = smoothstep( 0.4, 0.78, n );
           float r = length( p );
-          a *= smoothstep( 170.0, 420.0, r ) * ( 1.0 - smoothstep( 1500.0, 2200.0, r ) );
+          a *= smoothstep( 115.0 * uHole, 300.0 * uHole, r ) * ( 1.0 - smoothstep( 1500.0, 2200.0, r ) );
           a *= smoothstep( 70.0, 260.0, dist );
           // thinner when looked at steeply (from above or below), denser at grazing angles
           a *= mix( 1.0, 0.45, smoothstep( 0.02, 0.35, abs( dir.y ) ) );
@@ -682,7 +709,7 @@ function lightPools(pools, look) {
       void main() {
         float r = length( vUv );
         float a = pow( max( 1.0 - r, 0.0 ), 2.0 );
-        gl_FragColor = vec4( vec3( 1.0, 0.66, 0.36 ) * a * 0.34 * smoothstep( 0.3, 0.95, uLights ), 1.0 );
+        gl_FragColor = vec4( vec3( 1.0, 0.68, 0.38 ) * a * ( 0.12 + 0.55 * smoothstep( 0.75, 1.0, uLights ) ) * smoothstep( 0.3, 0.8, uLights ), 1.0 );
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
@@ -891,7 +918,7 @@ export function buildSite({ app, look, footprint }) {
   {
     const N = LAYOUT.neighbourLeft;
     glassG.push(boxGeo(N.minX, N.maxX, 0, N.height, N.minZ, N.maxZ));
-    white.push(boxGeo(N.minX - 0.5, N.maxX + 0.4, N.height, N.height + 1.2, N.minZ - 0.5, N.maxZ + 0.5));
+    dark.push(boxGeo(N.minX - 0.5, N.maxX + 0.4, N.height, N.height + 0.8, N.minZ - 0.5, N.maxZ + 0.5));
     // floor lines + diagrid on the façades facing the plaza (+X) and the boulevard (+Z)
     for (let y = 5; y < N.height; y += 5) {
       white.push(boxGeo(N.maxX, N.maxX + 0.25, y - 0.2, y + 0.2, N.minZ, N.maxZ));
@@ -915,8 +942,6 @@ export function buildSite({ app, look, footprint }) {
     can.rotateZ(slope);
     can.translate((CN.minX + CN.maxX) / 2, N.canopyY - ((CN.maxX - CN.minX) / 2) * slope, (CN.minZ + CN.maxZ) / 2);
     dark.push(can);
-    // light edge beam of the canopy towards the plaza
-    white.push(boxGeo(CN.maxX - 0.4, CN.maxX + 0.15, N.canopyY - 0.75, N.canopyY + 0.6, CN.minZ, CN.maxZ));
     // tall slanted white columns along the plaza edge
     let k = 0;
     for (let z = CN.minZ + 3; z <= CN.maxZ - 2.5; z += 9.2, k++) {
@@ -970,8 +995,9 @@ export function buildSite({ app, look, footprint }) {
     return m;
   };
   mergeMesh(white, plain(0xe6e2d9, { roughness: 0.55 }), 'neighbour-white');
-  mergeMesh(dark, plain(0x4a443e, { roughness: 0.7 }), 'neighbour-canopies');
-  const glassMat = plain(0x18222c, { roughness: 0.12, metalness: 0.75, envMapIntensity: 1.2 });
+  const roofTex = own(roofTexture());
+  mergeMesh(dark, plain(0xffffff, { roughness: 0.6, metalness: 0.1, map: roofTex }), 'neighbour-canopies');
+  const glassMat = plain(0x0f151b, { roughness: 0.2, metalness: 0.55, envMapIntensity: 0.55 });
   const glassMesh = mergeMesh(glassG, glassMat, 'neighbour-glass');
   // interiors glowing behind the glass at dusk
   glassMat.emissive = new THREE.Color(0xffb878);
@@ -984,7 +1010,7 @@ export function buildSite({ app, look, footprint }) {
   const blocks = cityBlocks(layout, look);
   disposables.push(blocks.geometry, blocks.material, blocks);
   group.add(blocks);
-  const canopy = canopyBlobs(layout, q === 'low' ? 600 : q === 'high' ? 1700 : 1200, 99);
+  const canopy = canopyBlobs(layout, q === 'low' ? 600 : q === 'high' ? 1700 : 1200, 99, q === 'high' ? 1 : 0);
   disposables.push(canopy.geometry, canopy.material, canopy);
   group.add(canopy);
   const sky = skyline(look);
@@ -1033,7 +1059,7 @@ export function buildSite({ app, look, footprint }) {
     city: layout,
     setLights(k) {
       headMat.emissiveIntensity = 0.4 + 5.5 * k;
-      glassMat.emissiveIntensity = 0.05 * k + 0.22 * Math.max(0, k - 0.5);
+      glassMat.emissiveIntensity = 0.03 * k + 0.16 * Math.max(0, k - 0.6);
     },
     update() {
       const cam = app.camera;
@@ -1054,7 +1080,11 @@ export function buildSite({ app, look, footprint }) {
  * Site plants. Deterministic; clear of the building footprint, the plaza centre, the neighbours and
  * the carriageways. Does NOT call vegetation.build().
  */
-export function populateSite(veg, { app, footprint } = {}) {
+export function populateSite(nearKit, farKit, { app, footprint } = {}) {
+  // plants on and right around the site block go to the caller's kit (they cast shadows); the far
+  // ones (woods, street trees of the neighbourhood) go to the environment's own lighter kit
+  const NEAR = { minX: -160, maxX: 160, minZ: -66, maxZ: 112 };
+  const veg = { add: (kind, item) => ((farKit && !inRect(item.position[0], item.position[2], NEAR) ? farKit : nearKit).add(kind, item), veg) };
   const F = footprint || LAYOUT.building;
   const density = app?.quality?.vegetationDensity ?? 1;
   const r = mulberry(20240607);
@@ -1076,35 +1106,36 @@ export function populateSite(veg, { app, footprint } = {}) {
     if (blocked(x, z, 2) || onRoad(x, z)) return;
     add('pine', x, z, s);
   };
-  const tree = (x, z, s = 1.6 + r() * 0.5, tint) => {
+  // street / park trees: evergreen oaks 7…9.5 m
+  const tree = (x, z, s = 0.85 + r() * 0.3) => {
     if (blocked(x, z) || onRoad(x, z)) return;
-    add('tree', x, z, s, tint ? { tint } : undefined);
+    add('oak', x, z, s);
   };
 
   // 1. umbrella pines on the boulevard median (the Colombo look)
   for (let x = -B.halfLength + 8; x < B.halfLength; x += 13 + r() * 5) pine(x, 120 + (r() - 0.5) * 3, 0.9 + r() * 0.3);
   // 2. pine groups at the front corners of the plaza and beside the neighbours
-  for (const [x, z, s] of [[-57.5, 92.5, 0.98], [57.5, 91, 1.0], [50, 93.8, 0.88], [59.5, 78, 0.95], [-154, 70, 1.0], [-153.5, 40, 0.92], [-150, 6, 1.0], [-120, 8, 0.9], [-96, -6, 1.02], [-72, 6, 0.9], [-128, -20, 0.95], [142, 60, 1.0], [146, 24, 0.9], [140, -18, 1.0], [-110, 97.5, 0.95], [104, 97.5, 1.0], [-140, 98, 0.9], [70, -22, 0.95], [100, -24, 1.0]]) add('pine', x, z, s);
+  for (const [x, z, s] of [[-58.5, 92.8, 0.98], [58.5, 92, 1.0], [59.5, 78, 0.95], [-154, 70, 1.0], [-153.5, 40, 0.92], [-150, 6, 1.0], [-120, 8, 0.9], [-96, -6, 1.02], [-72, 6, 0.9], [-128, -20, 0.95], [142, 60, 1.0], [146, 24, 0.9], [140, -18, 1.0], [-110, 97.5, 0.95], [104, 97.5, 1.0], [-140, 98, 0.9], [70, -22, 0.95], [100, -24, 1.0]]) add('pine', x, z, s);
   // 3. park-like back garden: a belt of pines and trees behind the building
   for (let i = 0; i < 30; i++) {
     const x = -150 + r() * 300, z = -59 + r() * 22;
-    if (i % 3 === 2) tree(x, z, 1.5 + r() * 0.6);
+    if (i % 3 === 2) tree(x, z);
     else pine(x, z);
   }
   // 4. street trees: pavements of the boulevard, side streets and the back street, plaza right edge
   for (let x = -B.halfLength + 6; x < B.halfLength; x += 9.5) {
-    if (Math.abs(x) > 12) tree(x + (r() - 0.5), B.minZ - 3.2, 1.7 + r() * 0.4);
-    tree(x + 4 + (r() - 0.5), B.maxZ + 3.4, 1.7 + r() * 0.5);
+    if (Math.abs(x) > 68) tree(x + (r() - 0.5), B.minZ - 3.2); // the plaza frontage stays open for the arrival views
+    tree(x + 4 + (r() - 0.5), B.maxZ + 3.4);
   }
   for (let z = -62; z < 96; z += 10) {
-    tree(PO.minX - 3 + (r() - 0.5) * 0.6, z + r() * 2, 1.6 + r() * 0.4);
-    tree(PO.maxX + 3 + (r() - 0.5) * 0.6, z + r() * 2, 1.6 + r() * 0.4);
+    tree(PO.minX - 3 + (r() - 0.5) * 0.6, z + r() * 2);
+    tree(PO.maxX + 3 + (r() - 0.5) * 0.6, z + r() * 2);
   }
-  for (let x = -152; x < 153; x += 10.5) tree(x + r() * 2, -65, 1.6 + r() * 0.4);
-  for (let z = 44; z < 92; z += 8.2) add('tree', 59.3, z, 1.25 + r() * 0.3);
-  for (const z of [34, 78]) add('tree', -59.5, z, 1.2 + r() * 0.25);
+  for (let x = -152; x < 153; x += 10.5) tree(x + r() * 2, -65);
+  for (let z = 44; z < 92; z += 8.2) add('oak', 59.3, z, 0.72 + r() * 0.12);
+  for (const z of [82, 90]) add('oak', -59.5, z, 0.7 + r() * 0.12);
   // 5. groves beyond the streets: parks and courtyards within about 450 m
-  const groves = [[-200, 262, 120, 95], [150, 250, 66, 30], [-60, -190, 76, 34], [-300, -230, 150, 50], [330, 360, 120, 26], [-430, 300, 110, 16], [20, 200, 40, 10], [-270, -40, 50, 12], [270, -120, 60, 14], [420, 60, 60, 10], [-400, 60, 60, 10]];
+  const groves = [[150, 250, 66, 30], [-60, -190, 76, 34], [-300, -230, 150, 50], [330, 360, 120, 26], [-430, 300, 110, 16], [20, 200, 40, 10], [-270, -40, 50, 12], [270, -120, 60, 14], [420, 60, 60, 10], [-400, 60, 60, 10]];
   for (const [gx, gz, gr, n] of groves) {
     const count = Math.round(n * (0.6 + 0.4 * density));
     for (let i = 0; i < count; i++) {
@@ -1112,7 +1143,15 @@ export function populateSite(veg, { app, footprint } = {}) {
       const x = gx + Math.cos(a) * d, z = gz + Math.sin(a) * d;
       if (Math.hypot(x, z) > 470 || inRect(x, z, NO_BUILD)) continue;
       if (r() < 0.72) add('pine', x, z, 0.85 + r() * 0.4);
-      else add('tree', x, z, 1.7 + r() * 0.8);
+      else add('oak', x, z, 0.85 + r() * 0.45);
+    }
+  }
+  // dense pine wood of the front-left park: the dark canopy under the hero / intro camera
+  for (let gx = -236; gx < 10; gx += 13.5) {
+    for (let gz = 150; gz < 300; gz += 13.5) {
+      const x = gx + (r() - 0.5) * 9, z = gz + (r() - 0.5) * 9;
+      if (r() < 0.14 || Math.hypot(x + 200, z - 262) > 150 + (x > -120 ? 60 : 0)) continue;
+      add('pine', x, z, 0.82 + r() * 0.34);
     }
   }
   // scattered trees between the city blocks (street trees of the neighbourhood)
@@ -1125,7 +1164,7 @@ export function populateSite(veg, { app, footprint } = {}) {
     const z = along ? line * PITCH_Z + (r() < 0.5 ? -4.5 : 4.5) : t;
     if (Math.hypot(x, z) > 440 || inRect(x, z, NO_BUILD) || (z > 97 && z < 143)) continue;
     if (r() < 0.2) add('pine', x, z, 0.8 + r() * 0.3);
-    else add('tree', x, z, 1.5 + r() * 0.7);
+    else add('oak', x, z, 0.8 + r() * 0.4);
   }
   // 6. plaza planters: grasses, lavender, shrubs, a small tree or an olive
   LAYOUT.planters.forEach((p, pi) => {
@@ -1153,5 +1192,5 @@ export function populateSite(veg, { app, footprint } = {}) {
     add(r() < 0.75 ? 'grassTuft' : 'shrub', x, z, 0.8 + r() * 0.7);
   }
   for (let i = 0; i < Math.round(120 * density); i++) add(r() < 0.6 ? 'grassTuft' : 'lavender', -B.halfLength * 0.5 + r() * B.halfLength, B.median[0] + 1 + r() * 8, 0.9 + r() * 0.6);
-  return veg;
+  return nearKit;
 }

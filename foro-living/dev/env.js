@@ -131,7 +131,7 @@ function buildPlantsPage() {
     vegetation.add('tree', { position: [-11, 0.01, 0], seed: 1 });
     vegetation.add('tree', { position: [-6, 0.01, 0], seed: 2 });
     vegetation.add('olive', { position: [-1, 0.01, 0], seed: 3 });
-    vegetation.add('tree', { position: [5, 0.01, 0], scale: 1.8, seed: 4 });
+    vegetation.add('oak', { position: [5, 0.01, 0], seed: 4 });
     vegetation.add('pine', { position: [16, 0.01, -2], seed: 5 });
     vegetation.add('pine', { position: [30, 0.01, -6], scale: 1.2, seed: 6 });
     env.focusShadows(new THREE.Vector3(6, 6, 0), 30);
@@ -178,12 +178,14 @@ function info() {
   const noShadow = measure(false);
   const vis = vegetation.group.visible;
   vegetation.group.visible = false;
+  if (env.farVegetation) env.farVegetation.group.visible = false;
   if (building) building.visible = false;
   const envOnly = measure(false);
   vegetation.group.visible = vis;
+  if (env.farVegetation) env.farVegetation.group.visible = true;
   if (building) building.visible = true;
   r.info.autoReset = auto;
-  return { quality: app.quality.level, time: env.time, lightsOn: +env.lightsOn.toFixed(2), withShadows: all, colour: noShadow, environmentOnly: envOnly, vegetation: vegetation.stats(), fps: Math.round(app.stats?.fps || 0) };
+  return { quality: app.quality.level, time: env.time, lightsOn: +env.lightsOn.toFixed(2), withShadows: all, colour: noShadow, environmentOnly: envOnly, vegetation: vegetation.stats(), farVegetation: env.farVegetation?.stats(), fps: Math.round(app.stats?.fps || 0) };
 }
 
 document.getElementById('info').textContent = `ambiente · ${shotName} · ${env.time} · q=${app.quality.level}${p.get('building') ? ' · building.js' : ''}`;

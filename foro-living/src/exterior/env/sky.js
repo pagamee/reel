@@ -84,8 +84,8 @@ const frag = /* glsl */ `
     float db = smoothstep( 0.66 - uCover * 0.28, 0.9, nb ) * smoothstep( 0.004, 0.05, h ) * ( 1.0 - smoothstep( 0.2, 0.5, h ) );
 
     float prox = pow( sd, 2.5 );
-    float la = clamp( 0.3 + ( na - na2 ) * 5.0 + prox * 0.7 + az * 0.2, 0.0, 1.0 );
-    float lb = clamp( 0.22 + ( nb - nb2 ) * 6.0 + prox * 0.8 + az * 0.25, 0.0, 1.0 );
+    float la = clamp( 0.62 + ( na - na2 ) * 4.5 + prox * 0.4, 0.0, 1.0 );
+    float lb = clamp( 0.5 + ( nb - nb2 ) * 5.5 + prox * 0.5, 0.0, 1.0 );
     vec3 ca = mix( uCloudShade, uCloudLit, la );
     vec3 cb = mix( uCloudShade * 0.9, uCloudLit * 1.05, lb );
     // aerial perspective: low clouds take the horizon colour
@@ -93,7 +93,7 @@ const frag = /* glsl */ `
     cb = mix( cb, hor * 1.05, exp( - up * 16.0 ) * 0.75 );
 
     // stars (blue hour), hidden by clouds
-    float st = step( 0.9975, hash21( floor( d.xz / ( up + 0.35 ) * 260.0 ) ) ) * smoothstep( 0.12, 0.5, h ) * uStars;
+    float st = step( 0.9988, hash21( floor( d.xz / ( up + 0.35 ) * 300.0 ) ) ) * smoothstep( 0.12, 0.5, h ) * uStars;
 
     float cloud = 1.0 - ( 1.0 - da * 0.86 ) * ( 1.0 - db * 0.9 );
     col += glow * sunUp * ( 1.0 - cloud * 0.5 ) + glow * ( 1.0 - sunUp ) * 0.35;
@@ -102,7 +102,7 @@ const frag = /* glsl */ `
     col = mix( col, cb, db * 0.9 );
 
     // sun disc (soft edge), dimmed by clouds and by the horizon haze
-    float disc = smoothstep( 0.99988, 0.99996, dot( d, uSunDir ) );
+    float disc = smoothstep( 0.99993, 0.99998, dot( d, uSunDir ) );
     col += uSunDisc * disc * uDisc * ( 1.0 - cloud * 0.85 ) * smoothstep( -0.012, 0.012, h );
 
     // below the horizon: the haze colour, slowly darkening

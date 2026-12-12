@@ -676,8 +676,8 @@ export function leafCards(leaves, { quality } = {}) {
       pos[k++] = p.x;
       pos[k++] = p.y;
       pos[k++] = p.z;
-      uv[q++] = uo + s * wdt;
-      uv[q++] = vo + t * lf.len;
+      uv[q++] = uo + s * wdt * 0.18; // a small patch of the foliage texture: one tone per leaf
+      uv[q++] = vo + t * lf.len * 0.18;
     };
     for (let j = 0; j < rows; j++) {
       const t0 = j / rows, t1 = (j + 1) / rows;
@@ -743,10 +743,10 @@ export function pottedPlant({ h = 1.3, w = 0.6, variant = 'bush', seed = 1, mood
     const trunk = [[0, y0 - 0.02, 0], [lean * 0.4, y0 + (top - y0) * 0.4, r.range(-0.03, 0.03)], [lean, top, 0]];
     stems.push(tube(trunk, clamp(h * 0.011, 0.012, 0.03), { quality, radial: seg(quality, 5, 7, 10) }));
     const nb = r.int(4, 5);
-    const cy = (top + h) / 2 + 0.04, ry = (h - top) / 2 + 0.02;
+    const cy = (top + h) / 2 - 0.03, ry = Math.max(0.2, (h - top) / 2 - 0.1), Rc = Math.max(0.12, R - 0.12);
     for (let b = 0; b < nb; b++) {
       const a = (b / nb) * Math.PI * 2 + r.range(-0.3, 0.3);
-      const rad = R * r.range(0.45, 0.7), ty = cy + ry * r.range(-0.15, 0.6);
+      const rad = Rc * r.range(0.5, 0.8), ty = cy + ry * r.range(-0.15, 0.6);
       const tip = new THREE.Vector3(Math.cos(a) * rad, ty, Math.sin(a) * rad);
       const mid = new THREE.Vector3(Math.cos(a) * rad * 0.35 + lean, top + (ty - top) * 0.5, Math.sin(a) * rad * 0.35);
       stems.push(tube([[lean, top - 0.03, 0], mid, tip], clamp(h * 0.005, 0.006, 0.014), { quality, radial: 5, step: 0.09 }));
@@ -757,9 +757,9 @@ export function pottedPlant({ h = 1.3, w = 0.6, variant = 'bush', seed = 1, mood
       const a = r.range(0, Math.PI * 2), el = Math.acos(r.range(-0.75, 1));
       const k = Math.pow(r(), 0.4);
       const d = new THREE.Vector3(Math.sin(el) * Math.cos(a), Math.cos(el), Math.sin(el) * Math.sin(a));
-      const at = new THREE.Vector3(d.x * R * 0.82 * k + lean, cy + d.y * ry * 0.85 * k, d.z * R * 0.82 * k);
+      const at = new THREE.Vector3(d.x * Rc * k + lean * 0.5, cy + d.y * ry * k, d.z * Rc * k);
       const dir = d.clone().add(new THREE.Vector3(r.range(-0.5, 0.5), r.range(-0.5, 0.2), r.range(-0.5, 0.5)));
-      const len = r.range(0.1, 0.16) * clamp(h / 2, 0.8, 1.2);
+      const len = r.range(0.1, 0.15) * clamp(h / 2, 0.8, 1.1);
       leaves.push({ at, dir, up, len, wid: len * r.range(0.38, 0.5), droop: r.range(0.1, 0.4) });
     }
   } else if (fern) {
@@ -772,27 +772,27 @@ export function pottedPlant({ h = 1.3, w = 0.6, variant = 'bush', seed = 1, mood
       leaves.push({ at: new THREE.Vector3(Math.cos(a) * 0.02, y0 - 0.01, Math.sin(a) * 0.02), dir, up, len, wid: len * r.range(0.2, 0.3), droop: r.range(0.45, 0.8) });
     }
   } else {
-    const ns = r.int(3, 5);
+    const ns = r.int(4, 6);
     for (let s = 0; s < ns; s++) {
       const a = (s / ns) * Math.PI * 2 + r.range(-0.4, 0.4);
       const sh = (h - y0) * (s === 0 ? 0.9 : r.range(0.55, 0.86));
-      const out = R * r.range(0.12, 0.42) * (s === 0 ? 0.3 : 1);
+      const out = R * r.range(0.25, 0.62) * (s === 0 ? 0.3 : 1);
       const base = new THREE.Vector3(Math.cos(a) * potR * 0.25, y0 - 0.02, Math.sin(a) * potR * 0.25);
       const tip = new THREE.Vector3(Math.cos(a) * out, y0 + sh, Math.sin(a) * out);
       const mid = base.clone().lerp(tip, 0.5).add(new THREE.Vector3(Math.cos(a) * 0.03, 0, Math.sin(a) * 0.03));
       const curve = new THREE.CatmullRomCurve3([base, mid, tip]);
       stems.push(tube([base, mid, tip], 0.007, { quality, radial: 5, step: 0.1 }));
-      const nl = Math.max(4, Math.round((sh / 0.085) * dens));
+      const nl = Math.max(4, Math.round((sh / 0.095) * dens));
       for (let i = 0; i < nl; i++) {
         const t = 0.22 + 0.78 * ((i + r.range(0, 0.5)) / nl);
         const at = curve.getPoint(t);
         const la = a + i * 2.4 + r.range(-0.4, 0.4);
         const rise = t > 0.9 ? r.range(0.8, 1.6) : r.range(0.05, 0.7);
         const dir = new THREE.Vector3(Math.cos(la), rise, Math.sin(la));
-        const len = clamp(R * 0.72, 0.14, 0.3) * r.range(0.72, 1.05) * (0.75 + 0.35 * (1 - t));
+        const len = clamp(R * 0.95, 0.16, 0.34) * r.range(0.72, 1.05) * (0.75 + 0.35 * (1 - t));
         // keep the leaf inside the footprint
         const reach = Math.hypot(at.x + (Math.cos(la) * len) / Math.hypot(1, rise), at.z + (Math.sin(la) * len) / Math.hypot(1, rise));
-        const fit = reach > R ? Math.max(0.45, R / reach) : 1;
+        const fit = reach > R * 0.92 ? Math.max(0.4, (R * 0.92) / reach) : 1;
         leaves.push({ at, dir, up, len: len * fit, wid: len * fit * r.range(0.5, 0.64), droop: r.range(0.15, 0.45) });
       }
     }
