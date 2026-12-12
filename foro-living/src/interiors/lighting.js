@@ -8,12 +8,12 @@
 // the number of lights never changes, so switching rooms neither recompiles shaders nor pops.
 import * as THREE from 'three';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
-import { polygonCentroid, isOpenAir, doorGraph, polygonBounds, polygonArea } from '../data/layouts.js';
+import { polygonCentroid, isOpenAir, doorGraph, polygonBounds, polygonArea, distToBoundary } from '../data/layouts.js';
 import { SUN } from '../exterior/environment.js';
 
 export const LIGHT_BUDGET = { rect: 2, spot: 4, point: 2 };
 const WARM = 0xffd2a0;
-const TUNE = { spot: 7, neighbour: 0.5, fill: 1.6, lamp: 2.6, rect: 1.6, cutSpot: 9, cutPoint: 4 };
+const TUNE = { spot: 6.5, neighbour: 0.5, fill: 1.3, lamp: 2.6, rect: 1.6, cutSpot: 9, cutPoint: 4 };
 let rectInit = false;
 
 /**
@@ -171,7 +171,18 @@ export function buildSpaceLighting(spaceDef, opts = {}) {
     // downlights of the room, then one each for the neighbours through the doorways
     const own = fixturesOf(id);
     const nOwn = Math.min(own.length, 3);
-    farthest(own, stand, nOwn).forEach((p, i) => rig.spots.push({ id: `spot:${id}:${i}`, position: p, intensity: TUNE.spot * (nOwn < 3 && own.length <= 2 ? 1.25 : 1), angle: 1.05, distance: 7.5 }));
+    const mid = polygonCentroid(r.poly);
+    farthest(own, stand, nOwn).forEach((p0, i) => {
+      // keep the real light off the walls (a downlight 30 cm from a wall burns a hot spot on it)
+      let p = p0, clear = distToBoundary([p[0], p[2]], r.poly).distance;
+      for (let k = 1; k <= 4 && clear < 0.95; k++) {
+        const q = [p0[0] + (mid[0] - p0[0]) * k * 0.25, p0[1], p0[2] + (mid[1] - p0[2]) * k * 0.25];
+        const c = distToBoundary([q[0], q[2]], r.poly).distance;
+        if (c > clear) { p = q; clear = c; }
+      }
+      const tame = Math.min(1, Math.max(0.35, clear / 0.95)) ** 1.4;
+      rig.spots.push({ id: `spot:${id}:${i}`, position: p, intensity: TUNE.spot * tame * (nOwn < 3 && own.length <= 2 ? 1.25 : 1), angle: 1.05, distance: 7.5 });
+    });
     const edges = (graph.get(id) || []).slice().sort((a, b) => (b.door.full ? 1 : 0) - (a.door.full ? 1 : 0));
     const seen = new Set([id]);
     for (const e of edges) {
@@ -189,7 +200,7 @@ export function buildSpaceLighting(spaceDef, opts = {}) {
     const [cx, cz] = polygonCentroid(r.poly);
     const bb = polygonBounds(r.poly);
     const reach = Math.max(5, Math.hypot(bb.width, bb.depth) * 0.9);
-    if (!open) rig.points.push({ id: `fill:${id}`, position: [cx, Math.min(H - 0.7, 2.1), cz], intensity: TUNE.fill * Math.min(2.2, Math.max(1, Math.abs(polygonArea(r.poly)) / 16)), distance: reach, color: WARM });
+    if (!open) rig.points.push({ id: `fill:${id}`, position: [cx, Math.min(H - 0.7, 2.1), cz], intensity: TUNE.fill * Math.min(2.2, Math.max(0.3, Math.abs(polygonArea(r.poly)) / 15)), distance: reach, color: WARM });
     const lamps = (furnitureLights.get(id) || []).slice().sort((a, b) => (b.intensity || 1) - (a.intensity || 1));
     for (const l of lamps) {
       if (rig.points.length >= LIGHT_BUDGET.point) break;
@@ -287,7 +298,7 @@ export function buildSpaceLighting(spaceDef, opts = {}) {
   function level(on) {
     const art = Math.min(1, Math.max(0.12, on * 1.15));
     const sky = Math.max(0.08, 1.12 - on);
-    _c.setHex(SUN.skyHorizon ?? 0xffe0c0).lerp(_c2.setHex(SUN.skyMid ?? 0xd0d8ff), 0.45).lerp(_c2.setHex(SUN.color ?? 0xffffff), 0.25);
+    _c.setHex(SUN.skyHorizon ?? 0xffe0c0).lerp(_c2.setHex(SUN.skyMid ?? 0xd0d8ff), 0.45).lerp(_c2.setHex(SUN.color ?? 0xffffff), 0.25).lerp(_c2.setHex(0xfff6ec), 0.4);
     for (const s of slots) {
       const d = s.desc;
       if (!d) {

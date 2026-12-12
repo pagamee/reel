@@ -75,7 +75,7 @@ function setView(v) {
     if (v === 'cut') {
       const az = ((+p.get('az') || 0) * Math.PI) / 180;
       const el = ((+p.get('el') || 55) * Math.PI) / 180;
-      const dist = radius * (+p.get('dist') || 3.5);
+      const dist = radius * (+p.get('dist') || 2.3);
       cam.position.set(centre.x + Math.sin(az) * Math.cos(el) * dist, centre.y + Math.sin(el) * dist, centre.z + Math.cos(az) * Math.cos(el) * dist);
       cam.fov = +p.get('fov') || 38;
       cam.lookAt(centre);

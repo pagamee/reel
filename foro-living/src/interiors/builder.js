@@ -18,6 +18,7 @@ import { buildOutdoor, FIN } from './shell/outdoor.js';
 
 /** Height of the cutaway section (walls, glazing, doors and fins are cut here, with solid caps). */
 export const CUT_HEIGHT = 1.45;
+const CEIL_BOUNCE = 0.32;
 
 const FLAT = new Set(FLAT_KINDS);
 // furniture that hangs from the ceiling: hidden in the cutaway
@@ -106,7 +107,12 @@ function ownMaterials(mood) {
   curtain.customProgramCacheKey = () => 'shell-sheer-sway';
   const shadow = new THREE.MeshBasicMaterial({ map: blobTexture(), color: 0x000000, transparent: true, depthWrite: false, vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, fog: false });
   shadow.name = 'shell-contact-shadow';
-  return { led, glow, voidGlow, curtain, shadow };
+  // ceilings carry a little of the light the floor would bounce back (no GI): keeps plaster white
+  const ceil = getMaterial('ceiling', mood).clone();
+  ceil.name = 'shell-ceiling';
+  ceil.emissive = new THREE.Color(0xfff2e2);
+  ceil.emissiveIntensity = 0.16;
+  return { led, glow, voidGlow, curtain, shadow, ceil };
 }
 
 // ───────────────────────────── furniture merging ─────────────────────────────
@@ -527,6 +533,8 @@ export function buildUnit(unitDef, mood = 'chiaro', opts = {}) {
     // light well: daylight falling down the shaft
     _sky.setHex(SUN.skyMid ?? 0xffffff).lerp(_col.setHex(0xffffff), 0.55);
     mats.voidGlow.color.copy(_sky).multiplyScalar(1.05 - 0.6 * on);
+    mats.ceil.emissive.copy(_sky).lerp(_col.setHex(0xffe2bd), 0.25 + 0.6 * on);
+    mats.ceil.emissiveIntensity = CEIL_BOUNCE * (0.75 + 0.25 * on);
     if (time != null) kit?.update(dt, time);
     lights?.update(dt, on);
   };

@@ -148,7 +148,7 @@ export function buildOutdoor(B, plan, ctx) {
     // soffit of the terrace above + its slab edge, downlights
     if (def.covered) {
       const H = r.H;
-      const sof = B.get({ m: 'ceiling', name: 'soffit' }, 'full');
+      const sof = B.get({ m: ctx.mats.ceil, name: 'soffit' }, 'full');
       flat(sof, r.poly, H, false);
       flat(B.get({ m: 'concrete', name: 'roof-plate' }, 'full'), r.poly, FIN.top - 0.03, true);
       if (path) {

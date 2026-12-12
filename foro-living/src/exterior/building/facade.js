@@ -251,10 +251,12 @@ const WINDOW_FRAG = /* glsl */ `
     float lit = step(1.0 - mix(0.14, 0.86, occ), h1);
     float dim = (1.0 - lit) * step(0.5, h2);
     float level = lit * mix(0.55, 1.15, h2) + dim * 0.12;
-    float fw = 0.034 / bayW;
+    float fw = mix(0.034, 0.055, shop) / bayW;
     float frame = max(step(fu, fw), step(1.0 - fw, fu));
     frame = max(frame, max(step(v, 0.07), step(H - 0.09, v)));
-    frame = max(frame, shop * step(abs(v - 3.05), 0.04));
+    frame = max(frame, shop * max(step(abs(v - 3.05), 0.05), step(v, 0.2)));
+    float door = shop * step(0.74, wHash(vec2(bay, sd + 21.0)));
+    frame = max(frame, door * max(step(abs(fu - 0.5), 0.011) * step(v, 2.5), step(abs(v - 2.5), 0.035)));
     float D = mix(3.4 + 2.2 * h2, 7.0, shop);
     vec3 ro = vec3(u - room * roomW, v, 0.0);
     float tx = rd.x > 0.0 ? (roomW - ro.x) / rd.x : -ro.x / min(rd.x, -1e-4);
@@ -262,9 +264,9 @@ const WINDOW_FRAG = /* glsl */ `
     float tz = D / rd.z;
     float t = min(tz, min(tx, ty));
     vec3 hp = ro + rd * t;
-    vec3 warm = mix(vec3(1.0, 0.66, 0.36), vec3(1.0, 0.79, 0.55), h1);
-    warm = mix(warm, vec3(1.0, 0.86, 0.66), shop);
-    warm = mix(warm, vec3(0.95, 0.9, 0.8), office);
+    vec3 warm = mix(vec3(1.0, 0.56, 0.25), vec3(1.0, 0.72, 0.43), h1);
+    warm = mix(warm, mix(vec3(1.0, 0.66, 0.36), vec3(1.0, 0.8, 0.56), h2), shop);
+    warm = mix(warm, mix(vec3(1.0, 0.78, 0.54), vec3(0.94, 0.88, 0.78), h1), office);
     float fade = 1.0 - 0.5 * clamp(hp.z / D, 0.0, 1.0);
     vec3 inC;
     if (t == tz) {
@@ -273,11 +275,11 @@ const WINDOW_FRAG = /* glsl */ `
       float lamp = exp(-14.0 * ((gx - 0.25 - 0.5 * h2) * (gx - 0.25 - 0.5 * h2) * 2.0 + (gy - 0.6) * (gy - 0.6)));
       float blk = step(0.45, wHash(vec2(floor(gx * 5.0) + room * 3.0, sd + 9.0))) * step(gy, 0.3 + 0.22 * h1);
       float shelf = shop * step(0.5, fract(gy * 5.0)) * 0.25;
-      inC = warm * (0.3 + 0.28 * gy + lamp * 1.9) * (1.0 - 0.7 * blk - shelf);
+      inC = warm * (0.3 + 0.28 * gy + lamp * 1.9) * (1.0 - 0.7 * blk - shelf) * (1.0 - 0.35 * shop);
     } else if (t == ty) {
       inC = rd.y > 0.0 ? warm * 0.95 * fade : warm * vec3(0.5, 0.35, 0.24) * 0.75 * fade;
     } else {
-      inC = warm * 0.6 * fade;
+      inC = warm * mix(0.6, 0.4, shop) * fade;
     }
     float curtW = 0.1 + 0.38 * wHash(vec2(bay, sd + 3.0));
     float hasC = step(0.45, wHash(vec2(room + 5.0, sd))) * (1.0 - shop) * (1.0 - office * 0.7);
@@ -286,7 +288,7 @@ const WINDOW_FRAG = /* glsl */ `
     float glassDay = 0.028;
     vec3 em = inC * level;
     em = mix(em, warm * folds * (0.36 * level + 0.008), cur * 0.7);
-    em *= uLights * mix(0.95, 0.75, shop);
+    em *= uLights * mix(0.82, 0.62, max(shop, office));
     vec3 base = mix(vec3(glassDay, glassDay * 1.1, glassDay * 1.25), vec3(0.2, 0.19, 0.175) * folds, cur * 0.6);
     diffuseColor.rgb = mix(base, vec3(0.012, 0.012, 0.014), frame);
     roughnessFactor = mix(0.07, 0.55, max(frame, cur * 0.25));
@@ -743,7 +745,7 @@ export function ribbonGeometry(discs, among, y0, y1, grow = 0.3, key = 'r', step
 
 export function highlightMaterial() {
   return new THREE.ShaderMaterial({
-    uniforms: { uTime: U.time, uOpacity: { value: 0 }, uColor: { value: new THREE.Color(1.0, 0.6, 0.24) }, uBand: { value: 0.09 } },
+    uniforms: { uTime: U.time, uOpacity: { value: 0 }, uColor: { value: new THREE.Color(1.0, 0.43, 0.1) }, uBand: { value: 0.09 } },
     vertexShader: /* glsl */ `
       varying vec2 vUv;
       void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
@@ -755,7 +757,7 @@ export function highlightMaterial() {
         float ends = smoothstep(0.975, 1.0, abs(vUv.x));
         float sweep = 0.5 + 0.5 * sin(vUv.x * 6.0 - uTime * 2.6);
         float pulse = 0.76 + 0.24 * sin(uTime * 3.2);
-        float glow = (0.4 + 0.3 * sweep + 0.15 * (1.0 - vUv.y)) * pulse + edge * 1.4 + ends * 1.1;
+        float glow = (0.55 + 0.35 * sweep + 0.15 * (1.0 - vUv.y)) * pulse + edge * 1.25 + ends * 1.0;
         gl_FragColor = vec4(uColor * glow * uOpacity, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

@@ -91,7 +91,7 @@ function axisStretch(r) {
  */
 export function buildCeilings(B, plan, ctx) {
   const { mats, quality } = ctx;
-  const ceil = B.get({ m: 'ceiling', name: 'ceilings' }, 'full');
+  const ceil = B.get({ m: ctx.mats.ceil, name: 'ceilings' }, 'full');
   const led = B.get({ m: mats.led, cast: false, receive: false, name: 'led' }, 'full');
   const trim = B.get({ m: 'lacquerWhite', cast: false, name: 'downlight-trim' }, 'full');
   const glow = B.get({ m: mats.glow, cast: false, receive: false, name: 'cove-glow', order: 3 }, 'full');
